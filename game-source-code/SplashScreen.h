@@ -12,7 +12,7 @@ public:
         splashScreen.setTexture(splashTexture);
     };
     
-    sf::Sprite* getScreen(){ return &splashScreen; };
+    sf::Sprite *getScreen(){ return &splashScreen; };
 
 private:
     sf::Texture splashTexture;

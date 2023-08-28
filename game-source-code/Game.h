@@ -13,10 +13,13 @@ public:
     void loop();
 private:
     void render();
+    void handleInputs();
 
     GameState gameState = GameState::SplashScreen;
     SplashScreen splashScreen;
     sf::RenderWindow window;
+    bool isFullscreen = false;
+
 };
 
 #endif
