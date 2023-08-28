@@ -13,7 +13,9 @@ public:
     void loop();
 private:
     void render();
-    void handleInputs();
+    void handleInputs(sf::Keyboard::Key key, bool state);
+    void handleEvents();
+    void toggleFullscreen();
 
     GameState gameState = GameState::SplashScreen;
     SplashScreen splashScreen;

@@ -8,7 +8,7 @@ void Game::loop()
 {
     while (window.isOpen())
     {
-        handleInputs();
+        handleEvents();
         render();
     }
 }
@@ -23,22 +23,20 @@ void Game::render()
     window.display();
 }
 
-void Game::handleInputs()
+void Game::handleEvents()
 {
     sf::Event event;
     while (window.pollEvent(event))
     {
         switch (event.type)
         {
+
+        case sf::Event::KeyPressed:
+            handleInputs(event.key.code, true);
+            break;
+
         case sf::Event::KeyReleased:
-            if (event.key.code == sf::Keyboard::Escape) { window.close(); break;}
-            if (event.key.code == sf::Keyboard::F11)
-            {
-                window.create(sf::VideoMode(1600, 900), isFullscreen ? "Defender" : "DefenderFS", isFullscreen ? (sf::Style::Titlebar | sf::Style::Close) : sf::Style::Fullscreen);
-                isFullscreen = !isFullscreen;
-                break;
-            }
-            if (gameState == GameState::SplashScreen) { gameState = GameState::Running; }
+            handleInputs(event.key.code, false);
             break;
 
         case sf::Event::Closed:
@@ -49,4 +47,29 @@ void Game::handleInputs()
             break;
         }
     }
+}
+
+void Game::handleInputs(sf::Keyboard::Key key, bool state)
+{
+    switch (key)
+    {
+    case sf::Keyboard::F11:
+        if (!state)
+        {
+            toggleFullscreen();
+        }
+        break;
+    case sf::Keyboard::Escape:
+        if (!state){window.close();}
+        break;
+    default:
+        if (gameState == GameState::SplashScreen){gameState = GameState::Running;}
+        break;
+    }
+}
+
+void Game::toggleFullscreen()
+{
+    window.create(sf::VideoMode(1600, 900), isFullscreen ? "Defender" : "DefenderFS", isFullscreen ? (sf::Style::Titlebar | sf::Style::Close) : sf::Style::Fullscreen);
+    isFullscreen = !isFullscreen;
 }
