@@ -2,6 +2,7 @@
 #define GAME_H
 #include <SFML/Graphics.hpp>
 #include <string>
+#include "SplashScreen.h"
 
 enum class GameState { Running, SplashScreen };
 
@@ -14,8 +15,7 @@ private:
     void render();
 
     GameState gameState = GameState::SplashScreen;
-    sf::Texture splashTexture;
-    sf::Sprite splashScreen;
+    SplashScreen splashScreen;
     sf::RenderWindow window;
 };
 

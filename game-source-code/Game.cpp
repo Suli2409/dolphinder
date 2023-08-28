@@ -2,8 +2,6 @@
 
 Game::Game() : window(sf::VideoMode(1600, 900), "Defender", sf::Style::Titlebar | sf::Style::Close){
     window.setFramerateLimit(60);
-    splashTexture.loadFromFile("resources/SplashScreen.png");
-    splashScreen.setTexture(splashTexture);
 }
 void Game::loop()
 {
@@ -31,9 +29,10 @@ void Game::loop()
         render();
     }
 }
+
 void Game::render()
 {
     window.clear();
-    if (gameState == GameState::SplashScreen) { window.draw(splashScreen); }
+    if (gameState == GameState::SplashScreen) { window.draw(*splashScreen.getScreen()); }
     window.display();
 }
