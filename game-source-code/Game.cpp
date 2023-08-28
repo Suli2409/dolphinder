@@ -54,16 +54,15 @@ void Game::handleInputs(sf::Keyboard::Key key, bool state)
     switch (key)
     {
     case sf::Keyboard::F11:
-        if (!state)
-        {
-            toggleFullscreen();
-        }
+        if (!state){toggleFullscreen();}
         break;
+
     case sf::Keyboard::Escape:
         if (!state){window.close();}
         break;
+        
     default:
-        if (gameState == GameState::SplashScreen){gameState = GameState::Running;}
+        if (!state && gameState == GameState::SplashScreen){gameState = GameState::Running;}
         break;
     }
 }
