@@ -10,37 +10,49 @@ Player::Player(float speed) : movementSpeed{speed}
 
 void Player::update()
 {
-    move(nextMovement);
+    move(handleMovement());
 }
 
-void Player::move(sf::Vector2f movement)
+void Player::move(const sf::Vector2f &movement)
 {
     playerSprite.move(movement);
 }
 
+sf::Vector2f Player::handleMovement()
+{
+    sf::Vector2f movement(0.f, 0.f);
+    if (movingUp)
+        movement.y -= 1.f;
+    if (movingDown)
+        movement.y += 1.f;
+    if (movingRight)
+        movement.x += 1.f;
+    if (movingLeft)
+        movement.x -= 1.f;
+
+    movement *= movementSpeed;
+    return movement;
+}
+
 void Player::handleDirectionalInput(sf::Keyboard::Key key, bool keyState)
 {
-    nextMovement.x = 0.0f;
-    nextMovement.y = 0.0f;
     switch (key)
     {
     case sf::Keyboard::W:
-        nextMovement.y -= 1.0f * keyState;
-        break;
-     case sf::Keyboard::S:
-        nextMovement.y += 1.0f * keyState;
+        movingUp = keyState;
         break;
      case sf::Keyboard::A:
-        nextMovement.x -= 1.0f * keyState;
+        movingLeft = keyState;
+        break;
+     case sf::Keyboard::S:
+        movingDown = keyState;
         break;
      case sf::Keyboard::D:
-        nextMovement.x += 1.0f * keyState;
+        movingRight = keyState;
         break;
     default:
         break;
     }
-
-    nextMovement * movementSpeed;
 }
 
 sf::Vector2f Player::getPos()

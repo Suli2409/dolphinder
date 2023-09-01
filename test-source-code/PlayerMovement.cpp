@@ -39,3 +39,13 @@ TEST_CASE("Testing the player's cardinal movement per keyboard input")
     CHECK(player.getPos().x == 0.f);
     CHECK(player.getPos().y == 0.f);
 }
+
+TEST_CASE("Player movement two opposing keys pressed")
+{
+    auto player = Player{};
+    player.handleDirectionalInput(sf::Keyboard::D,true);
+    player.handleDirectionalInput(sf::Keyboard::A,true);
+    player.update();
+    CHECK(player.getPos().x == 0.f);
+    CHECK(player.getPos().y == 0.f);
+}
