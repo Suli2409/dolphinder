@@ -1,6 +1,7 @@
 #include "Game.h"
+#define PLAYER_SPEED 10.f
 
-Game::Game() : window(sf::VideoMode(1600, 900), "Defender", sf::Style::Titlebar | sf::Style::Close)
+Game::Game() : window(sf::VideoMode(1600, 900), "Defender", sf::Style::Titlebar | sf::Style::Close), player(PLAYER_SPEED)
 {
     window.setFramerateLimit(60);
 }
@@ -8,9 +9,15 @@ void Game::loop()
 {
     while (window.isOpen())
     {
+        update();
         handleEvents();
         render();
     }
+}
+
+void Game::update()
+{
+    player.update();
 }
 
 void Game::render()
@@ -68,6 +75,7 @@ void Game::handleInputs(sf::Keyboard::Key key, bool state)
         
     default:
         if (!state && gameState == GameState::SplashScreen){gameState = GameState::Running;}
+        player.handleDirectionalInput(key,state);
         break;
     }
 }

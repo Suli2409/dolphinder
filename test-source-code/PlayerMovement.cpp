@@ -10,3 +10,32 @@ TEST_CASE("Player sprite moves as expected")
     CHECK(player.getPos().x == 0.f);
     CHECK(player.getPos().y == 1.f);
 }
+
+
+TEST_CASE("Testing the player's cardinal movement per keyboard input")
+{
+    auto player = Player{}; //Make Player object with a movement speed of 1 and a position at origin 0,0
+    player.handleDirectionalInput(sf::Keyboard::W,true);
+    player.update();
+    player.handleDirectionalInput(sf::Keyboard::W,false);
+    CHECK(player.getPos().x == 0.f); //confirm no horizontal movement
+    CHECK(player.getPos().y == -1.f); //test vertical movement and direction
+
+    player.handleDirectionalInput(sf::Keyboard::S,true);
+    player.update();
+    player.handleDirectionalInput(sf::Keyboard::S,false);
+    CHECK(player.getPos().x == 0.f);
+    CHECK(player.getPos().y == 0.f);
+
+    player.handleDirectionalInput(sf::Keyboard::A,true);
+    player.update();
+    player.handleDirectionalInput(sf::Keyboard::A,false);
+    CHECK(player.getPos().x == -1.f);
+    CHECK(player.getPos().y == 0.f);
+
+    player.handleDirectionalInput(sf::Keyboard::D,true);
+    player.update();
+    player.handleDirectionalInput(sf::Keyboard::D,false);
+    CHECK(player.getPos().x == 0.f);
+    CHECK(player.getPos().y == 0.f);
+}

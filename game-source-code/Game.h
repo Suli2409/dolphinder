@@ -13,6 +13,7 @@ public:
     Game();
     void loop();
 private:
+    void update();
     void render();
     void handleInputs(sf::Keyboard::Key key, bool state);
     void handleEvents();
