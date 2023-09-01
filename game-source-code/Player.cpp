@@ -1,4 +1,5 @@
 #include "Player.h"
+#include <math.h>
 
 Player::Player() : movementSpeed{1.0f}{}
 
@@ -29,6 +30,10 @@ sf::Vector2f Player::handleMovement()
         movement.x += 1.f;
     if (movingLeft)
         movement.x -= 1.f;
+
+    if((movingUp || movingDown) && (movingRight || movingLeft)){
+        movement *= 1.0f / static_cast<float>(sqrt(2));
+    }
 
     movement *= movementSpeed;
     return movement;
