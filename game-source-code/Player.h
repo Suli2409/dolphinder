@@ -16,7 +16,6 @@ public:
 
 private:
     sf::CircleShape playerSprite;
-    sf::Vector2f nextMovement;
 
     bool movingUp = false;
     bool movingDown = false;

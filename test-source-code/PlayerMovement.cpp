@@ -49,3 +49,12 @@ TEST_CASE("Player movement two opposing keys pressed")
     CHECK(player.getPos().x == 0.f);
     CHECK(player.getPos().y == 0.f);
 }
+
+TEST_CASE("Player movement scales with speed")
+{
+    auto player = Player(10.f);
+    player.handleDirectionalInput(sf::Keyboard::D,true);
+    player.update();
+    CHECK(player.getPos().x == 10.f);
+    CHECK(player.getPos().y == 0.f);
+}
