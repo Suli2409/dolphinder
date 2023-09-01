@@ -20,6 +20,11 @@ void Game::render()
     {
         window.draw(*splashScreen.getScreen());
     }
+
+    if(gameState == GameState::Running){
+        player.drawPlayer(window);
+    }
+
     window.display();
 }
 

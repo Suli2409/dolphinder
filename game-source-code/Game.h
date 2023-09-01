@@ -2,6 +2,7 @@
 #define GAME_H
 #include <SFML/Graphics.hpp>
 #include <string>
+#include "Player.h"
 #include "SplashScreen.h"
 
 enum class GameState { Running, SplashScreen };
@@ -16,6 +17,8 @@ private:
     void handleInputs(sf::Keyboard::Key key, bool state);
     void handleEvents();
     void toggleFullscreen();
+
+    Player player;
 
     GameState gameState = GameState::SplashScreen;
     SplashScreen splashScreen;
