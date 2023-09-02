@@ -1,7 +1,9 @@
 #include "Game.h"
+#define WINDOW_SIZE_X 1600
+#define WINDOW_SIZE_Y 900
 #define PLAYER_SPEED 10.f
 
-Game::Game() : window(sf::VideoMode(1600, 900), "Defender", sf::Style::Titlebar | sf::Style::Close), player(PLAYER_SPEED)
+Game::Game() : window(sf::VideoMode(WINDOW_SIZE_X, WINDOW_SIZE_Y), "Defender", sf::Style::Titlebar | sf::Style::Close), player(PLAYER_SPEED,sf::Vector2f(WINDOW_SIZE_X/2,WINDOW_SIZE_Y/2))
 {
     window.setFramerateLimit(60);
 }

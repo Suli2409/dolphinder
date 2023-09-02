@@ -5,7 +5,15 @@ Player::Player() : movementSpeed{1.0f}{}
 
 Player::Player(float speed) : movementSpeed{speed}
 {
-    playerSprite.setRadius(40.f);
+    playerSprite.setRadius(20.f);
+    playerSprite.setFillColor(sf::Color::Red);
+}
+
+Player::Player(float speed, sf::Vector2f origin) : movementSpeed{speed}
+{
+    auto size = 20.0f;
+    playerSprite.setRadius(size);
+    playerSprite.setPosition(origin.x-size/2,origin.y-size/2);
     playerSprite.setFillColor(sf::Color::Red);
 }
 

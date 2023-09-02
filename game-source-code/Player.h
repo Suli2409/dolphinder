@@ -7,14 +7,15 @@ class Player
 public:
     Player();
     Player(float speed);
+    Player(float speed, sf::Vector2f origin);
     void update();
     void drawPlayer(sf::RenderWindow &window);
-    void move(const sf::Vector2f &movement);
     void handleDirectionalInput(sf::Keyboard::Key key, bool keyState);
     sf::Vector2f handleMovement();
     sf::Vector2f getPos();
 
 private:
+    void move(const sf::Vector2f &movement);
     sf::CircleShape playerSprite;
 
     bool movingUp = false;

@@ -3,15 +3,6 @@
 #include <SFML/Graphics.hpp>
 #include "Player.h"
 
-TEST_CASE("Player sprite moves as expected")
-{
-    Player player;
-    player.move(sf::Vector2f(0.f,1.f));
-    CHECK(player.getPos().x == 0.f);
-    CHECK(player.getPos().y == 1.f);
-}
-
-
 TEST_CASE("Testing the player's cardinal movement per keyboard input")
 {
     auto player = Player{}; //Make Player object with a movement speed of 1 and a position at origin 0,0
