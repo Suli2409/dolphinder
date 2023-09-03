@@ -1,7 +1,7 @@
 #include "GamePlay.h"
 #define WINDOW_SIZE_X 1600
 #define WINDOW_SIZE_Y 900
-#define PLAYER_SPEED 10.f
+#define PLAYER_SPEED 1000.f
 
 bool GamePlay::start()
 {
@@ -33,7 +33,7 @@ void GamePlay::render(sf::RenderWindow& window)
     player.drawPlayer(window);
 }
 
-void GamePlay::update()
+void GamePlay::update(sf::Time dt)
 {
-    player.update();
+    player.update(dt);
 }

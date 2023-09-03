@@ -3,27 +3,33 @@
 #define WINDOW_SIZE_Y 900
 #define PLAYER_SPEED 10.f
 
-Game::Game() : window(sf::VideoMode(WINDOW_SIZE_X, WINDOW_SIZE_Y), "Defender", sf::Style::Titlebar | sf::Style::Close), player(PLAYER_SPEED,sf::Vector2f(WINDOW_SIZE_X/2,WINDOW_SIZE_Y/2))
+Game::Game() : window(sf::VideoMode(WINDOW_SIZE_X, WINDOW_SIZE_Y), "Defender", sf::Style::Titlebar | sf::Style::Close)
 {
     window.setFramerateLimit(60);
 }
 void Game::loop()
 {
+    sf::Clock clock;
+    sf::Time timeSinceLastUpdate = sf::Time::Zero;
     sm->currentState = new SplashScreen();
     sm->currentState->start();
     while (window.isOpen())
     {
-        update();
-        handleEvents();
-        processState();
+        timeSinceLastUpdate += clock.restart();
+        while (timeSinceLastUpdate > frameTime)
+        {
+            timeSinceLastUpdate -= frameTime;
+            handleEvents();
+            update(frameTime);
+            processState();
+        }
         render();
     }
 }
 
-void Game::update()
+void Game::update(sf::Time dt)
 {
-    sm->currentState->update();
-    player.update();
+    sm->currentState->update(dt);
 }
 
 void Game::render()

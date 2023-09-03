@@ -12,18 +12,17 @@ public:
     Game();
     void loop();
 private:
-    void update();
+    void update(sf::Time dt);
     void render();
     void handleInputs(sf::Keyboard::Key key, bool state);
     void handleEvents();
     void toggleFullscreen();
     void processState();
 
-    Player player;
-
     sf::RenderWindow window;
     StateManager* sm = StateManager::get();
     bool isFullscreen = false;
+    const sf::Time frameTime = sf::seconds(1.0f / 60.0f);
 
 };
 

@@ -17,9 +17,9 @@ Player::Player(float speed, sf::Vector2f origin) : movementSpeed{speed}
     playerSprite.setFillColor(sf::Color::Red);
 }
 
-void Player::update()
+void Player::update(sf::Time dt)
 {
-    move(handleMovement());
+    move(handleMovement(dt));
 }
 
 void Player::move(const sf::Vector2f &movement)
@@ -27,7 +27,7 @@ void Player::move(const sf::Vector2f &movement)
     playerSprite.move(movement);
 }
 
-sf::Vector2f Player::handleMovement()
+sf::Vector2f Player::handleMovement(sf::Time dt)
 {
     sf::Vector2f movement(0.f, 0.f);
     if (movingUp)
@@ -43,7 +43,7 @@ sf::Vector2f Player::handleMovement()
         movement *= 1.0f / static_cast<float>(sqrt(2));
     }
 
-    movement *= movementSpeed;
+    movement *= (movementSpeed * dt.asSeconds());
     return movement;
 }
 
