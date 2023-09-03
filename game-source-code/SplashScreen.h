@@ -4,6 +4,7 @@
 #include <string>
 #include "StateManager.h"
 #include "GameState.h"
+#include "MainMenu.h"
 
 class SplashScreen : public GameState
 

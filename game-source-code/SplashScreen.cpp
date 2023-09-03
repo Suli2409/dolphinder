@@ -21,7 +21,7 @@ void SplashScreen::handleInputs(sf::Keyboard::Key key, bool state)
     switch (key)
         {
         default:
-            sm->setNextState(SplashScreen::get());
+        if (!state){sm->setNextState(MainMenu::get());}
             break;
         }
 }
