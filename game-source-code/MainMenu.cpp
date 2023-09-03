@@ -22,7 +22,7 @@ void MainMenu::handleInputs(sf::Keyboard::Key key, bool state)
     switch (key)
     {
     default:
-        if (!state){sm->setNextState(SplashScreen::get());}
+        if (!state){sm->setNextState(new SplashScreen());}
         break;
     }
 }
@@ -31,6 +31,3 @@ void MainMenu::render(sf::RenderWindow &window)
 {
     window.draw(splashSprite);
 }
-
-MainMenu MainMenu::splashScreen;
-MainMenu::MainMenu() {}

@@ -1,6 +1,7 @@
 #ifndef GAMESTATE_H
 #define GAMESTATE_H
 #include <SFML/Graphics.hpp>
+#include "StateManager.h"
 
 class GameState
 {

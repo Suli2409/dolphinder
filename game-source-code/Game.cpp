@@ -9,7 +9,7 @@ Game::Game() : window(sf::VideoMode(WINDOW_SIZE_X, WINDOW_SIZE_Y), "Defender", s
 }
 void Game::loop()
 {
-    sm->currentState = SplashScreen::get();
+    sm->currentState = new SplashScreen();
     sm->currentState->start();
     while (window.isOpen())
     {
@@ -91,11 +91,5 @@ void Game::toggleFullscreen()
 
 void Game::processState()
 {
-    if( sm->nextState != NULL )
-    {
-        sm->currentState->exit();
-        sm->nextState->start();
-        sm->currentState = sm->nextState;
-        sm->nextState = NULL;
-    }
+    sm->changeState();
 }

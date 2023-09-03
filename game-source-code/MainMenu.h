@@ -9,7 +9,7 @@
 class MainMenu : public GameState
 {
 public:
-    static MainMenu *get() { return &splashScreen; }
+    MainMenu(){};
     bool exit() { return true; }
     virtual bool start() override;
     virtual void update() override{};
@@ -18,8 +18,6 @@ public:
     virtual void render(sf::RenderWindow &window) override;
 
 private:
-    MainMenu();
-    static MainMenu splashScreen;
     sf::Texture splashTexture;
     sf::Sprite splashSprite;
     StateManager *sm = StateManager::get();

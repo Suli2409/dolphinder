@@ -10,7 +10,7 @@ class SplashScreen : public GameState
 
 {
 public:
-    static SplashScreen *get(){return &splashScreen;}
+    SplashScreen(){};
     bool exit(){return true;}
     virtual bool start() override;
     virtual void update() override{};
@@ -18,8 +18,6 @@ public:
     virtual void handleInputs(sf::Keyboard::Key key, bool state) override;
     virtual void render(sf::RenderWindow& window) override;
 private:
-    SplashScreen();
-    static SplashScreen splashScreen;
     sf::Texture splashTexture;
     sf::Sprite splashSprite;
     StateManager* sm = StateManager::get();
