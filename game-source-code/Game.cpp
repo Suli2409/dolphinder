@@ -9,31 +9,27 @@ Game::Game() : window(sf::VideoMode(WINDOW_SIZE_X, WINDOW_SIZE_Y), "Defender", s
 }
 void Game::loop()
 {
+    sm->currentState = SplashScreen::get();
+    sm->currentState->start();
     while (window.isOpen())
     {
         update();
         handleEvents();
+        processState();
         render();
     }
 }
 
 void Game::update()
 {
+    sm->currentState->update();
     player.update();
 }
 
 void Game::render()
 {
     window.clear();
-    if (gameState == GameState::SplashScreen)
-    {
-        window.draw(*splashScreen.getScreen());
-    }
-
-    if(gameState == GameState::Running){
-        player.drawPlayer(window);
-    }
-
+    sm->currentState->render();
     window.display();
 }
 
@@ -42,6 +38,7 @@ void Game::handleEvents()
     sf::Event event;
     while (window.pollEvent(event))
     {
+        sm->currentState->handleEvents(event);
         switch (event.type)
         {
 
@@ -76,7 +73,6 @@ void Game::handleInputs(sf::Keyboard::Key key, bool state)
         break;
         
     default:
-        if (!state && gameState == GameState::SplashScreen){gameState = GameState::Running;}
         player.handleDirectionalInput(key,state);
         break;
     }
@@ -86,4 +82,15 @@ void Game::toggleFullscreen()
 {
     window.create(sf::VideoMode(1600, 900), isFullscreen ? "Defender" : "DefenderFS", isFullscreen ? (sf::Style::Titlebar | sf::Style::Close) : sf::Style::Fullscreen);
     isFullscreen = !isFullscreen;
+}
+
+void Game::processState()
+{
+    if( sm->nextState != NULL )
+    {
+        sm->currentState->exit();
+        sm->nextState->start();
+        sm->currentState = sm->nextState;
+        sm->nextState = NULL;
+    }
 }

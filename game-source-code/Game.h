@@ -4,8 +4,7 @@
 #include <string>
 #include "Player.h"
 #include "SplashScreen.h"
-
-enum class GameState { Running, SplashScreen };
+#include "StateManager.h"
 
 class Game
 {
@@ -18,12 +17,12 @@ private:
     void handleInputs(sf::Keyboard::Key key, bool state);
     void handleEvents();
     void toggleFullscreen();
+    void processState();
 
     Player player;
 
-    GameState gameState = GameState::SplashScreen;
-    SplashScreen splashScreen;
     sf::RenderWindow window;
+    StateManager* sm = StateManager::get();
     bool isFullscreen = false;
 
 };
