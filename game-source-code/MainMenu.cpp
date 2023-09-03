@@ -22,7 +22,7 @@ void MainMenu::handleInputs(sf::Keyboard::Key key, bool state)
     switch (key)
     {
     default:
-        if (!state){sm->setNextState(new SplashScreen());}
+        if (!state){sm->setNextState(new GamePlay());}
         break;
     }
 }

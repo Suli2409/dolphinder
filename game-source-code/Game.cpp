@@ -30,8 +30,6 @@ void Game::render()
 {
     window.clear();
     sm->currentState->render(window);
-    //TODO:
-    //player.drawPlayer(window);
     window.display();
 }
 
@@ -78,7 +76,6 @@ void Game::handleInputs(sf::Keyboard::Key key, bool state)
         
     default:
         sm->currentState->handleInputs(key,state);
-        player.handleDirectionalInput(key,state);
         break;
     }
 }
