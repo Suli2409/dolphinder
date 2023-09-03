@@ -77,6 +77,7 @@ void Game::handleInputs(sf::Keyboard::Key key, bool state)
         break;
         
     default:
+        sm->currentState->handleInputs(key,state);
         player.handleDirectionalInput(key,state);
         break;
     }

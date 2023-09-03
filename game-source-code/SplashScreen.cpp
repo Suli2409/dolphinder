@@ -16,6 +16,16 @@ void SplashScreen::handleEvents(sf::Event& event)
         }
 }
 
+void SplashScreen::handleInputs(sf::Keyboard::Key key, bool state)
+{
+    switch (key)
+        {
+        default:
+            sm->setNextState(SplashScreen::get());
+            break;
+        }
+}
+
 void SplashScreen::render(sf::RenderWindow& window)
 {
     window.draw(splashSprite);
