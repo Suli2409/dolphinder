@@ -29,7 +29,9 @@ void Game::update()
 void Game::render()
 {
     window.clear();
-    sm->currentState->render();
+    sm->currentState->render(window);
+    //TODO:
+    //player.drawPlayer(window);
     window.display();
 }
 
@@ -38,16 +40,17 @@ void Game::handleEvents()
     sf::Event event;
     while (window.pollEvent(event))
     {
-        sm->currentState->handleEvents(event);
         switch (event.type)
         {
 
         case sf::Event::KeyPressed:
             handleInputs(event.key.code, true);
+            sm->currentState->handleEvents(event);
             break;
 
         case sf::Event::KeyReleased:
             handleInputs(event.key.code, false);
+            sm->currentState->handleEvents(event);
             break;
 
         case sf::Event::Closed:
@@ -55,6 +58,7 @@ void Game::handleEvents()
             break;
 
         default:
+            sm->currentState->handleEvents(event);
             break;
         }
     }

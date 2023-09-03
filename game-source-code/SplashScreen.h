@@ -9,13 +9,10 @@ class SplashScreen : public GameState
 public:
     static SplashScreen *get(){return &splashScreen;}
     bool exit(){return true;}
-    virtual bool start() override{
-        splashTexture.loadFromFile("resources/SplashScreen.png");
-        splashSprite.setTexture(splashTexture);
-        return true;};
+    virtual bool start() override;
     virtual void update() override{};
-    virtual void handleEvents(sf::Event &event) override{};
-    virtual void render() override{};
+    virtual void handleEvents(sf::Event& event) override;
+    virtual void render(sf::RenderWindow& window) override;
     void handleInputs(sf::Keyboard::Key key, bool state){};
 private:
     SplashScreen();
