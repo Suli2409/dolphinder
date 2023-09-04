@@ -5,9 +5,7 @@
 class Player
 {
 public:
-    Player();
-    Player(float speed);
-    Player(float speed, sf::Vector2f origin);
+    Player(float speed = 1.f, float damping = 0.f, float size = 0.f, sf::Vector2f origin = sf::Vector2f(0,0));
     void update(sf::Time dt = sf::seconds(1.0f));
     void drawPlayer(sf::RenderWindow &window);
     void handleDirectionalInput(sf::Keyboard::Key key, bool keyState);
@@ -23,6 +21,8 @@ private:
     bool movingRight = false;
     bool movingLeft = false;
     float movementSpeed;
+    float movementDamping;
+    sf::Vector2f movementVector = sf::Vector2f(0.f, 0.f);
 };
 
 #endif

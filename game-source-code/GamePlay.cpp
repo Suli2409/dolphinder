@@ -1,11 +1,13 @@
 #include "GamePlay.h"
 #define WINDOW_SIZE_X 1600
 #define WINDOW_SIZE_Y 900
-#define PLAYER_SPEED 1000.f
+#define PLAYER_SPEED 100.f
+#define PLAYER_DAMPING 0.9f
+#define PLAYER_SIZE 25.f
 
 bool GamePlay::start()
 {
-    player = Player(PLAYER_SPEED,sf::Vector2f(WINDOW_SIZE_X/2,WINDOW_SIZE_Y/2));
+    player = Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE,sf::Vector2f(WINDOW_SIZE_X/2,WINDOW_SIZE_Y/2));
     return true;
 }
 

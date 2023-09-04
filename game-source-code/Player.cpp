@@ -1,17 +1,8 @@
 #include "Player.h"
 #include <math.h>
 
-Player::Player() : movementSpeed{1.0f}{}
-
-Player::Player(float speed) : movementSpeed{speed}
+Player::Player(float speed, float damping, float size, sf::Vector2f origin) : movementSpeed{speed}, movementDamping{damping}
 {
-    playerSprite.setRadius(20.f);
-    playerSprite.setFillColor(sf::Color::Red);
-}
-
-Player::Player(float speed, sf::Vector2f origin) : movementSpeed{speed}
-{
-    auto size = 20.0f;
     playerSprite.setRadius(size);
     playerSprite.setPosition(origin.x-size/2,origin.y-size/2);
     playerSprite.setFillColor(sf::Color::Red);
@@ -29,20 +20,23 @@ void Player::move(const sf::Vector2f &movement)
 
 sf::Vector2f Player::handleMovement(sf::Time dt)
 {
-    sf::Vector2f movement(0.f, 0.f);
-    if (movingUp)
-        movement.y -= 1.f;
-    if (movingDown)
-        movement.y += 1.f;
-    if (movingRight)
-        movement.x += 1.f;
-    if (movingLeft)
-        movement.x -= 1.f;
-
+    movementVector *= movementDamping;
+    abs(movementVector.x) < 0.01 ? movementVector.x = 0 : movementVector.x = movementVector.x; //Clamp velocity when low
+    abs(movementVector.y) < 0.01 ? movementVector.y = 0 : movementVector.y = movementVector.y;
+    auto moveFactor = 1.0f;
     if((movingUp || movingDown) && (movingRight || movingLeft)){
-        movement *= 1.0f / static_cast<float>(sqrt(2));
+        moveFactor = 1.0f / static_cast<float>(sqrt(2));
     }
 
+    if (movingUp)
+        movementVector.y -= moveFactor;
+    if (movingDown)
+        movementVector.y += moveFactor;
+    if (movingRight)
+        movementVector.x += moveFactor;
+    if (movingLeft)
+        movementVector.x -= moveFactor;
+    auto movement = movementVector;
     movement *= (movementSpeed * dt.asSeconds());
     return movement;
 }
