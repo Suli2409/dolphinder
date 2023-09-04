@@ -12,7 +12,7 @@ class GamePlay : public GameState
 
 {
 public:
-    GamePlay(){};
+    GamePlay();
     bool exit(){return true;}
     virtual bool start() override;
     virtual void update(sf::Time dt) override;

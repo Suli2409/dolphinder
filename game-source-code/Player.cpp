@@ -1,11 +1,13 @@
 #include "Player.h"
 #include <math.h>
 
-Player::Player(float speed, float damping, float size, sf::Vector2f origin) : movementSpeed{speed}, movementDamping{damping}
+Player::Player(float speed, float damping, float size, float verticalRatio, sf::Vector2f origin) : movementSpeed{speed}, movementDamping{damping}, verticalSpeedRatio{verticalRatio}
 {
-    playerSprite.setRadius(size);
-    playerSprite.setPosition(origin.x-size/2,origin.y-size/2);
-    playerSprite.setFillColor(sf::Color::Red);
+    playerTexture.loadFromFile("resources/DolphinIdle.png");
+    playerSprite.setTexture(playerTexture);
+    playerSprite.setOrigin(playerTexture.getSize().x/2,playerTexture.getSize().y/2);
+    playerSprite.setScale(size,size);
+    playerSprite.setPosition(origin.x/2,origin.y/2);
 }
 
 void Player::update(sf::Time dt)
@@ -31,13 +33,19 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
     }
 
     if (movingUp)
-        movementVector.y -= moveFactor;
+        movementVector.y -= moveFactor * verticalSpeedRatio;
     if (movingDown)
-        movementVector.y += moveFactor;
+        movementVector.y += moveFactor * verticalSpeedRatio;
     if (movingRight)
         movementVector.x += moveFactor;
     if (movingLeft)
         movementVector.x -= moveFactor;
+
+    if(movementVector.x >= 0){
+        playerSprite.setScale(abs(playerSprite.getScale().x) * -1 ,(playerSprite.getScale().y));
+    }else{
+        playerSprite.setScale(abs(playerSprite.getScale().x) * 1 ,(playerSprite.getScale().y));
+    }
 
     auto movement = movementVector * movementSpeed * dt.asSeconds();
     return movement;
