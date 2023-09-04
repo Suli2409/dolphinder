@@ -13,7 +13,6 @@ GamePlay::GamePlay() : player(Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, 
 
 bool GamePlay::start()
 {
-    //player = Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, VERTICAL_SPEED, sf::Vector2f(WINDOW_SIZE_X/2,WINDOW_SIZE_Y/2));
     return true;
 }
 

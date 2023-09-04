@@ -6,7 +6,7 @@ Player::Player(float speed, float damping, float size, float verticalRatio, sf::
     playerTexture.loadFromFile("resources/DolphinIdle.png");
     playerSprite.setTexture(playerTexture);
     playerSprite.setOrigin(playerTexture.getSize().x/2,playerTexture.getSize().y/2);
-    playerSprite.setScale(size,size);
+    playerSprite.setScale(-size,size);
     playerSprite.setPosition(origin.x/2,origin.y/2);
 }
 
@@ -23,9 +23,6 @@ void Player::move(const sf::Vector2f &movement)
 sf::Vector2f Player::handleMovement(sf::Time dt)
 {
     movementVector *= movementDamping;
-    //Clamps velocity when near zero
-    movementVector.x *= !(abs(movementVector.x) < 0.01);
-    movementVector.y *= !(abs(movementVector.y) < 0.01);
 
     auto moveFactor = 1.0f;
     if((movingUp || movingDown) && (movingRight || movingLeft)){
@@ -41,10 +38,12 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
     if (movingLeft)
         movementVector.x -= moveFactor;
 
-    if(movementVector.x >= 0){
-        playerSprite.setScale(abs(playerSprite.getScale().x) * -1 ,(playerSprite.getScale().y));
+    playerSprite.setRotation(atan2(movementVector.y,movementVector.x) * 180 / M_PI);
+
+    if(playerSprite.getRotation() > 90 && playerSprite.getRotation() < 270){
+        playerSprite.setScale((playerSprite.getScale().x) ,abs(playerSprite.getScale().y) * -1);
     }else{
-        playerSprite.setScale(abs(playerSprite.getScale().x) * 1 ,(playerSprite.getScale().y));
+        playerSprite.setScale((playerSprite.getScale().x) ,abs(playerSprite.getScale().y));
     }
 
     auto movement = movementVector * movementSpeed * dt.asSeconds();
