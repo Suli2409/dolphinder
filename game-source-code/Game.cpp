@@ -5,7 +5,7 @@
 
 Game::Game() : window(sf::VideoMode(WINDOW_SIZE_X, WINDOW_SIZE_Y), "Defender", sf::Style::Titlebar | sf::Style::Close)
 {
-    window.setFramerateLimit(60);
+    window.setVerticalSyncEnabled(true);
 }
 void Game::loop()
 {

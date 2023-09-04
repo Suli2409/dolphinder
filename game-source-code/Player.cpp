@@ -21,8 +21,10 @@ void Player::move(const sf::Vector2f &movement)
 sf::Vector2f Player::handleMovement(sf::Time dt)
 {
     movementVector *= movementDamping;
-    abs(movementVector.x) < 0.01 ? movementVector.x = 0 : movementVector.x = movementVector.x; //Clamp velocity when low
-    abs(movementVector.y) < 0.01 ? movementVector.y = 0 : movementVector.y = movementVector.y;
+    //Clamps velocity when near zero
+    movementVector.x *= !(abs(movementVector.x) < 0.01);
+    movementVector.y *= !(abs(movementVector.y) < 0.01);
+
     auto moveFactor = 1.0f;
     if((movingUp || movingDown) && (movingRight || movingLeft)){
         moveFactor = 1.0f / static_cast<float>(sqrt(2));
@@ -36,8 +38,8 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
         movementVector.x += moveFactor;
     if (movingLeft)
         movementVector.x -= moveFactor;
-    auto movement = movementVector;
-    movement *= (movementSpeed * dt.asSeconds());
+
+    auto movement = movementVector * movementSpeed * dt.asSeconds();
     return movement;
 }
 
