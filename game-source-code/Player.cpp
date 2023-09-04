@@ -1,7 +1,7 @@
 #include "Player.h"
 #include <math.h>
 
-Player::Player(float speed, float damping, float size, sf::Vector2f origin) : movementSpeed{speed}, movementDamping{damping}
+Player::Player(float speed, float damping, float size, float verticalRatio, sf::Vector2f origin) : movementSpeed{speed}, movementDamping{damping}, verticalSpeedRatio{verticalRatio}
 {
     playerSprite.setRadius(size);
     playerSprite.setPosition(origin.x-size/2,origin.y-size/2);
@@ -31,9 +31,9 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
     }
 
     if (movingUp)
-        movementVector.y -= moveFactor;
+        movementVector.y -= moveFactor * verticalSpeedRatio;
     if (movingDown)
-        movementVector.y += moveFactor;
+        movementVector.y += moveFactor * verticalSpeedRatio;
     if (movingRight)
         movementVector.x += moveFactor;
     if (movingLeft)
