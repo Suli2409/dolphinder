@@ -8,6 +8,7 @@
 bool GamePlay::start()
 {
     player = Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE,sf::Vector2f(WINDOW_SIZE_X/2,WINDOW_SIZE_Y/2));
+    eh.addEntity(std::make_unique<Enemy>(Enemy()));
     return true;
 }
 
@@ -33,6 +34,7 @@ void GamePlay::handleInputs(sf::Keyboard::Key key, bool state)
 void GamePlay::render(sf::RenderWindow& window)
 {
     player.drawPlayer(window);
+    window.draw(eh);
 }
 
 void GamePlay::update(sf::Time dt)

@@ -2,9 +2,13 @@
 #define GAMEPLAY_H
 #include <SFML/Graphics.hpp>
 #include <string>
-#include "Player.h"
+#include <memory>
 
+#include "Player.h"
 #include "StateManager.h"
+#include "EntityHandler.h"
+#include "Entity.h"
+#include "Enemy.h"
 #include "GameState.h"
 #include "MainMenu.h"
 
@@ -22,5 +26,6 @@ public:
 private:
     Player player;
     StateManager* sm = StateManager::get();
+    EntityHandler eh;
 };
 #endif
