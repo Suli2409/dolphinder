@@ -18,6 +18,9 @@ private:
     sf::Texture playerTexture;
     sf::Sprite playerSprite;
 
+    sf::Texture gunTexture;
+    sf::Sprite gunSprite;
+
     bool movingUp = false;
     bool movingDown = false;
     bool movingRight = false;

@@ -5,9 +5,17 @@ Player::Player(float speed, float damping, float size, float verticalRatio, sf::
 {
     playerTexture.loadFromFile("resources/DolphinIdle.png");
     playerSprite.setTexture(playerTexture);
+    gunTexture.loadFromFile("resources/Gun.png");
+    gunSprite.setTexture(gunTexture);
+
     playerSprite.setOrigin(playerTexture.getSize().x/2,playerTexture.getSize().y/2);
-    playerSprite.setScale(-size,size);
     playerSprite.setPosition(origin.x/2,origin.y/2);
+
+    gunSprite.setOrigin(gunTexture.getSize().x/2,gunTexture.getSize().y/2);
+    gunSprite.setPosition(playerSprite.getPosition().x,playerSprite.getPosition().y);
+
+    playerSprite.setScale(-size,size);
+    gunSprite.setScale(-size,size);
 }
 
 void Player::update(sf::Time dt)
@@ -18,6 +26,7 @@ void Player::update(sf::Time dt)
 void Player::move(const sf::Vector2f &movement)
 {
     playerSprite.move(movement);
+    gunSprite.move(movement);
 }
 
 sf::Vector2f Player::handleMovement(sf::Time dt)
@@ -42,8 +51,10 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
 
     if(playerSprite.getRotation() > 90 && playerSprite.getRotation() < 270){
         playerSprite.setScale((playerSprite.getScale().x) ,abs(playerSprite.getScale().y) * -1);
+        gunSprite.setScale(abs(gunSprite.getScale().x) ,gunSprite.getScale().y);
     }else{
         playerSprite.setScale((playerSprite.getScale().x) ,abs(playerSprite.getScale().y));
+        gunSprite.setScale(abs(gunSprite.getScale().x) * -1 ,gunSprite.getScale().y);
     }
 
     auto movement = movementVector * movementSpeed * dt.asSeconds();
@@ -78,5 +89,6 @@ sf::Vector2f Player::getPos()
 
 void Player::drawPlayer(sf::RenderWindow &window)
 {  
+    window.draw(gunSprite);
     window.draw(playerSprite);
 }

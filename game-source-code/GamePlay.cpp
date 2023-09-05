@@ -6,7 +6,7 @@
 #define VERTICAL_SPEED 0.5f
 #define PLAYER_SIZE 2.f
 
-GamePlay::GamePlay() : player(Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, VERTICAL_SPEED, sf::Vector2f(WINDOW_SIZE_X/2,WINDOW_SIZE_Y/2)))
+GamePlay::GamePlay() : player(Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, VERTICAL_SPEED, sf::Vector2f(WINDOW_SIZE_X,WINDOW_SIZE_Y)))
 {
     
 }
