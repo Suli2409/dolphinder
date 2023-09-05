@@ -1,0 +1,14 @@
+#ifndef ENENMY_H
+#define ENEMY_H
+#include "Entity.h"
+
+class Enemy : public Entity
+{
+public:
+    Enemy();
+    virtual void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
+private:
+    sf::Texture enemyTexture;
+    sf::Sprite enemySprite;
+};
+#endif
