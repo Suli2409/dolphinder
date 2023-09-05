@@ -3,9 +3,19 @@
 
 Player::Player(float speed, float damping, float size, float verticalRatio, sf::Vector2f origin) : movementSpeed{speed}, movementDamping{damping}, verticalSpeedRatio{verticalRatio}
 {
-    playerSprite.setRadius(size);
-    playerSprite.setPosition(origin.x-size/2,origin.y-size/2);
-    playerSprite.setFillColor(sf::Color::Red);
+    playerTexture.loadFromFile("resources/DolphinIdle.png");
+    playerSprite.setTexture(playerTexture);
+    gunTexture.loadFromFile("resources/Gun.png");
+    gunSprite.setTexture(gunTexture);
+
+    playerSprite.setOrigin(playerTexture.getSize().x/2,playerTexture.getSize().y/2);
+    playerSprite.setPosition(origin.x/2,origin.y/2);
+
+    gunSprite.setOrigin(gunTexture.getSize().x/2,gunTexture.getSize().y/2);
+    gunSprite.setPosition(playerSprite.getPosition().x,playerSprite.getPosition().y);
+
+    playerSprite.setScale(-size,size);
+    gunSprite.setScale(-size,size);
 }
 
 void Player::update(sf::Time dt)
@@ -16,14 +26,12 @@ void Player::update(sf::Time dt)
 void Player::move(const sf::Vector2f &movement)
 {
     playerSprite.move(movement);
+    gunSprite.move(movement);
 }
 
 sf::Vector2f Player::handleMovement(sf::Time dt)
 {
     movementVector *= movementDamping;
-    //Clamps velocity when near zero
-    movementVector.x *= !(abs(movementVector.x) < 0.01);
-    movementVector.y *= !(abs(movementVector.y) < 0.01);
 
     auto moveFactor = 1.0f;
     if((movingUp || movingDown) && (movingRight || movingLeft)){
@@ -38,6 +46,16 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
         movementVector.x += moveFactor;
     if (movingLeft)
         movementVector.x -= moveFactor;
+
+    playerSprite.setRotation(atan2(movementVector.y,movementVector.x) * 180 / M_PI);
+
+    if(playerSprite.getRotation() > 90 && playerSprite.getRotation() < 270){
+        playerSprite.setScale((playerSprite.getScale().x) ,abs(playerSprite.getScale().y) * -1);
+        gunSprite.setScale(abs(gunSprite.getScale().x) ,gunSprite.getScale().y);
+    }else{
+        playerSprite.setScale((playerSprite.getScale().x) ,abs(playerSprite.getScale().y));
+        gunSprite.setScale(abs(gunSprite.getScale().x) * -1 ,gunSprite.getScale().y);
+    }
 
     auto movement = movementVector * movementSpeed * dt.asSeconds();
     return movement;
@@ -71,5 +89,6 @@ sf::Vector2f Player::getPos()
 
 void Player::drawPlayer(sf::RenderWindow &window)
 {  
+    window.draw(gunSprite);
     window.draw(playerSprite);
 }

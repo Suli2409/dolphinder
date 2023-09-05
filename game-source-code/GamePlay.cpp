@@ -4,11 +4,15 @@
 #define PLAYER_SPEED 100.f
 #define PLAYER_DAMPING 0.9f
 #define VERTICAL_SPEED 0.5f
-#define PLAYER_SIZE 25.f
+#define PLAYER_SIZE 2.f
+
+GamePlay::GamePlay() : player(Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, VERTICAL_SPEED, sf::Vector2f(WINDOW_SIZE_X,WINDOW_SIZE_Y)))
+{
+    
+}
 
 bool GamePlay::start()
 {
-    player = Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, VERTICAL_SPEED, sf::Vector2f(WINDOW_SIZE_X/2,WINDOW_SIZE_Y/2));
     eh.addEntity(std::make_unique<Enemy>(Enemy()));
     return true;
 }
