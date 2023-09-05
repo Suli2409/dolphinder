@@ -6,6 +6,7 @@ class Enemy : public Entity
 {
 public:
     Enemy();
+    Enemy(const Enemy& e);
     virtual void drawEnt(sf::RenderTarget& target, sf::RenderStates states) const override;
 private:
     sf::Texture enemyTexture;
