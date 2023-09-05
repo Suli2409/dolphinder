@@ -2,10 +2,10 @@
 #define ENTITY_H
 #include <SFML/Graphics.hpp>
 
-class Entity : sf::Drawable, sf::Transformable
+class Entity
 {
 public:
-    virtual void draw(sf::RenderTarget& target, sf::RenderStates states) const;
+    virtual void drawEnt(sf::RenderTarget& target, sf::RenderStates states) const = 0;
     virtual ~Entity(){};
 };
 #endif

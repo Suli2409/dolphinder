@@ -10,6 +10,6 @@ void EntityHandler::draw(sf::RenderTarget &target, sf::RenderStates states) cons
 {
     for (auto iter = entities.begin(); iter != entities.end(); iter++)
     {
-        (*iter)->draw(target, states);
+        (*iter)->drawEnt(target, states);
     }
 }

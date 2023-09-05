@@ -2,11 +2,11 @@
 
 Enemy::Enemy()
 {
-    enemyTexture.loadFromFile("resources/Enemy.png");
+    enemyTexture.loadFromFile("resources/SplashScreen.png");
     enemySprite.setTexture(enemyTexture);
 }
 
-void Enemy::draw(sf::RenderTarget& target, sf::RenderStates states) const
+void Enemy::drawEnt(sf::RenderTarget& target, sf::RenderStates states) const
 {
     target.draw(enemySprite, states);
 }
