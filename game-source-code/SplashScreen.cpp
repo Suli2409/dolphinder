@@ -10,9 +10,7 @@ bool SplashScreen::start()
     textMap["keys to move"] = AniText(sf::String("keys to move"),titleFont,40,sf::Vector2i(350,600));
     sprites["wasd"].setTexture(textures["wasd"]);
 
-    sprites["wasd"].setOrigin(textures["wasd"].getSize().x/2,textures["wasd"].getSize().y/2);
-    sprites["wasd"].setPosition(350,500);
-    sprites["wasd"].setColor(sf::Color::White);
+    sprites["wasd"] = AniSprite(textures["wasd"],sf::Vector2f(1,1),sf::Vector2f(350,500),sf::Color::White);
     return true;
 }
 
@@ -43,9 +41,10 @@ void SplashScreen::render(sf::RenderWindow& window)
 
 void SplashScreen::update(sf::Time dt)
 {
-    textMap["title"].wiggleText(1.f,2.f,dt);
-    textMap["Use the"].wiggleText(1.f,2.f,dt);
-    textMap["keys to move"].wiggleText(1.f,2.f,dt);
+    textMap["title"].wiggle(1.f,2.f,dt);
+    textMap["Use the"].wiggle(1.f,2.f,dt);
+    textMap["keys to move"].wiggle(1.f,2.f,dt);
+    sprites["wasd"].wiggle(1.f,2.f,dt);
 }
 
 template <typename T>

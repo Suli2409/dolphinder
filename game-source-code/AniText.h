@@ -1,17 +1,25 @@
 #ifndef ANITEXT_H
 #define ANITEXT_H
 #include <SFML/Graphics.hpp>
+#include "Animatable.h"
 
-class AniText : public sf::Text
+class AniText : public sf::Text, public Animatable
 {
 public:
     AniText(){}
-    AniText(const sf::String& text, sf::Font &font, int size, const sf::Vector2i& position);
-    void wiggleText(float wiggleAmount, float speed, sf::Time dt);
-
-private:
-    bool isClockwise = true;
-    bool isUp = true;
+    AniText(const sf::String& text, sf::Font &font, int size, const sf::Vector2i& position, const sf::Color& color = sf::Color::White)
+    {
+        this->setString(text);
+        this->setFont(font);
+        this->setCharacterSize(size);
+        this->setOrigin(this->getLocalBounds().getSize().x / 2, this->getLocalBounds().getSize().y / 2);
+        this->setPosition(sf::Vector2f(position));
+        this->setFillColor(color);
+    }
+    void wiggle(float wiggleAmount, float speed, sf::Time dt)
+    {
+        Animatable::wiggle(*this, wiggleAmount, speed, dt);
+    }
 };
 
 #endif
