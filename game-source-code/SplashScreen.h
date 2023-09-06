@@ -10,6 +10,8 @@
 class SplashScreen : public GameState
 {
     typedef std::map<std::string, AniText> TextMap;
+    typedef std::map<std::string, sf::Texture> TextureMap;
+    typedef std::map<std::string, sf::Sprite> SpriteMap;
 public:
     SplashScreen(){};
     bool exit(){return true;}
@@ -19,9 +21,12 @@ public:
     virtual void handleInputs(sf::Keyboard::Key key, bool state) override;
     virtual void render(sf::RenderWindow& window) override;
 private:
-    void drawText(sf::RenderWindow& window);
+    template <typename T>
+    void drawObjects(sf::RenderWindow& window, std::map<std::string,T>& map);
     sf::Font titleFont;
     TextMap textMap;
+    TextureMap textures;
+    SpriteMap sprites;
     StateManager* sm = StateManager::get();
 };
 #endif
