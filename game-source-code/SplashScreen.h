@@ -1,15 +1,15 @@
 #ifndef SPLASHSCREEN_H
 #define SPLASHSCREEN_H
 #include <SFML/Graphics.hpp>
-#include <string>
+#include <map>
 #include "StateManager.h"
 #include "AniText.h"
 #include "GameState.h"
 #include "MainMenu.h"
 
 class SplashScreen : public GameState
-
 {
+    typedef std::map<std::string, AniText> TextMap;
 public:
     SplashScreen(){};
     bool exit(){return true;}
@@ -19,8 +19,9 @@ public:
     virtual void handleInputs(sf::Keyboard::Key key, bool state) override;
     virtual void render(sf::RenderWindow& window) override;
 private:
+    void drawText(sf::RenderWindow& window);
     sf::Font titleFont;
-    AniText titleText = AniText();
+    TextMap textMap;
     StateManager* sm = StateManager::get();
 };
 #endif
