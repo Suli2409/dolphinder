@@ -19,6 +19,11 @@ public:
     {
         Animatable::wiggle(*this, wiggleAmount, speed, dt);
     }
+
+    void colourLerp(sf::Color color1, sf::Color color2, float speed, sf::Time dt)
+    {
+        Animatable::colourLerp(*this, color1, color2, speed, dt);
+    }
 };
 
 #endif
