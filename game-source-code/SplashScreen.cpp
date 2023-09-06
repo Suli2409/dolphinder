@@ -2,8 +2,8 @@
 
 bool SplashScreen::start()
 {
-    splashTexture.loadFromFile("resources/SplashScreen.png");
-    splashSprite.setTexture(splashTexture);
+    titleFont.loadFromFile("resources/RobotInvaders.ttf");
+    titleText = AniText(sf::String("DOLPHIN-DER"),titleFont,180,sf::Vector2i(800,150));
     return true;
 }
 
@@ -28,5 +28,10 @@ void SplashScreen::handleInputs(sf::Keyboard::Key key, bool state)
 
 void SplashScreen::render(sf::RenderWindow& window)
 {
-    window.draw(splashSprite);
+    window.draw(titleText);
+}
+
+void SplashScreen::update(sf::Time dt)
+{
+    titleText.wiggleText(1.f,2.f,dt);
 }
