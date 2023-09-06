@@ -1,15 +1,19 @@
 #ifndef ENENMY_H
 #define ENEMY_H
+#include <math.h>
 #include "Entity.h"
 
-class Enemy : public Entity
-{
+class Enemy : public Entity {
 public:
     Enemy();
     Enemy(const Enemy& e);
     virtual void drawEnt(sf::RenderTarget& target, sf::RenderStates states) const override;
+    virtual void update(sf::Time dt) override;
+    sf::Vector2f handleMovement(sf::Time dt);
 private:
     sf::Texture enemyTexture;
     sf::Sprite enemySprite;
+    sf::Vector2f velocity;
+    float movementSpeed = 5.f;
 };
 #endif

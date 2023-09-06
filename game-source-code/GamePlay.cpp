@@ -13,7 +13,10 @@ GamePlay::GamePlay() : player(Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, 
 
 bool GamePlay::start()
 {
+    for (auto i = 0; i < 10; i++)
+    {
     eh.addEntity(std::make_unique<Enemy>(Enemy()));
+    }
     return true;
 }
 
@@ -45,4 +48,5 @@ void GamePlay::render(sf::RenderWindow& window)
 void GamePlay::update(sf::Time dt)
 {
     player.update(dt);
+    eh.update(dt);
 }

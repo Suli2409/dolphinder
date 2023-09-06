@@ -10,6 +10,7 @@ public:
     typedef std::unique_ptr<Entity> entPtr;
     EntityHandler(){};
     bool addEntity(entPtr entity);
+    void update(sf::Time dt = sf::seconds(1.0f));
 private:
     virtual void draw(sf::RenderTarget& target, sf::RenderStates states) const;
     std::vector<entPtr> entities;
