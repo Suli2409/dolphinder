@@ -3,7 +3,10 @@
 bool SplashScreen::start()
 {
     titleFont.loadFromFile("resources/RobotInvaders.ttf");
-    textMap["titleText"] = AniText(sf::String("DOLPHIN-DER"),titleFont,180,sf::Vector2i(800,150));
+    textMap["title"] = AniText(sf::String("DOLPHIN-DER"),titleFont,180,sf::Vector2i(800,120));
+    textMap["instruction"] = AniText(sf::String("PRESS ANY BUTTON"),titleFont,60,sf::Vector2i(800,750));
+    textMap["Use the"] = AniText(sf::String("Use the"),titleFont,40,sf::Vector2i(350,350));
+    textMap["keys to move"] = AniText(sf::String("keys to move"),titleFont,40,sf::Vector2i(350,600));
     return true;
 }
 
@@ -33,7 +36,9 @@ void SplashScreen::render(sf::RenderWindow& window)
 
 void SplashScreen::update(sf::Time dt)
 {
-    textMap["titleText"].wiggleText(1.f,2.f,dt);
+    textMap["title"].wiggleText(1.f,2.f,dt);
+    textMap["Use the"].wiggleText(1.f,2.f,dt);
+    textMap["keys to move"].wiggleText(1.f,2.f,dt);
 }
 
 void SplashScreen::drawText(sf::RenderWindow& window)
