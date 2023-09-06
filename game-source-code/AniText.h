@@ -7,7 +7,7 @@ class AniText : public sf::Text, public Animatable
 {
 public:
     AniText(){}
-    AniText(const sf::String& text, sf::Font &font, int size, const sf::Vector2i& position, const sf::Color& color = sf::Color::White)
+    AniText(const std::string& text, sf::Font &font, int size, const sf::Vector2i& position, const sf::Color& color = sf::Color::White)
     {
         this->setString(text);
         this->setFont(font);

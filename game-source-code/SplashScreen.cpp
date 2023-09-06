@@ -3,10 +3,12 @@
 bool SplashScreen::start()
 {
     titleFont.loadFromFile("resources/RobotInvaders.ttf");
-    textMap["title"] = AniText(sf::String("DOLPHIN-DER"),titleFont,180,sf::Vector2i(800,120));
-    textMap["instruction"] = AniText(sf::String("PRESS ANY BUTTON"),titleFont,60,sf::Vector2i(800,750));
-    textMap["Use the"] = AniText(sf::String("Use the"),titleFont,40,sf::Vector2i(350,350));
-    textMap["keys to move"] = AniText(sf::String("keys to move"),titleFont,40,sf::Vector2i(350,600));
+    textMap["title"] = AniText("DOLPHIN-DER",titleFont,180,sf::Vector2i(800,120),sf::Color::White);
+    textMap["title"].setOutlineThickness(8.f);
+    textMap["title"].setOutlineColor(sf::Color(86,176,255));
+    textMap["instruction"] = AniText("PRESS ANY BUTTON",titleFont,60,sf::Vector2i(800,750));
+    textMap["Use the"] = AniText("Use the",titleFont,40,sf::Vector2i(350,350));
+    textMap["keys to move"] = AniText("keys to move",titleFont,40,sf::Vector2i(350,600));
 
     textures["wasd"].loadFromFile("resources/WASD.png");
     sprites["wasd"] = AniSprite(textures["wasd"],sf::Vector2f(1,1),sf::Vector2f(350,500),sf::Color::White);
@@ -49,7 +51,8 @@ void SplashScreen::update(sf::Time dt)
     textMap["keys to move"].wiggle(1.f,2.f,dt);
     sprites["wasd"].wiggle(1.f,2.f,dt);
     sprites["dolphin"].wiggle(1.f,2.f,dt);
-    textMap["instruction"].colourLerp(sf::Color::White,sf::Color::Cyan,5.f,dt);
+    textMap["instruction"].colourLerp(sf::Color::Black,sf::Color(86,176,255),5.f,dt);
+    sprites["wasd"].colourLerp(sf::Color::Red,sf::Color::Blue,5.f,dt);
 }
 
 template <typename T>
