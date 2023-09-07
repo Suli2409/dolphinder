@@ -5,6 +5,7 @@
 #include "StateManager.h"
 #include "GameState.h"
 #include "GamePlay.h"
+#include "SplashScreen.h"
 
 class MainMenu : public GameState
 {
@@ -24,6 +25,8 @@ private:
     TextMap textMap;
     TextureMap textures;
     SpriteMap sprites;
+    std::vector<AniText*> menuItems;
+    int currentMenuItem = 0;
     StateManager *sm = StateManager::get();
 };
 #endif
