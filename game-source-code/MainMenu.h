@@ -1,7 +1,7 @@
 #ifndef MAINMENU_H
 #define MAINMENU_H
 #include <SFML/Graphics.hpp>
-#include <string>
+#include <vector>
 #include "StateManager.h"
 #include "GameState.h"
 #include "GamePlay.h"
@@ -12,14 +12,18 @@ public:
     MainMenu(){};
     bool exit() { return true; }
     virtual bool start() override;
-    virtual void update(sf::Time dt = sf::seconds(1.0f)) override{};
+    virtual void update(sf::Time dt = sf::seconds(1.0f)) override;
     virtual void handleEvents(sf::Event &event) override;
     virtual void handleInputs(sf::Keyboard::Key key, bool state) override;
     virtual void render(sf::RenderWindow &window) override;
 
 private:
-    sf::Texture splashTexture;
-    sf::Sprite splashSprite;
+    template <typename T>
+    void drawObjects(sf::RenderWindow& window, std::map<std::string,T>& map);
+    sf::Font titleFont;
+    TextMap textMap;
+    TextureMap textures;
+    SpriteMap sprites;
     StateManager *sm = StateManager::get();
 };
 #endif

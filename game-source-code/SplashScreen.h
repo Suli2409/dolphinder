@@ -3,16 +3,11 @@
 #include <SFML/Graphics.hpp>
 #include <map>
 #include "StateManager.h"
-#include "AniText.h"
-#include "AniSprite.h"
 #include "GameState.h"
 #include "MainMenu.h"
 
 class SplashScreen : public GameState
 {
-    typedef std::map<std::string, AniText> TextMap;
-    typedef std::map<std::string, sf::Texture> TextureMap;
-    typedef std::map<std::string, AniSprite> SpriteMap;
 public:
     SplashScreen(){};
     bool exit(){return true;}
