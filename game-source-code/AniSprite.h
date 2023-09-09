@@ -7,22 +7,43 @@ class AniSprite : public sf::Sprite, public Animatable
 {
 public:
     AniSprite(){}
-    AniSprite(const sf::Texture &texture,const sf::Vector2f& scale, const sf::Vector2f& position, const sf::Color& color){
-    this->setTexture(texture);
-    this->setScale(scale);
-    this->setOrigin(this->getLocalBounds().getSize().x / 2, this->getLocalBounds().getSize().y / 2);
-    this->setPosition(position);
-    this->setColor(color);
+    AniSprite(const sf::Texture &texture,const sf::Vector2f& scale, const sf::Vector2f& position, const sf::Color& color)
+    {
+        setTexture(texture);
+        setScale(scale);
+        setOrigin(this->getLocalBounds().getSize().x / 2, this->getLocalBounds().getSize().y / 2);
+        setPosition(position);
+        setColor(color);
     }
 
-    void wiggle(float wiggleAmount, float speed, sf::Time dt)
+    virtual void wiggle(float wiggleAmount, float speed, sf::Time dt)  override
     {
-        Animatable::wiggle(*this, wiggleAmount, speed, dt);
+        auto angle = getRotation();
+        speed = isClockwise ? speed : -speed;
+
+        if (angle > wiggleAmount && angle < 180 && isClockwise)
+            isClockwise = false;
+        else if ((angle - 360) < -wiggleAmount && angle > 180 && !isClockwise)
+            isClockwise = true;
+
+        rotate(speed * dt.asSeconds());
     }
 
-    void colourLerp(sf::Color color1, sf::Color color2, float speed, sf::Time dt)
+    virtual void colourLerp(sf::Color colour1, sf::Color colour2, float speed, sf::Time dt) override
     {
-        Animatable::colourLerp(*this, color1, color2, speed, dt);
+        colourTarget = isColour ? colour1 : colour2;
+        auto colour = getColor();
+        auto r = ((colourTarget.r - colour.r) * speed * dt.asSeconds());
+        auto g = ((colourTarget.g - colour.g) * speed * dt.asSeconds());
+        auto b = ((colourTarget.b - colour.b) * speed * dt.asSeconds());
+        auto a = ((colourTarget.a - colour.a) * speed * dt.asSeconds());
+        colour.r += r < 0 ? floor(r) : ceil(r);
+        colour.g += g < 0 ? floor(g) : ceil(g);
+        colour.b += b < 0 ? floor(b) : ceil(b);
+        colour.a += a < 0 ? floor(a) : ceil(a);
+        if(colour == colourTarget)
+            isColour = !isColour;
+        setColor(sf::Color(colour));
     }
 };
 

@@ -6,11 +6,10 @@
 class Animatable
 {
 public:
-    virtual void wiggle(sf::Transformable& object, float wiggleAmount, float speed, sf::Time dt);
-    virtual void colourLerp(sf::Sprite& object, sf::Color color1, sf::Color color2, float speed, sf::Time dt);
-    virtual void colourLerp(sf::Text& object, sf::Color color1, sf::Color color2, float speed, sf::Time dt);
+    virtual void wiggle(float wiggleAmount, float speed, sf::Time dt) = 0;
+    virtual void colourLerp(sf::Color colour1, sf::Color colour2, float speed, sf::Time dt) = 0;
     virtual ~Animatable(){};
-private:
+protected:
     bool isClockwise = true;
     bool isDown = true;
     bool isRight = true;
