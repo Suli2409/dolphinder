@@ -6,7 +6,7 @@ class StateManager
 {
 public:
     static StateManager *get() { return &stateManager;};
-    static void setNextState(GameState *newState);;
+    static void setNextState(GameState *newState);
     static void changeState();
     static GameState *currentState;
     static GameState *nextState;
