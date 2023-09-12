@@ -79,14 +79,7 @@ void Player::handleDirectionalInput(sf::Keyboard::Key key, bool keyState)
 {
     switch (key)
     {
-     case sf::Keyboard::Left:
-        if(!keyState)
-           // aimingRight = false;
-        break;
-     case sf::Keyboard::Right:
-        if(!keyState)
-           // aimingRight = true;
-        break;
+    //TODO Shooting
     default:
         break;
     }
