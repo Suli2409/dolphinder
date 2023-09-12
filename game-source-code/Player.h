@@ -21,10 +21,7 @@ private:
     sf::Texture gunTexture;
     sf::Sprite gunSprite;
 
-    bool movingUp = false;
-    bool movingDown = false;
-    bool movingRight = false;
-    bool movingLeft = false;
+    bool aimingRight = false;
     float movementSpeed;
     float movementDamping;
     float verticalSpeedRatio;

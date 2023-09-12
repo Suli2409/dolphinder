@@ -34,6 +34,17 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
     movementVector *= movementDamping;
 
     auto moveFactor = 1.0f;
+    auto movingUp = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W);
+    auto movingDown = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S);
+    auto movingLeft = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A);
+    auto movingRight = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D);
+
+    auto rightAim = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right);
+    auto leftAim = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left);
+
+    if(rightAim || leftAim)
+        aimingRight = rightAim || !(leftAim);
+
     if((movingUp || movingDown) && (movingRight || movingLeft)){
         moveFactor = 1.0f / static_cast<float>(sqrt(2));
     }
@@ -51,11 +62,14 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
 
     if(playerSprite.getRotation() > 90 && playerSprite.getRotation() < 270){
         playerSprite.setScale((playerSprite.getScale().x) ,abs(playerSprite.getScale().y) * -1);
-        gunSprite.setScale(abs(gunSprite.getScale().x) ,gunSprite.getScale().y);
     }else{
         playerSprite.setScale((playerSprite.getScale().x) ,abs(playerSprite.getScale().y));
-        gunSprite.setScale(abs(gunSprite.getScale().x) * -1 ,gunSprite.getScale().y);
     }
+
+    if(aimingRight)
+        gunSprite.setScale(abs(gunSprite.getScale().x) * -1 ,gunSprite.getScale().y);
+    else
+        gunSprite.setScale(abs(gunSprite.getScale().x) ,gunSprite.getScale().y);
 
     auto movement = movementVector * movementSpeed * dt.asSeconds();
     return movement;
@@ -65,17 +79,13 @@ void Player::handleDirectionalInput(sf::Keyboard::Key key, bool keyState)
 {
     switch (key)
     {
-    case sf::Keyboard::W:
-        movingUp = keyState;
+     case sf::Keyboard::Left:
+        if(!keyState)
+           // aimingRight = false;
         break;
-     case sf::Keyboard::A:
-        movingLeft = keyState;
-        break;
-     case sf::Keyboard::S:
-        movingDown = keyState;
-        break;
-     case sf::Keyboard::D:
-        movingRight = keyState;
+     case sf::Keyboard::Right:
+        if(!keyState)
+           // aimingRight = true;
         break;
     default:
         break;
