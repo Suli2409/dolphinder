@@ -11,9 +11,9 @@ public:
     virtual void update(sf::Time dt) override;
     sf::Vector2f handleMovement(sf::Time dt);
 private:
-    sf::Texture enemyTexture;
-    sf::Sprite enemySprite;
-    sf::Vector2f velocity;
+    void checkBounds();
+    virtual void move(const sf::Vector2f &movement) override;
+
     float movementSpeed = 5.f;
 };
 #endif

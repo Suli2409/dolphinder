@@ -15,6 +15,7 @@ bool GamePlay::start()
 {
     view.setViewport(sf::FloatRect(0.f, 0.2f, 1.f, 0.8f));
     player.setView(view);
+    eh.setView(view);
     for (auto i = 0; i < 10; i++)
     {
     eh.addEntity(std::make_unique<Enemy>(Enemy()));

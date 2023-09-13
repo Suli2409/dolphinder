@@ -3,7 +3,13 @@
 bool EntityHandler::addEntity(entPtr entity)
 {
     entities.push_back(std::move(entity));
+    entities.back()->setView(*view);
     return true;
+}
+
+void EntityHandler::setView(sf::View& currView)
+{
+    view = &currView;
 }
 
 void EntityHandler::update(sf::Time dt)
