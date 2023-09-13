@@ -5,6 +5,13 @@
 class StateManager
 {
 public:
+    struct Context
+        {
+            void setWindowContext(sf::RenderWindow& windowContext);
+            sf::RenderWindow* window;
+        };
+        
+    Context context;
     static StateManager *get() { return &stateManager;};
     static void setNextState(GameState *newState);
     static void changeState();

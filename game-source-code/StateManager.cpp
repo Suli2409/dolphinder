@@ -1,5 +1,10 @@
 #include "StateManager.h"
 
+void StateManager::Context::setWindowContext(sf::RenderWindow& windowContext)
+{
+    Context::window = &windowContext;
+}
+
 void StateManager::setNextState(GameState *newState)
 {
     nextState = newState;

@@ -16,7 +16,7 @@ public:
     virtual void handleEvents(sf::Event& event) = 0;
     virtual void handleInputs(sf::Keyboard::Key key, bool state) = 0;
     virtual void update(sf::Time dt) = 0;
-    virtual void render(sf::RenderWindow& window) = 0;
+    virtual void render() = 0;
     virtual ~GameState(){};
 };
 #endif

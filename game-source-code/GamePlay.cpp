@@ -13,6 +13,7 @@ GamePlay::GamePlay() : player(Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, 
 
 bool GamePlay::start()
 {
+    view.setSize(100,100);
     for (auto i = 0; i < 10; i++)
     {
     eh.addEntity(std::make_unique<Enemy>(Enemy()));
@@ -39,10 +40,11 @@ void GamePlay::handleInputs(sf::Keyboard::Key key, bool state)
         }
 }
 
-void GamePlay::render(sf::RenderWindow& window)
+void GamePlay::render()
 {
-    player.drawPlayer(window);
-    window.draw(eh);
+    sm->context.window->setView(view);
+    player.drawPlayer(*(sm->context.window));
+    sm->context.window->draw(eh);
 }
 
 void GamePlay::update(sf::Time dt)

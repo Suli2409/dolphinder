@@ -22,10 +22,11 @@ public:
     virtual void update(sf::Time dt) override;
     virtual void handleEvents(sf::Event& event) override;
     virtual void handleInputs(sf::Keyboard::Key key, bool state) override;
-    virtual void render(sf::RenderWindow& window) override;
+    virtual void render() override;
 private:
     Player player;
     StateManager* sm = StateManager::get();
     EntityHandler eh;
+    sf::View view;
 };
 #endif

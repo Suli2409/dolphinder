@@ -9,6 +9,7 @@ Game::Game() : window(sf::VideoMode(WINDOW_SIZE_X, WINDOW_SIZE_Y), "Defender", s
 }
 void Game::loop()
 {
+    sm->context.setWindowContext(window);
     sf::Clock clock;
     sf::Time timeSinceLastUpdate = sf::Time::Zero;
     sm->currentState = new SplashScreen();
@@ -35,7 +36,7 @@ void Game::update(sf::Time dt)
 void Game::render()
 {
     window.clear();
-    sm->currentState->render(window);
+    sm->currentState->render();
     window.display();
 }
 

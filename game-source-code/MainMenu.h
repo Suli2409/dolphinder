@@ -16,11 +16,11 @@ public:
     virtual void update(sf::Time dt = sf::seconds(1.0f)) override;
     virtual void handleEvents(sf::Event &event) override;
     virtual void handleInputs(sf::Keyboard::Key key, bool state) override;
-    virtual void render(sf::RenderWindow &window) override;
+    virtual void render() override;
 
 private:
     template <typename T>
-    void drawObjects(sf::RenderWindow& window, std::map<std::string,T>& map);
+    void drawObjects(std::map<std::string,T>& map);
     sf::Font titleFont;
     TextMap textMap;
     TextureMap textures;

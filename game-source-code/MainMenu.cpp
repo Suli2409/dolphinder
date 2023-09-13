@@ -51,10 +51,10 @@ void MainMenu::handleInputs(sf::Keyboard::Key key, bool state)
     }
 }
 
-void MainMenu::render(sf::RenderWindow &window)
+void MainMenu::render()
 {
-    drawObjects(window,textMap);
-    drawObjects(window,sprites);
+    drawObjects(textMap);
+    drawObjects(sprites);
 }
 
 void MainMenu::update(sf::Time dt)
@@ -73,9 +73,9 @@ void MainMenu::update(sf::Time dt)
 }
 
 template <typename T>
-void MainMenu::drawObjects(sf::RenderWindow& window, std::map<std::string, T>& map)
+void MainMenu::drawObjects(std::map<std::string, T>& map)
 {
     for (auto iter : map)
-        window.draw(iter.second);
+        sm->context.window->draw(iter.second);
     
 }
