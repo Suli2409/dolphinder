@@ -25,6 +25,7 @@ TEST_CASE("Initial State added correctly")
 TEST_CASE("State changed correctly")
 {
     auto stateManager = StateManager::get();
+    stateManager->currentState = new SplashScreen();
     stateManager->nextState = new MainMenu();
     stateManager->changeState();
     auto mainmenu = MainMenu();
