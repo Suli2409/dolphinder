@@ -13,7 +13,8 @@ GamePlay::GamePlay() : player(Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, 
 
 bool GamePlay::start()
 {
-    view.setSize(100,100);
+    view.setViewport(sf::FloatRect(0.f, 0.2f, 1.f, 0.8f));
+    player.setView(view);
     for (auto i = 0; i < 10; i++)
     {
     eh.addEntity(std::make_unique<Enemy>(Enemy()));

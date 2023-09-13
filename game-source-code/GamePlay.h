@@ -27,6 +27,7 @@ private:
     Player player;
     StateManager* sm = StateManager::get();
     EntityHandler eh;
-    sf::View view;
+    sf::View view{sf::Vector2f(sm->context.window->getSize().x/2, sm->context.window->getSize().y/2),
+    sf::Vector2f(sm->context.window->getSize().x, sm->context.window->getSize().y * 0.8f)};
 };
 #endif

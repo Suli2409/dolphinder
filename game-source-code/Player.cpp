@@ -20,6 +20,9 @@ Player::Player(float speed, float damping, float size, float verticalRatio, sf::
 
 void Player::update(sf::Time dt)
 {
+    if(view != nullptr){
+        checkBounds();
+    }
     move(handleMovement(dt));
 }
 
@@ -97,8 +100,29 @@ sf::Vector2f Player::getPos()
     return playerSprite.getPosition();
 }
 
+void Player::setView(sf::View& currView)
+{
+    view = &currView;
+}
+
 void Player::drawPlayer(sf::RenderWindow &window)
 {  
     window.draw(gunSprite);
     window.draw(playerSprite);
+}
+
+void Player::checkBounds(){
+    auto playerBounds = gunSprite.getGlobalBounds();
+    auto boundsOffset = playerBounds.getSize().y*2;
+    auto bounds = view->getViewport();
+    auto boundSize = view->getSize().y;
+    auto playerHeight = playerBounds.height;
+    if(playerBounds.top <= (boundsOffset)){
+        movementVector = sf::Vector2f(movementVector.x,-movementVector.y);
+        move(sf::Vector2f(0.f,(boundsOffset) - playerBounds.top));
+    }
+     else if(playerBounds.top + playerHeight >= (bounds.top + bounds.height)*boundSize){
+        movementVector = sf::Vector2f(movementVector.x,-movementVector.y);
+        move(sf::Vector2f(0.f,((bounds.top + bounds.height)*boundSize - (playerBounds.top + playerHeight))));
+    }
 }
