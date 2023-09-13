@@ -34,11 +34,7 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
     movementVector *= movementDamping;
 
     auto moveFactor = 1.0f;
-    auto movingUp = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W);
-    auto movingDown = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S);
-    auto movingLeft = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A);
-    auto movingRight = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D);
-
+    
     auto rightAim = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right);
     auto leftAim = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left);
 
@@ -79,7 +75,18 @@ void Player::handleDirectionalInput(sf::Keyboard::Key key, bool keyState)
 {
     switch (key)
     {
-    //TODO Shooting
+    case sf::Keyboard::W:
+        movingUp = keyState;
+        break;
+     case sf::Keyboard::A:
+        movingLeft = keyState;
+        break;
+     case sf::Keyboard::S:
+        movingDown = keyState;
+        break;
+     case sf::Keyboard::D:
+        movingRight = keyState;
+        break;
     default:
         break;
     }

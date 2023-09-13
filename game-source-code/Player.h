@@ -22,6 +22,10 @@ private:
     sf::Sprite gunSprite;
 
     bool aimingRight = false;
+    bool movingUp = false;
+    bool movingDown = false;
+    bool movingLeft = false;
+    bool movingRight = false;
     float movementSpeed;
     float movementDamping;
     float verticalSpeedRatio;
