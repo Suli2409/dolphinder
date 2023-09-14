@@ -6,11 +6,12 @@ Enemy::Enemy()
     entitySprite.setTexture(entityTexture);
     entitySprite.setOrigin(entityTexture.getSize().x/2,entityTexture.getSize().y/2);
     entitySprite.setScale(-2.5f,2.5f);
-    entitySprite.setPosition(rand() % 400,rand() % 900);
+    entitySprite.setPosition(rand() % 5000 - 2500, rand() % 1500 - 750);
 }
 
 Enemy::Enemy(const Enemy &e)
-{
+{   
+    //TODO: Make texture loading Context base to stop unnecessary loads
     entitySprite = e.entitySprite;
     entityTexture.loadFromFile("resources/Enemy.png");
     entitySprite.setTexture(entityTexture);
@@ -22,7 +23,8 @@ void Enemy::drawEnt(sf::RenderTarget& target, sf::RenderStates states) const
 }
 
 sf::Vector2f Enemy::handleMovement(sf::Time dt)
-{
+{   
+    //(unseeded) Random walk - demonstrative purposes
     velocity.x += rand() % 3 + (-1);
     velocity.y += rand() % 3 + (-1);
 

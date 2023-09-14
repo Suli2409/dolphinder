@@ -47,7 +47,7 @@ bool GamePlay::start()
     surfaceWater.setPosition(0,-verticalBoundSize/2 + surfaceOffset);
 
     //Demonstrative of entity handling
-    for (auto i = 0; i < 10; i++)
+    for (auto i = 0; i < 20; i++)
     {
     eh.addEntity(std::make_unique<Enemy>(Enemy()));
     }
