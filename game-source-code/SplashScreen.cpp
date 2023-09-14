@@ -2,11 +2,12 @@
 
 bool SplashScreen::start()
 {
+    //TODO: Make coordinates relative to view, instead of absolute
     titleFont.loadFromFile("resources/RobotInvaders.ttf");
     textMap["title"] = AniText("DOLPHIN-DER",titleFont,180,sf::Vector2i(800,200),sf::Color::White);
     textMap["title"].setOutlineThickness(8.f);
     textMap["title"].setOutlineColor(sf::Color(8, 140, 255));
-    textMap["instruction"] = AniText("PRESS ANY BUTTON",titleFont,60,sf::Vector2i(800,750));
+    textMap["instruction"] = AniText("PRESS ANY BUTTON",titleFont,60,sf::Vector2i(800,750), sf::Color(86,176,255));
     textMap["Use the"] = AniText("Use the",titleFont,40,sf::Vector2i(350,400));
     textMap["keys to move"] = AniText("keys to move",titleFont,40,sf::Vector2i(350,650));
     textMap["Use the arrow"] = AniText("Use the arrow",titleFont,40,sf::Vector2i(1250,450));

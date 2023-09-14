@@ -97,7 +97,7 @@ void GamePlay::update(sf::Time dt)
 {
     auto windowSize = sm->context.window->getSize();
     view.setCenter((player.getPos().x >= -(horizontalBoundSize/2 - windowSize.x/2) && player.getPos().x <= (horizontalBoundSize/2 - windowSize.x/2)) ?  player.getPos().x : view.getCenter().x,
-        (player.getPos().y >= -(verticalBoundSize/2 - windowSize.y/3) && player.getPos().y <= (verticalBoundSize/2 - windowSize.y/2)) ?  player.getPos().y : view.getCenter().y);
+        (player.getPos().y >= -(verticalBoundSize/2 - windowSize.y/3) && player.getPos().y <= (verticalBoundSize/2 - windowSize.y/2*0.8)) ?  player.getPos().y : view.getCenter().y);
     player.update(dt);
     eh.update(dt);
 }
