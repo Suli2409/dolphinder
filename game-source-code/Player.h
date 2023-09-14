@@ -12,7 +12,7 @@ public:
     void handleDirectionalInput(sf::Keyboard::Key key, bool keyState);
     sf::Vector2f handleMovement(sf::Time dt);
     sf::Vector2f getPos();
-    void setView(sf::View& currView);
+    void setBounds(sf::FloatRect& currBounds);
 
 private:
     void move(const sf::Vector2f &movement);
@@ -35,7 +35,7 @@ private:
     float verticalSpeedRatio;
     sf::Vector2f movementVector = sf::Vector2f(0.f, 0.f);
 
-    sf::View* view = nullptr;
+    sf::FloatRect* bounds = nullptr;
 };
 
 #endif

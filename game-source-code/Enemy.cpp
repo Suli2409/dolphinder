@@ -6,7 +6,7 @@ Enemy::Enemy()
     entitySprite.setTexture(entityTexture);
     entitySprite.setOrigin(entityTexture.getSize().x/2,entityTexture.getSize().y/2);
     entitySprite.setScale(-2.5f,2.5f);
-    entitySprite.setPosition(600 + rand() % 400, 350 + rand() % 200);
+    entitySprite.setPosition(rand() % 400,rand() % 900);
 }
 
 Enemy::Enemy(const Enemy &e)
@@ -45,16 +45,15 @@ void Enemy::update(sf::Time dt)
 void Enemy::checkBounds(){
     auto entityBounds = entitySprite.getGlobalBounds();
     auto boundsOffset = entityBounds.getSize().y*2;
-    auto bounds = view->getViewport();
-    auto boundSize = view->getSize().y;
+    auto boundSize = bounds->height;
     auto entityHeight = entityBounds.height;
     if(entityBounds.top <= (boundsOffset)){
         velocity = sf::Vector2f(velocity.x,-velocity.y);
         move(sf::Vector2f(0.f,(boundsOffset) - entityBounds.top));
     }
-     else if(entityBounds.top + entityHeight >= (bounds.top + bounds.height)*boundSize){
+     else if(entityBounds.top + entityHeight >= (bounds->top + bounds->height)*boundSize){
         velocity = sf::Vector2f(velocity.x,-velocity.y);
-        move(sf::Vector2f(0.f,((bounds.top + bounds.height)*boundSize - (entityBounds.top + entityHeight))));
+        move(sf::Vector2f(0.f,((bounds->top + bounds->height)*boundSize - (entityBounds.top + entityHeight))));
     }
 }
 

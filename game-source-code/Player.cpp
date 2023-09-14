@@ -9,7 +9,7 @@ Player::Player(float speed, float damping, float size, float verticalRatio, sf::
     gunSprite.setTexture(gunTexture);
 
     playerSprite.setOrigin(playerTexture.getSize().x/2,playerTexture.getSize().y/2);
-    playerSprite.setPosition(origin.x/2,origin.y/2);
+    playerSprite.setPosition(origin.x,origin.y);
 
     gunSprite.setOrigin(gunTexture.getSize().x/2,gunTexture.getSize().y/2);
     gunSprite.setPosition(playerSprite.getPosition().x,playerSprite.getPosition().y);
@@ -20,7 +20,7 @@ Player::Player(float speed, float damping, float size, float verticalRatio, sf::
 
 void Player::update(sf::Time dt)
 {
-    if(view != nullptr){
+    if(bounds != nullptr){
         checkBounds();
     }
     move(handleMovement(dt));
@@ -100,9 +100,9 @@ sf::Vector2f Player::getPos()
     return playerSprite.getPosition();
 }
 
-void Player::setView(sf::View& currView)
+void Player::setBounds(sf::FloatRect& currBounds)
 {
-    view = &currView;
+    bounds = &currBounds;
 }
 
 void Player::drawPlayer(sf::RenderWindow &window)
@@ -114,15 +114,14 @@ void Player::drawPlayer(sf::RenderWindow &window)
 void Player::checkBounds(){
     auto playerBounds = gunSprite.getGlobalBounds();
     auto boundsOffset = playerBounds.getSize().y*2;
-    auto bounds = view->getViewport();
-    auto boundSize = view->getSize().y;
+    auto boundSize = bounds->height;
     auto playerHeight = playerBounds.height;
-    if(playerBounds.top <= (boundsOffset)){
+    if(playerBounds.top <= (bounds->top + boundsOffset)){
         movementVector = sf::Vector2f(movementVector.x,-movementVector.y);
-        move(sf::Vector2f(0.f,(boundsOffset) - playerBounds.top));
+        move(sf::Vector2f(0.f,(bounds->top + boundsOffset) - playerBounds.top));
     }
-     else if(playerBounds.top + playerHeight >= (bounds.top + bounds.height)*boundSize){
+     else if(playerBounds.top + playerHeight >= (bounds->top + boundSize - boundsOffset)){
         movementVector = sf::Vector2f(movementVector.x,-movementVector.y);
-        move(sf::Vector2f(0.f,((bounds.top + bounds.height)*boundSize - (playerBounds.top + playerHeight))));
+        move(sf::Vector2f(0.f,((bounds->top + boundSize - boundsOffset) - (playerBounds.top + playerHeight))));
     }
 }

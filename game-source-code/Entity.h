@@ -7,13 +7,13 @@ class Entity
 public:
     virtual void drawEnt(sf::RenderTarget& target, sf::RenderStates states) const = 0;
     virtual void update(sf::Time dt) = 0;
-    void setView(sf::View& currView){ view = &currView; }
+    void setBounds(sf::FloatRect& currBounds){ bounds = &currBounds; }
     virtual ~Entity(){};
 protected:
     sf::Texture entityTexture;
     sf::Sprite entitySprite;
     sf::Vector2f velocity;
-    sf::View* view = nullptr;
+    sf::FloatRect* bounds = nullptr;
 private:
     virtual void move(const sf::Vector2f &movement) = 0;
 };

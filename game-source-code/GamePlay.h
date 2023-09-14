@@ -27,7 +27,19 @@ private:
     Player player;
     StateManager* sm = StateManager::get();
     EntityHandler eh;
-    sf::View view{sf::Vector2f(sm->context.window->getSize().x/2, sm->context.window->getSize().y/2),
-    sf::Vector2f(sm->context.window->getSize().x, sm->context.window->getSize().y * 0.8f)};
+
+    //This gives a 0,0 centred coordinate system with bounds on either side
+    const float horizontalBoundSize = 6400.f;
+    const float verticalBoundSize = 1800.f;
+    sf::FloatRect bounds{-horizontalBoundSize/2,-verticalBoundSize/2,horizontalBoundSize,verticalBoundSize};
+
+    sf::View view{sf::Vector2f(0,0),
+        sf::Vector2f(sm->context.window->getSize().x, sm->context.window->getSize().y * 0.8f)};
+    sf::View hudView{sf::Vector2f(horizontalBoundSize*2,0),
+        sf::Vector2f(sm->context.window->getSize().x * 0.5, sm->context.window->getSize().y * 0.2)};
+    sf::View minimap{sf::Vector2f(0,0),
+        sf::Vector2f(horizontalBoundSize, verticalBoundSize)};
+    sf::RectangleShape hudBackground;
+    sf::RectangleShape minimapBackground;
 };
 #endif
