@@ -8,6 +8,7 @@ GamePlay::GamePlay() : player(Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, 
 
 bool GamePlay::start()
 {   
+    //TODO: Separate World Decor initialisations into specific members
     view.setViewport(sf::FloatRect(0.f, 0.2f, 1.f, 0.8f));
     hudView.setViewport(sf::FloatRect(0.f, 0.f, 1.f, 0.2f));
     minimap.setViewport(sf::FloatRect(0.25f, 0.f, 0.5f, 0.2f));
@@ -45,6 +46,7 @@ bool GamePlay::start()
     surfaceWater.setOrigin(sf::Vector2f(surfaceWater.getSize().x/2.f,surfaceWater.getSize().y));
     surfaceWater.setPosition(0,-verticalBoundSize/2 + surfaceOffset);
 
+    //Demonstrative of entity handling
     for (auto i = 0; i < 10; i++)
     {
     eh.addEntity(std::make_unique<Enemy>(Enemy()));
@@ -85,6 +87,7 @@ void GamePlay::render()
     sm->context.window->draw(hudBackground);
     sm->context.window->draw(minimapBackground);
 
+    //TODO: Make minimap rendering less intensive/specific icons
     sm->context.window->setView(minimap);
     player.drawPlayer(*(sm->context.window));
     sm->context.window->draw(eh);

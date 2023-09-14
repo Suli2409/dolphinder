@@ -111,6 +111,7 @@ void Player::drawPlayer(sf::RenderWindow &window)
     window.draw(playerSprite);
 }
 
+//TODO: World wrap-around for left and right boundaries
 void Player::checkBounds(){
     auto playerBounds = gunSprite.getGlobalBounds();
     auto boundsOffset = playerBounds.getSize().y/2;
