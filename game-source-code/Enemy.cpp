@@ -44,16 +44,16 @@ void Enemy::update(sf::Time dt)
 
 void Enemy::checkBounds(){
     auto entityBounds = entitySprite.getGlobalBounds();
-    auto boundsOffset = entityBounds.getSize().y*2;
+    auto boundsOffset = entityBounds.getSize().y/2;
     auto boundSize = bounds->height;
     auto entityHeight = entityBounds.height;
-    if(entityBounds.top <= (boundsOffset)){
+    if(entityBounds.top <= (bounds->top + boundsOffset)){
         velocity = sf::Vector2f(velocity.x,-velocity.y);
-        move(sf::Vector2f(0.f,(boundsOffset) - entityBounds.top));
+        move(sf::Vector2f(0.f,(bounds->top + boundsOffset) - entityBounds.top));
     }
-     else if(entityBounds.top + entityHeight >= (bounds->top + bounds->height)*boundSize){
+     else if(entityBounds.top + entityHeight >= (bounds->top + boundSize - boundsOffset)){
         velocity = sf::Vector2f(velocity.x,-velocity.y);
-        move(sf::Vector2f(0.f,((bounds->top + bounds->height)*boundSize - (entityBounds.top + entityHeight))));
+        move(sf::Vector2f(0.f,((bounds->top + boundSize - boundsOffset) - (entityBounds.top + entityHeight))));
     }
 }
 

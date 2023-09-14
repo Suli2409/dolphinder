@@ -113,7 +113,7 @@ void Player::drawPlayer(sf::RenderWindow &window)
 
 void Player::checkBounds(){
     auto playerBounds = gunSprite.getGlobalBounds();
-    auto boundsOffset = playerBounds.getSize().y*2;
+    auto boundsOffset = playerBounds.getSize().y/2;
     auto boundSize = bounds->height;
     auto playerHeight = playerBounds.height;
     if(playerBounds.top <= (bounds->top + boundsOffset)){

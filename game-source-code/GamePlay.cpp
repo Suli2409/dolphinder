@@ -1,35 +1,50 @@
 #include "GamePlay.h"
-#define WINDOW_SIZE_X 1600
-#define WINDOW_SIZE_Y 900
 #define PLAYER_SPEED 100.f
 #define PLAYER_DAMPING 0.9f
 #define VERTICAL_SPEED 0.5f
 #define PLAYER_SIZE 2.f
 
-GamePlay::GamePlay() : player(Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, VERTICAL_SPEED, sf::Vector2f(0,0)))
-{
-    
-}
+GamePlay::GamePlay() : player(Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, VERTICAL_SPEED, sf::Vector2f(0,0))) {}
 
 bool GamePlay::start()
-{
+{   
     view.setViewport(sf::FloatRect(0.f, 0.2f, 1.f, 0.8f));
     hudView.setViewport(sf::FloatRect(0.f, 0.f, 1.f, 0.2f));
     minimap.setViewport(sf::FloatRect(0.25f, 0.f, 0.5f, 0.2f));
     player.setBounds(bounds);
     eh.setBounds(bounds);
-    hudBackground.setFillColor(sf::Color(8, 140, 255));
+
+    hudBackground.setFillColor(sf::Color::Transparent);
     hudBackground.setSize(sf::Vector2f(hudView.getSize().x, hudView.getSize().y));
     hudBackground.setOrigin(hudBackground.getSize()*0.5f);
     hudBackground.setPosition(horizontalBoundSize*2,0);
 
     auto borderSize = 10.f;
-    minimapBackground.setFillColor(sf::Color::White);
+    minimapBackground.setFillColor(waterColour);
     minimapBackground.setSize(sf::Vector2f(hudView.getSize().x * 0.5, hudView.getSize().y - 2*borderSize));
     minimapBackground.setOrigin(minimapBackground.getSize()*0.5f);
     minimapBackground.setPosition(horizontalBoundSize*2,0);
     minimapBackground.setOutlineThickness(borderSize);
-    minimapBackground.setOutlineColor(sf::Color(150,150,150));
+    minimapBackground.setOutlineColor(sf::Color::Black);
+
+    seaFloorTexture.loadFromFile("resources/seaFloor.png");
+    seaFloorTexture.setRepeated(true);
+    seaFloor.setTexture(&seaFloorTexture, false);
+    seaFloor.setTextureRect(sf::IntRect(0,0,horizontalBoundSize + seaFloorTexture.getSize().x*2,seaFloorTexture.getSize().y));
+    seaFloor.setSize(sf::Vector2f(horizontalBoundSize + seaFloorTexture.getSize().x*2,seaFloorTexture.getSize().y));
+    seaFloor.setOrigin(seaFloor.getSize()/2.f);
+    seaFloor.setPosition(0 ,verticalBoundSize/2 - seaFloor.getSize().y/2);
+
+    waterFilm.setFillColor(waterColour);
+    waterFilm.setSize(sf::Vector2f(horizontalBoundSize*2,verticalBoundSize));
+    waterFilm.setOrigin(waterFilm.getSize()/2.f);
+    waterFilm.setPosition(0,surfaceOffset);
+
+    surfaceWater.setFillColor(skyColour);
+    surfaceWater.setSize(sf::Vector2f(horizontalBoundSize*2,verticalBoundSize));
+    surfaceWater.setOrigin(sf::Vector2f(surfaceWater.getSize().x/2.f,surfaceWater.getSize().y));
+    surfaceWater.setPosition(0,-verticalBoundSize/2 + surfaceOffset);
+
     for (auto i = 0; i < 10; i++)
     {
     eh.addEntity(std::make_unique<Enemy>(Enemy()));
@@ -58,9 +73,13 @@ void GamePlay::handleInputs(sf::Keyboard::Key key, bool state)
 
 void GamePlay::render()
 {
+    sm->context.window->clear();
     sm->context.window->setView(view);
+    sm->context.window->draw(surfaceWater);
+    sm->context.window->draw(seaFloor);
     player.drawPlayer(*(sm->context.window));
     sm->context.window->draw(eh);
+    sm->context.window->draw(waterFilm);
 
     sm->context.window->setView(hudView);
     sm->context.window->draw(hudBackground);
@@ -73,10 +92,9 @@ void GamePlay::render()
 
 void GamePlay::update(sf::Time dt)
 {
-    if(player.getPos().y >= -450 && player.getPos().y <= 450){
-        view.setCenter(player.getPos().x,player.getPos().y);
-    }
-    view.setCenter(player.getPos().x,view.getCenter().y);
+    auto windowSize = sm->context.window->getSize();
+    view.setCenter((player.getPos().x >= -(horizontalBoundSize/2 - windowSize.x/2) && player.getPos().x <= (horizontalBoundSize/2 - windowSize.x/2)) ?  player.getPos().x : view.getCenter().x,
+        (player.getPos().y >= -(verticalBoundSize/2 - windowSize.y/3) && player.getPos().y <= (verticalBoundSize/2 - windowSize.y/2)) ?  player.getPos().y : view.getCenter().y);
     player.update(dt);
     eh.update(dt);
 }

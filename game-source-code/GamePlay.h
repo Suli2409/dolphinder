@@ -31,6 +31,7 @@ private:
     //This gives a 0,0 centred coordinate system with bounds on either side
     const float horizontalBoundSize = 6400.f;
     const float verticalBoundSize = 1800.f;
+    const float surfaceOffset = 60.f;
     sf::FloatRect bounds{-horizontalBoundSize/2,-verticalBoundSize/2,horizontalBoundSize,verticalBoundSize};
 
     sf::View view{sf::Vector2f(0,0),
@@ -41,5 +42,12 @@ private:
         sf::Vector2f(horizontalBoundSize, verticalBoundSize)};
     sf::RectangleShape hudBackground;
     sf::RectangleShape minimapBackground;
+
+    const sf::Color waterColour{4, 61, 194, 100}; //Semi-Transparent Blue
+    const sf::Color skyColour{116, 205, 237};
+    sf::Texture seaFloorTexture;
+    sf::RectangleShape seaFloor;
+    sf::RectangleShape waterFilm;
+    sf::RectangleShape surfaceWater;
 };
 #endif
