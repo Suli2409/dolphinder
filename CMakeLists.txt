@@ -1,13 +1,13 @@
 message("Processing CMakeLists.txt")
 
 cmake_minimum_required(VERSION 3.27.1) # the currently stable version of CMake is required
-project(DefenderClone)
+project(DolphinDer)
 
 # ====================== Declare Variables ======================
 
 set(SRC_PATH "${CMAKE_SOURCE_DIR}/game-source-code") # path to game source code folder
 set(MAIN_CPP "main.cpp") # your cpp file that runs your game and contains the entry point main() function
-set(GAME_EXE_NAME "DefenderClone") # name of the game executable
+set(GAME_EXE_NAME "game") # name of the game executable
 set(TESTS_EXE_NAME "tests") # name of the test executable
 set (CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin") # the output directory for the executables
 set(WORKING_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}) # working directory for exe's so relative paths are correct when running from within VS Code
