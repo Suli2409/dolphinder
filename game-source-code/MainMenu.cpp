@@ -10,8 +10,6 @@ bool MainMenu::start()
     textMap["Use the"] = AniText("Use",titleFont,60,sf::Vector2i(500,380), sf::Color(86,176,255));
     textMap["keys to select"] = AniText("to make a selection",titleFont,50,sf::Vector2i(500,630), sf::Color(86,176,255));
     textMap["Press"] = AniText("Press the \"ENTER\" key to proceed",titleFont,50,sf::Vector2i(800,800));
-    //textMap["enterkey"] = AniText("ENTER",titleFont,60,sf::Vector2i(1250,475));
-    //textMap["key to proceed"] = AniText("key to proceed",titleFont,40,sf::Vector2i(1250,600));
     textMap["START"] = AniText("START",titleFont,60,sf::Vector2i(1300,400), sf::Color::White, AniText::Align::Right);
     textMap["SCORES"] = AniText("SCORES (WIP)",titleFont,60,sf::Vector2i(1300,500), sf::Color(100,100,100), AniText::Align::Right);
     textMap["EXIT"] = AniText("EXIT",titleFont,60,sf::Vector2i(1300,600), sf::Color::White, AniText::Align::Right);
