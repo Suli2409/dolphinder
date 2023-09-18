@@ -20,10 +20,10 @@ Player::Player(float speed, float damping, float size, float verticalRatio, sf::
 
 void Player::update(sf::Time dt)
 {
-    if(bounds != nullptr){
+    if(bounds != nullptr)
         checkBounds();
-    }
-    move(handleMovement(dt));
+    if(isAlive)
+        move(handleMovement(dt));
 }
 
 void Player::move(const sf::Vector2f &movement)
@@ -34,7 +34,7 @@ void Player::move(const sf::Vector2f &movement)
 
 sf::Vector2f Player::handleMovement(sf::Time dt)
 {
-    movementVector *= movementDamping;
+    velocity *= movementDamping;
 
     auto moveFactor = 1.0f;
     
@@ -49,15 +49,15 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
     }
 
     if (movingUp)
-        movementVector.y -= moveFactor * verticalSpeedRatio;
+        velocity.y -= moveFactor * verticalSpeedRatio;
     if (movingDown)
-        movementVector.y += moveFactor * verticalSpeedRatio;
+        velocity.y += moveFactor * verticalSpeedRatio;
     if (movingRight)
-        movementVector.x += moveFactor;
+        velocity.x += moveFactor;
     if (movingLeft)
-        movementVector.x -= moveFactor;
+        velocity.x -= moveFactor;
 
-    playerSprite.setRotation(atan2(movementVector.y,movementVector.x) * 180 / M_PI);
+    playerSprite.setRotation(atan2(velocity.y,velocity.x) * 180 / M_PI);
 
     if(playerSprite.getRotation() > 90 && playerSprite.getRotation() < 270){
         playerSprite.setScale((playerSprite.getScale().x) ,abs(playerSprite.getScale().y) * -1);
@@ -70,7 +70,7 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
     else
         gunSprite.setScale(abs(gunSprite.getScale().x) ,gunSprite.getScale().y);
 
-    auto movement = movementVector * movementSpeed * dt.asSeconds();
+    auto movement = velocity * movementSpeed * dt.asSeconds();
     return movement;
 }
 
@@ -100,15 +100,26 @@ sf::Vector2f Player::getPos()
     return playerSprite.getPosition();
 }
 
-void Player::setBounds(sf::FloatRect& currBounds)
+sf::FloatRect Player::getHitbox() const
 {
-    bounds = &currBounds;
+    return playerSprite.getGlobalBounds();
 }
 
-void Player::drawPlayer(sf::RenderWindow &window)
-{  
-    window.draw(gunSprite);
-    window.draw(playerSprite);
+bool Player::checkCollision(sf::FloatRect targetHitbox)
+{
+    return targetHitbox.intersects(playerSprite.getGlobalBounds());
+}
+
+void Player::drawEnt(sf::RenderTarget& target, sf::RenderStates states) const
+{
+    target.draw(gunSprite,states);
+    target.draw(playerSprite,states);
+}
+
+void Player::enemyContact()
+{
+    isAlive = false;
+    playerSprite.setColor(sf::Color::Black);
 }
 
 //TODO: World wrap-around for left and right boundaries
@@ -118,11 +129,11 @@ void Player::checkBounds(){
     auto boundSize = bounds->height;
     auto playerHeight = playerBounds.height;
     if(playerBounds.top <= (bounds->top + boundsOffset)){
-        movementVector = sf::Vector2f(movementVector.x,-movementVector.y);
+        velocity = sf::Vector2f(velocity.x,-velocity.y);
         move(sf::Vector2f(0.f,(bounds->top + boundsOffset) - playerBounds.top));
     }
      else if(playerBounds.top + playerHeight >= (bounds->top + boundSize - boundsOffset)){
-        movementVector = sf::Vector2f(movementVector.x,-movementVector.y);
+        velocity = sf::Vector2f(velocity.x,-velocity.y);
         move(sf::Vector2f(0.f,((bounds->top + boundSize - boundsOffset) - (playerBounds.top + playerHeight))));
     }
 }

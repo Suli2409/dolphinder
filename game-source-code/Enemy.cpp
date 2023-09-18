@@ -44,6 +44,16 @@ void Enemy::update(sf::Time dt)
     move(handleMovement(dt));
 }
 
+sf::FloatRect Enemy::getHitbox() const
+{
+    return entitySprite.getGlobalBounds();
+}
+
+bool Enemy::checkCollision(sf::FloatRect targetHitbox)
+{
+    return targetHitbox.intersects(entitySprite.getGlobalBounds());
+}
+
 void Enemy::checkBounds(){
     auto entityBounds = entitySprite.getGlobalBounds();
     auto boundsOffset = entityBounds.getSize().y/2;

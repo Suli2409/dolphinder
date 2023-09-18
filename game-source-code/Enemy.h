@@ -9,6 +9,8 @@ public:
     Enemy(const Enemy& e);
     virtual void drawEnt(sf::RenderTarget& target, sf::RenderStates states) const override;
     virtual void update(sf::Time dt) override;
+    virtual bool checkCollision(sf::FloatRect targetHitbox) override;
+    virtual sf::FloatRect getHitbox() const override;
     sf::Vector2f handleMovement(sf::Time dt);
 private:
     void checkBounds();

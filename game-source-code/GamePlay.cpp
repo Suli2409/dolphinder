@@ -12,7 +12,6 @@ bool GamePlay::start()
     view.setViewport(sf::FloatRect(0.f, 0.2f, 1.f, 0.8f));
     hudView.setViewport(sf::FloatRect(0.f, 0.f, 1.f, 0.2f));
     minimap.setViewport(sf::FloatRect(0.25f, 0.f, 0.5f, 0.2f));
-    player.setBounds(bounds);
     eh.setBounds(bounds);
 
     hudBackground.setFillColor(sf::Color::Transparent);
@@ -45,6 +44,8 @@ bool GamePlay::start()
     surfaceWater.setSize(sf::Vector2f(horizontalBoundSize*2,verticalBoundSize));
     surfaceWater.setOrigin(sf::Vector2f(surfaceWater.getSize().x/2.f,surfaceWater.getSize().y));
     surfaceWater.setPosition(0,-verticalBoundSize/2 + surfaceOffset);
+
+    eh.addPlayer(player);
 
     //Demonstrative of entity handling
     for (auto i = 0; i < 20; i++)
@@ -79,7 +80,6 @@ void GamePlay::render()
     sm->context.window->setView(view);
     sm->context.window->draw(surfaceWater);
     sm->context.window->draw(seaFloor);
-    player.drawPlayer(*(sm->context.window));
     sm->context.window->draw(eh);
     sm->context.window->draw(waterFilm);
 
@@ -89,7 +89,6 @@ void GamePlay::render()
 
     //TODO: Make minimap rendering less intensive/specific icons
     sm->context.window->setView(minimap);
-    player.drawPlayer(*(sm->context.window));
     sm->context.window->draw(eh);
 }
 
@@ -98,6 +97,5 @@ void GamePlay::update(sf::Time dt)
     auto windowSize = sm->context.window->getSize();
     view.setCenter((player.getPos().x >= -(horizontalBoundSize/2 - windowSize.x/2) && player.getPos().x <= (horizontalBoundSize/2 - windowSize.x/2)) ?  player.getPos().x : view.getCenter().x,
         (player.getPos().y >= -(verticalBoundSize/2 - windowSize.y/3) && player.getPos().y <= (verticalBoundSize/2 - windowSize.y/2*0.8)) ?  player.getPos().y : view.getCenter().y);
-    player.update(dt);
     eh.update(dt);
 }

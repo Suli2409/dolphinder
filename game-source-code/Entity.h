@@ -7,6 +7,8 @@ class Entity
 public:
     virtual void drawEnt(sf::RenderTarget& target, sf::RenderStates states) const = 0;
     virtual void update(sf::Time dt) = 0;
+    virtual sf::FloatRect getHitbox() const = 0;
+    virtual bool checkCollision(sf::FloatRect targetHitbox) = 0;
     void setBounds(sf::FloatRect& currBounds){ bounds = &currBounds; }
     virtual ~Entity(){};
 protected:
