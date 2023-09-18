@@ -5,8 +5,13 @@ Enemy::Enemy()
     entityTexture.loadFromFile("resources/Enemy.png");
     entitySprite.setTexture(entityTexture);
     entitySprite.setOrigin(entityTexture.getSize().x/2,entityTexture.getSize().y/2);
-    entitySprite.setScale(-2.5f,2.5f);
+    entitySprite.setScale(-size,size);
     entitySprite.setPosition(rand() % 5000 - 2500, rand() % 1500 - 750);
+
+    hitbox.setFillColor(sf::Color::Red);
+    hitbox.setSize(entitySprite.getGlobalBounds().getSize()/2.f);
+    hitbox.setOrigin(hitbox.getSize().x/2,hitbox.getSize().y/2);
+    hitbox.setPosition(entitySprite.getPosition());
 }
 
 Enemy::Enemy(const Enemy &e)
@@ -15,10 +20,13 @@ Enemy::Enemy(const Enemy &e)
     entitySprite = e.entitySprite;
     entityTexture.loadFromFile("resources/Enemy.png");
     entitySprite.setTexture(entityTexture);
+
+    hitbox = e.hitbox;
 }
 
 void Enemy::drawEnt(sf::RenderTarget& target, sf::RenderStates states) const
 {
+    //target.draw(hitbox,states); //Draw hitbox area
     target.draw(entitySprite, states);
 }
 
@@ -46,12 +54,12 @@ void Enemy::update(sf::Time dt)
 
 sf::FloatRect Enemy::getHitbox() const
 {
-    return entitySprite.getGlobalBounds();
+    return hitbox.getGlobalBounds();
 }
 
 bool Enemy::checkCollision(sf::FloatRect targetHitbox)
 {
-    return targetHitbox.intersects(entitySprite.getGlobalBounds());
+    return targetHitbox.intersects(hitbox.getGlobalBounds());
 }
 
 void Enemy::checkBounds(){
@@ -72,4 +80,5 @@ void Enemy::checkBounds(){
 void Enemy::move(const sf::Vector2f &movement)
 {
     entitySprite.move(movement);
+    hitbox.move(movement);
 }

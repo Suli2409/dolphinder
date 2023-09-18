@@ -14,6 +14,7 @@ public:
     void handleDirectionalInput(sf::Keyboard::Key key, bool keyState);
     sf::Vector2f handleMovement(sf::Time dt);
     sf::Vector2f getPos();
+    bool getAlive();
     void enemyContact();
 
 private:
@@ -27,7 +28,6 @@ private:
     sf::Sprite gunSprite;
 
     bool isAlive = true;
-
     bool aimingRight = false;
     bool movingUp = false;
     bool movingDown = false;
@@ -37,6 +37,9 @@ private:
     float movementSpeed;
     float movementDamping;
     float verticalSpeedRatio;
+
+    sf::Vector2f hitboxSize{sf::Vector2f(50.f,11.f)};
+    sf::Vector2f hitboxOffset{sf::Vector2f(18.f,2.f)};
 };
 
 #endif

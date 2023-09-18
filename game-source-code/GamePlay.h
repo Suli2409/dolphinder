@@ -11,6 +11,7 @@
 #include "Enemy.h"
 #include "GameState.h"
 #include "MainMenu.h"
+#include "AniText.h"
 
 class GamePlay : public GameState
 
@@ -49,5 +50,9 @@ private:
     sf::RectangleShape seaFloor;
     sf::RectangleShape waterFilm;
     sf::RectangleShape surfaceWater;
+
+    AniText gameOverText;
+    sf::Font titleFont;
+    bool gameOver = false;
 };
 #endif

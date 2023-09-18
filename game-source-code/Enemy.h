@@ -15,7 +15,7 @@ public:
 private:
     void checkBounds();
     virtual void move(const sf::Vector2f &movement) override;
-
+    float size = 2.5f;
     float movementSpeed = 5.f;
 };
 #endif

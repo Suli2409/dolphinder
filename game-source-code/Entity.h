@@ -14,6 +14,7 @@ public:
 protected:
     sf::Texture entityTexture;
     sf::Sprite entitySprite;
+    sf::RectangleShape hitbox;
     sf::Vector2f velocity;
     sf::FloatRect* bounds = nullptr;
 private:

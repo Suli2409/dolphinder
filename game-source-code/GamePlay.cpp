@@ -45,8 +45,10 @@ bool GamePlay::start()
     surfaceWater.setOrigin(sf::Vector2f(surfaceWater.getSize().x/2.f,surfaceWater.getSize().y));
     surfaceWater.setPosition(0,-verticalBoundSize/2 + surfaceOffset);
 
-    eh.addPlayer(player);
+    titleFont.loadFromFile("resources/RobotInvaders.ttf");
+    gameOverText = AniText("PRESS ENTER TO RETURN",titleFont,60,sf::Vector2i(view.getSize().x/2,view.getSize().y), sf::Color::White);
 
+    eh.addPlayer(player);
     //Demonstrative of entity handling
     for (auto i = 0; i < 20; i++)
     {
@@ -68,6 +70,10 @@ void GamePlay::handleInputs(sf::Keyboard::Key key, bool state)
 {
     switch (key)
         {
+        case sf::Keyboard::Key::Enter:
+            if(gameOver && !state)
+                sm->setNextState(new MainMenu);
+            break;
         default:
             player.handleDirectionalInput(key,state);
             break;
@@ -90,6 +96,12 @@ void GamePlay::render()
     //TODO: Make minimap rendering less intensive/specific icons
     sm->context.window->setView(minimap);
     sm->context.window->draw(eh);
+
+    //GameOver Handling
+    sm->context.window->setView(sm->context.window->getDefaultView());
+    if(gameOver){
+        sm->context.window->draw(gameOverText);
+    }
 }
 
 void GamePlay::update(sf::Time dt)
@@ -98,4 +110,14 @@ void GamePlay::update(sf::Time dt)
     view.setCenter((player.getPos().x >= -(horizontalBoundSize/2 - windowSize.x/2) && player.getPos().x <= (horizontalBoundSize/2 - windowSize.x/2)) ?  player.getPos().x : view.getCenter().x,
         (player.getPos().y >= -(verticalBoundSize/2 - windowSize.y/3) && player.getPos().y <= (verticalBoundSize/2 - windowSize.y/2*0.8)) ?  player.getPos().y : view.getCenter().y);
     eh.update(dt);
+
+    //GameOver Handling
+    if(!player.getAlive()){
+        if(view.getRotation() < 30.f)
+            view.rotate(5.f * dt.asSeconds());
+        if(view.getSize().x > 500.f)
+            view.zoom(0.99f);
+        gameOver = true;
+        gameOverText.colourLerp(sf::Color::Red,sf::Color::Blue,5.f,dt);
+    }
 }

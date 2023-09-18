@@ -7,6 +7,7 @@ Player::Player(float speed, float damping, float size, float verticalRatio, sf::
     playerSprite.setTexture(playerTexture);
     gunTexture.loadFromFile("resources/Gun.png");
     gunSprite.setTexture(gunTexture);
+    hitbox.setFillColor(sf::Color::Red);
 
     playerSprite.setOrigin(playerTexture.getSize().x/2,playerTexture.getSize().y/2);
     playerSprite.setPosition(origin.x,origin.y);
@@ -16,6 +17,11 @@ Player::Player(float speed, float damping, float size, float verticalRatio, sf::
 
     playerSprite.setScale(-size,size);
     gunSprite.setScale(-size,size);
+
+    hitbox.setSize(hitboxSize);
+    hitbox.setOrigin(hitboxOffset);
+    hitbox.setScale(-size,size);
+    hitbox.setPosition(sf::Vector2f(origin.x,origin.y));
 }
 
 void Player::update(sf::Time dt)
@@ -30,6 +36,7 @@ void Player::move(const sf::Vector2f &movement)
 {
     playerSprite.move(movement);
     gunSprite.move(movement);
+    hitbox.move(movement);
 }
 
 sf::Vector2f Player::handleMovement(sf::Time dt)
@@ -58,11 +65,14 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
         velocity.x -= moveFactor;
 
     playerSprite.setRotation(atan2(velocity.y,velocity.x) * 180 / M_PI);
+    hitbox.setRotation(playerSprite.getRotation());
 
     if(playerSprite.getRotation() > 90 && playerSprite.getRotation() < 270){
         playerSprite.setScale((playerSprite.getScale().x) ,abs(playerSprite.getScale().y) * -1);
+        hitbox.setScale((hitbox.getScale().x) ,abs(hitbox.getScale().y) * -1);
     }else{
         playerSprite.setScale((playerSprite.getScale().x) ,abs(playerSprite.getScale().y));
+        hitbox.setScale((hitbox.getScale().x) ,abs(hitbox.getScale().y));
     }
 
     if(aimingRight)
@@ -100,18 +110,21 @@ sf::Vector2f Player::getPos()
     return playerSprite.getPosition();
 }
 
+bool Player::getAlive() { return isAlive; }
+
 sf::FloatRect Player::getHitbox() const
 {
-    return playerSprite.getGlobalBounds();
+    return hitbox.getGlobalBounds();
 }
 
 bool Player::checkCollision(sf::FloatRect targetHitbox)
 {
-    return targetHitbox.intersects(playerSprite.getGlobalBounds());
+    return targetHitbox.intersects(hitbox.getGlobalBounds());
 }
 
 void Player::drawEnt(sf::RenderTarget& target, sf::RenderStates states) const
-{
+{   
+    //target.draw(hitbox,states); //Draw hitbox area
     target.draw(gunSprite,states);
     target.draw(playerSprite,states);
 }
@@ -119,7 +132,7 @@ void Player::drawEnt(sf::RenderTarget& target, sf::RenderStates states) const
 void Player::enemyContact()
 {
     isAlive = false;
-    playerSprite.setColor(sf::Color::Black);
+        playerSprite.setColor(sf::Color::Red);
 }
 
 //TODO: World wrap-around for left and right boundaries
