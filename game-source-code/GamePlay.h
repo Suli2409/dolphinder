@@ -7,6 +7,7 @@
 #include "Player.h"
 #include "StateManager.h"
 #include "EntityHandler.h"
+#include "EntityRenderer.h"
 #include "Entity.h"
 #include "Enemy.h"
 #include "GameState.h"
@@ -27,6 +28,7 @@ public:
 private:
     StateManager* sm = StateManager::get();
     EntityHandler eh;
+    EntityRenderer er;
 
     //This gives a 0,0 centred coordinate system with bounds on either side
     const float horizontalBoundSize = 6400.f;

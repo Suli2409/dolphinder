@@ -12,6 +12,7 @@ public:
     virtual sf::FloatRect getHitbox() const = 0;
     virtual bool checkCollision(sf::FloatRect targetHitbox) = 0;
     void setBounds(sf::FloatRect& currBounds){ bounds = &currBounds; }
+    std::vector<GameObject*>& getObjects() { return _gameObjects; }
     virtual ~Entity(){};
 protected:
     std::vector<GameObject*> _gameObjects;

@@ -8,8 +8,8 @@
 class EntityHandler : public sf::Drawable
 { 
 public:
-    typedef std::unique_ptr<Entity> entityPtr;
-    typedef std::unique_ptr<Player> playerPtr;
+    typedef std::shared_ptr<Entity> entityPtr;
+    typedef std::shared_ptr<Player> playerPtr;
     EntityHandler(){};
     bool addEntity(entityPtr entity);
     bool addPlayer(playerPtr currPlayer);

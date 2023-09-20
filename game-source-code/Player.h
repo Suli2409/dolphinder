@@ -17,6 +17,8 @@ public:
     bool getAlive();
     void enemyContact();
 
+    GameObject player{GameObject::Type::Dolphin};
+
 private:
     void move(const sf::Vector2f &movement);
     void checkBounds();
@@ -27,7 +29,7 @@ private:
     sf::Texture gunTexture;
     sf::Sprite gunSprite;
 
-    GameObject player{GameObject::Type::Dolphin};
+
     GameObject gun{GameObject::Type::Gun};
 
     bool isAlive = true;
