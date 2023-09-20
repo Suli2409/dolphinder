@@ -2,22 +2,21 @@
 #define ENTITY_H
 #include <SFML/Graphics.hpp>
 #include <vector>
+#include <memory>
 #include "GameObject.h"
 
 class Entity
 {
 public:
-    virtual void drawEnt(sf::RenderTarget& target, sf::RenderStates states) const = 0;
+    typedef std::shared_ptr<GameObject> gameObjPtr;
     virtual void update(sf::Time dt) = 0;
     virtual sf::FloatRect getHitbox() const = 0;
     virtual bool checkCollision(sf::FloatRect targetHitbox) = 0;
     void setBounds(sf::FloatRect& currBounds){ bounds = &currBounds; }
-    std::vector<GameObject*>& getObjects() { return _gameObjects; }
+    std::vector<gameObjPtr>& getObjects() { return _gameObjects; }
     virtual ~Entity(){};
 protected:
-    std::vector<GameObject*> _gameObjects;
-    sf::Texture entityTexture;
-    sf::Sprite entitySprite;
+    std::vector<gameObjPtr> _gameObjects;
     sf::RectangleShape hitbox;
     sf::Vector2f velocity;
     sf::FloatRect* bounds = nullptr;

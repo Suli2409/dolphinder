@@ -5,7 +5,7 @@
 #include "Entity.h"
 #include "Player.h"
 
-class EntityHandler : public sf::Drawable
+class EntityHandler
 { 
 public:
     typedef std::shared_ptr<Entity> entityPtr;
@@ -18,7 +18,6 @@ public:
     Player& getPlayer();
     std::vector<entityPtr>& getEntities();
 private:
-    virtual void draw(sf::RenderTarget& target, sf::RenderStates states) const;
     std::vector<entityPtr> entities;
     sf::FloatRect* bounds = nullptr;
     playerPtr player = nullptr;

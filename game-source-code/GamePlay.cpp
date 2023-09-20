@@ -86,7 +86,6 @@ void GamePlay::render()
     sm->context.window->setView(view);
     sm->context.window->draw(surfaceWater);
     sm->context.window->draw(seaFloor);
-    sm->context.window->draw(eh);
     er.drawObjects(eh,*(sm->context.window));
     sm->context.window->draw(waterFilm);
 
@@ -96,7 +95,6 @@ void GamePlay::render()
 
     //TODO: Make minimap rendering less intensive/specific icons
     sm->context.window->setView(minimap);
-    sm->context.window->draw(eh);
 
     //GameOver Handling
     sm->context.window->setView(sm->context.window->getDefaultView());

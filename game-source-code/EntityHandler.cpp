@@ -15,7 +15,7 @@ bool EntityHandler::addPlayer(playerPtr currPlayer)
 }
 
 Player& EntityHandler::getPlayer()
-{
+{   
     return *player;
 }
 
@@ -39,16 +39,5 @@ void EntityHandler::update(sf::Time dt)
         if((*iter)->checkCollision(player->getHitbox()))
             player->enemyContact();
     }
-}
-
-void EntityHandler::draw(sf::RenderTarget &target, sf::RenderStates states) const
-{
-    for (auto iter = entities.begin(); iter != entities.end(); iter++)
-    {
-        (*iter)->drawEnt(target, states);
-    }
-
-    player->drawEnt(target,states);
-
 }
 

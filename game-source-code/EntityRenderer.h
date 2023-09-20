@@ -12,18 +12,33 @@ public:
     EntityRenderer() 
     { 
         loadTextures();
-        playerSprite.setTexture(_textures[GameObject::Type::Dolphin]);
-        playerSprite.setScale(sf::Vector2f(2.f,2.f));
     }
     void drawObjects(EntityHandler& entityHandler, sf::RenderWindow& window)
     {
-        playerSprite.setOrigin(playerSprite.getTexture()->getSize().x/2.f,playerSprite.getTexture()->getSize().y/2.f);
-        playerSprite.setPosition(entityHandler.getPlayer().player.getPosition());
-        playerSprite.setRotation(entityHandler.getPlayer().player.getRotation());
-        playerSprite.setScale(entityHandler.getPlayer().player.getScale());
-        window.draw(playerSprite);
+        auto entitySprites = std::vector<sf::Sprite>();
+        for(auto iter : entityHandler.getEntities())
+        {
+            for(auto iter2 : iter->getObjects())
+            {
+                entitySprites.push_back(sf::Sprite());
+                entitySprites.back().setTexture(_textures[iter2->getType()]);
+                entitySprites.back().setOrigin(entitySprites.back().getTexture()->getSize().x/2.f,entitySprites.back().getTexture()->getSize().y/2.f);
+                entitySprites.back().setPosition(iter2->getPosition());
+                entitySprites.back().setRotation(iter2->getRotation());
+                entitySprites.back().setScale(iter2->getScale());
+                window.draw(entitySprites.back());
+            }
+        }
+        for(auto iter : entityHandler.getPlayer().getObjects()){
+            entitySprites.push_back(sf::Sprite());
+            entitySprites.back().setTexture(_textures[iter->getType()]);
+            entitySprites.back().setOrigin(entitySprites.back().getTexture()->getSize().x/2.f,entitySprites.back().getTexture()->getSize().y/2.f);
+            entitySprites.back().setPosition(iter->getPosition());
+            entitySprites.back().setRotation(iter->getRotation());
+            entitySprites.back().setScale(iter->getScale());
+            window.draw(entitySprites.back());
+        }
     }
-    sf::Sprite playerSprite;
 private:
     void loadTextures()
     {
