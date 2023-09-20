@@ -1,17 +1,22 @@
 #include "EntityHandler.h"
 
-bool EntityHandler::addEntity(entPtr entity)
+bool EntityHandler::addEntity(entityPtr entity)
 {
     entities.push_back(std::move(entity));
     entities.back()->setBounds(*bounds);
     return true;
 }
 
-bool EntityHandler::addPlayer(Player& currPlayer)
+bool EntityHandler::addPlayer(playerPtr currPlayer)
 {
-    player = &currPlayer;
+    player = std::move(currPlayer);
     player->setBounds(*bounds);
     return true;
+}
+
+Player& EntityHandler::getPlayer()
+{
+    return *player;
 }
 
 void EntityHandler::setBounds(sf::FloatRect& currBounds)

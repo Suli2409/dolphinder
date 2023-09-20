@@ -25,7 +25,6 @@ public:
     virtual void handleInputs(sf::Keyboard::Key key, bool state) override;
     virtual void render() override;
 private:
-    Player player;
     StateManager* sm = StateManager::get();
     EntityHandler eh;
 

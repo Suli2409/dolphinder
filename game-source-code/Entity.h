@@ -1,6 +1,8 @@
 #ifndef ENTITY_H
 #define ENTITY_H
 #include <SFML/Graphics.hpp>
+#include <vector>
+#include "GameObject.h"
 
 class Entity
 {
@@ -12,6 +14,7 @@ public:
     void setBounds(sf::FloatRect& currBounds){ bounds = &currBounds; }
     virtual ~Entity(){};
 protected:
+    std::vector<GameObject> _gameObjects;
     sf::Texture entityTexture;
     sf::Sprite entitySprite;
     sf::RectangleShape hitbox;

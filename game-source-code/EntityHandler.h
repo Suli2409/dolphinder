@@ -8,16 +8,18 @@
 class EntityHandler : public sf::Drawable
 { 
 public:
-    typedef std::unique_ptr<Entity> entPtr;
+    typedef std::unique_ptr<Entity> entityPtr;
+    typedef std::unique_ptr<Player> playerPtr;
     EntityHandler(){};
-    bool addEntity(entPtr entity);
-    bool addPlayer(Player& currPlayer);
+    bool addEntity(entityPtr entity);
+    bool addPlayer(playerPtr currPlayer);
     void update(sf::Time dt = sf::seconds(1.0f));
     void setBounds(sf::FloatRect& currBounds);
+    Player& getPlayer();
 private:
     virtual void draw(sf::RenderTarget& target, sf::RenderStates states) const;
-    std::vector<entPtr> entities;
+    std::vector<entityPtr> entities;
     sf::FloatRect* bounds = nullptr;
-    Player* player = nullptr;
+    playerPtr player = nullptr;
 };
 #endif

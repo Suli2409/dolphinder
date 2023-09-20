@@ -4,7 +4,7 @@
 #define VERTICAL_SPEED 0.5f
 #define PLAYER_SIZE 2.f
 
-GamePlay::GamePlay() : player(Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, VERTICAL_SPEED, sf::Vector2f(0,0))) {}
+GamePlay::GamePlay() {}
 
 bool GamePlay::start()
 {   
@@ -48,7 +48,7 @@ bool GamePlay::start()
     titleFont.loadFromFile("resources/RobotInvaders.ttf");
     gameOverText = AniText("PRESS ENTER TO RETURN",titleFont,60,sf::Vector2i(view.getSize().x/2,view.getSize().y), sf::Color::White);
 
-    eh.addPlayer(player);
+    eh.addPlayer(std::make_unique<Player>(Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, VERTICAL_SPEED, sf::Vector2f(0,0))));
     //Demonstrative of entity handling
     for (auto i = 0; i < 20; i++)
     {
@@ -75,7 +75,7 @@ void GamePlay::handleInputs(sf::Keyboard::Key key, bool state)
                 sm->setNextState(new MainMenu);
             break;
         default:
-            player.handleDirectionalInput(key,state);
+            eh.getPlayer().handleDirectionalInput(key,state);
             break;
         }
 }
@@ -107,12 +107,12 @@ void GamePlay::render()
 void GamePlay::update(sf::Time dt)
 {
     auto windowSize = sm->context.window->getSize();
-    view.setCenter((player.getPos().x >= -(horizontalBoundSize/2 - windowSize.x/2) && player.getPos().x <= (horizontalBoundSize/2 - windowSize.x/2)) ?  player.getPos().x : view.getCenter().x,
-        (player.getPos().y >= -(verticalBoundSize/2 - windowSize.y/3) && player.getPos().y <= (verticalBoundSize/2 - windowSize.y/2*0.8)) ?  player.getPos().y : view.getCenter().y);
+    view.setCenter((eh.getPlayer().getPos().x >= -(horizontalBoundSize/2 - windowSize.x/2) && eh.getPlayer().getPos().x <= (horizontalBoundSize/2 - windowSize.x/2)) ?  eh.getPlayer().getPos().x : view.getCenter().x,
+        (eh.getPlayer().getPos().y >= -(verticalBoundSize/2 - windowSize.y/3) && eh.getPlayer().getPos().y <= (verticalBoundSize/2 - windowSize.y/2*0.8)) ?  eh.getPlayer().getPos().y : view.getCenter().y);
     eh.update(dt);
 
     //GameOver Handling
-    if(!player.getAlive()){
+    if(!eh.getPlayer().getAlive()){
         if(view.getRotation() < 30.f)
             view.rotate(5.f * dt.asSeconds());
         if(view.getSize().x > 500.f)
