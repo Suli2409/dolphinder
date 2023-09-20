@@ -27,6 +27,9 @@ private:
     sf::Texture gunTexture;
     sf::Sprite gunSprite;
 
+    GameObject player{GameObject::Type::Dolphin};
+    GameObject gun{GameObject::Type::Gun};
+
     bool isAlive = true;
     bool aimingRight = false;
     bool movingUp = false;
@@ -38,8 +41,9 @@ private:
     float movementDamping;
     float verticalSpeedRatio;
 
-    sf::Vector2f hitboxSize{sf::Vector2f(50.f,11.f)};
-    sf::Vector2f hitboxOffset{sf::Vector2f(18.f,2.f)};
+    sf::Vector2f hitboxSize{50.f,11.f};
+    sf::Vector2f hitboxOffset{18.f,2.f};
+    sf::Vector2f _playerDimensions{64.f,25.f};
 };
 
 #endif

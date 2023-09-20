@@ -11,7 +11,10 @@ public:
         Gun,
         Pirhana,
     };
+    GameObject(GameObject::Type type) : _objectType(type) {}
+    GameObject::Type getType() { return _objectType; }
+
 private:
-    Type _objectType;
+    const Type _objectType;
 };
 #endif

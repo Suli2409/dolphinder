@@ -16,6 +16,7 @@ public:
     void update(sf::Time dt = sf::seconds(1.0f));
     void setBounds(sf::FloatRect& currBounds);
     Player& getPlayer();
+    std::vector<entityPtr>& getEntities();
 private:
     virtual void draw(sf::RenderTarget& target, sf::RenderStates states) const;
     std::vector<entityPtr> entities;

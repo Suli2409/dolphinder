@@ -11,12 +11,22 @@ Player::Player(float speed, float damping, float size, float verticalRatio, sf::
 
     playerSprite.setOrigin(playerTexture.getSize().x/2,playerTexture.getSize().y/2);
     playerSprite.setPosition(origin.x,origin.y);
-
     gunSprite.setOrigin(gunTexture.getSize().x/2,gunTexture.getSize().y/2);
     gunSprite.setPosition(playerSprite.getPosition().x,playerSprite.getPosition().y);
-
     playerSprite.setScale(-size,size);
-    gunSprite.setScale(-size,size);
+    gunSprite.setScale(-size,size); 
+
+    player.setScale(_playerDimensions);
+    player.setOrigin(player.getScale()/2.f);
+    player.setPosition(origin.x,origin.y);
+    gun.setScale(_playerDimensions);
+    gun.setOrigin(gun.getScale()/2.f);
+    gun.setPosition(playerSprite.getPosition().x,playerSprite.getPosition().y);
+    player.setScale(-size,size);
+    gun.setScale(-size,size);
+
+    _gameObjects.push_back(&player);
+    _gameObjects.push_back(&gun);
 
     hitbox.setSize(hitboxSize);
     hitbox.setOrigin(hitboxOffset);
@@ -34,8 +44,8 @@ void Player::update(sf::Time dt)
 
 void Player::move(const sf::Vector2f &movement)
 {
-    playerSprite.move(movement);
-    gunSprite.move(movement);
+    player.move(movement);
+    gun.move(movement);
     hitbox.move(movement);
 }
 
@@ -64,21 +74,21 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
     if (movingLeft)
         velocity.x -= moveFactor;
 
-    playerSprite.setRotation(atan2(velocity.y,velocity.x) * 180 / M_PI);
+    player.setRotation(atan2(velocity.y,velocity.x) * 180 / M_PI);
     hitbox.setRotation(playerSprite.getRotation());
 
-    if(playerSprite.getRotation() > 90 && playerSprite.getRotation() < 270){
-        playerSprite.setScale((playerSprite.getScale().x) ,abs(playerSprite.getScale().y) * -1);
+    if(player.getRotation() > 90 && player.getRotation() < 270){
+        player.setScale((player.getScale().x) ,abs(player.getScale().y) * -1);
         hitbox.setScale((hitbox.getScale().x) ,abs(hitbox.getScale().y) * -1);
     }else{
-        playerSprite.setScale((playerSprite.getScale().x) ,abs(playerSprite.getScale().y));
+        player.setScale((player.getScale().x) ,abs(player.getScale().y));
         hitbox.setScale((hitbox.getScale().x) ,abs(hitbox.getScale().y));
     }
 
     if(aimingRight)
-        gunSprite.setScale(abs(gunSprite.getScale().x) * -1 ,gunSprite.getScale().y);
+        gun.setScale(abs(gun.getScale().x) * -1 ,gun.getScale().y);
     else
-        gunSprite.setScale(abs(gunSprite.getScale().x) ,gunSprite.getScale().y);
+        gun.setScale(abs(gun.getScale().x) ,gun.getScale().y);
 
     auto movement = velocity * movementSpeed * dt.asSeconds();
     return movement;
@@ -107,7 +117,7 @@ void Player::handleDirectionalInput(sf::Keyboard::Key key, bool keyState)
 
 sf::Vector2f Player::getPos()
 {
-    return playerSprite.getPosition();
+    return player.getPosition();
 }
 
 bool Player::getAlive() { return isAlive; }
@@ -137,8 +147,8 @@ void Player::enemyContact()
 
 //TODO: World wrap-around for left and right boundaries
 void Player::checkBounds(){
-    auto playerBounds = gunSprite.getGlobalBounds();
-    auto boundsOffset = playerBounds.getSize().y/2;
+    auto playerBounds = hitbox.getGlobalBounds();
+    auto boundsOffset = player.getScale().y/2;
     auto boundSize = bounds->height;
     auto playerHeight = playerBounds.height;
     if(playerBounds.top <= (bounds->top + boundsOffset)){

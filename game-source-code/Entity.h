@@ -14,7 +14,7 @@ public:
     void setBounds(sf::FloatRect& currBounds){ bounds = &currBounds; }
     virtual ~Entity(){};
 protected:
-    std::vector<GameObject> _gameObjects;
+    std::vector<GameObject*> _gameObjects;
     sf::Texture entityTexture;
     sf::Sprite entitySprite;
     sf::RectangleShape hitbox;

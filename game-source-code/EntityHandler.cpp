@@ -19,6 +19,11 @@ Player& EntityHandler::getPlayer()
     return *player;
 }
 
+std::vector<EntityHandler::entityPtr>& EntityHandler::getEntities()
+{
+    return entities;
+}
+
 void EntityHandler::setBounds(sf::FloatRect& currBounds)
 {
     bounds = &currBounds;
