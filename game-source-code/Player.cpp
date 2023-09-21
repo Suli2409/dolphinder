@@ -64,12 +64,6 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
 
 void Player::handleAiming()
 {
-    auto rightAim = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right);
-    auto leftAim = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left);
-
-    if(rightAim || leftAim)
-        aimingRight = rightAim || !(leftAim);
-
     if(aimingRight)
         gun->setScale(abs(gun->getScale().x) * -1 ,gun->getScale().y);
     else
@@ -90,26 +84,6 @@ void Player::alignPlayer()
     }
 }
 
-void Player::handleDirectionalInput(sf::Keyboard::Key key, bool keyState)
-{
-    switch (key)
-    {
-    case sf::Keyboard::W:
-        movingUp = keyState;
-        break;
-     case sf::Keyboard::A:
-        movingLeft = keyState;
-        break;
-     case sf::Keyboard::S:
-        movingDown = keyState;
-        break;
-     case sf::Keyboard::D:
-        movingRight = keyState;
-        break;
-    default:
-        break;
-    }
-}
 
 void Player::movePlayer(Direction direction, bool isMoving)
 {
@@ -130,6 +104,12 @@ void Player::movePlayer(Direction direction, bool isMoving)
     default:
         break;
     }
+}
+
+void Player::aimPlayer(bool right, bool left)
+{
+    if(right || left)
+        aimingRight = right || !(left);
 }
 
 sf::Vector2f Player::getPos()

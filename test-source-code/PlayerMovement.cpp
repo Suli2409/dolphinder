@@ -6,27 +6,27 @@
 TEST_CASE("Testing the player's cardinal movement per keyboard input")
 {
     auto player = Player{}; //Make Player object with a movement speed of 1 and a position at origin 0,0
-    player.handleDirectionalInput(sf::Keyboard::W,true);
+    player.movePlayer(Player::Direction::Up,true);
     player.update();
-    player.handleDirectionalInput(sf::Keyboard::W,false);
+    player.movePlayer(Player::Direction::Up,false);
     CHECK(player.getPos().x == 0.f); //confirm no horizontal movement
     CHECK(player.getPos().y == -1.f); //test vertical movement and direction
 
-    player.handleDirectionalInput(sf::Keyboard::S,true);
+    player.movePlayer(Player::Direction::Down,true);
     player.update();
-    player.handleDirectionalInput(sf::Keyboard::S,false);
+    player.movePlayer(Player::Direction::Down,false);
     CHECK(player.getPos().x == 0.f);
     CHECK(player.getPos().y == 0.f);
 
-    player.handleDirectionalInput(sf::Keyboard::A,true);
+    player.movePlayer(Player::Direction::Left,true);
     player.update();
-    player.handleDirectionalInput(sf::Keyboard::A,false);
+    player.movePlayer(Player::Direction::Left,false);
     CHECK(player.getPos().x == -1.f);
     CHECK(player.getPos().y == 0.f);
 
-    player.handleDirectionalInput(sf::Keyboard::D,true);
+    player.movePlayer(Player::Direction::Right,true);
     player.update();
-    player.handleDirectionalInput(sf::Keyboard::D,false);
+    player.movePlayer(Player::Direction::Right,false);
     CHECK(player.getPos().x == 0.f);
     CHECK(player.getPos().y == 0.f);
 }
@@ -34,10 +34,10 @@ TEST_CASE("Testing the player's cardinal movement per keyboard input")
 TEST_CASE("Player movement two opposing keys pressed")
 {
     auto player = Player{};
-    player.handleDirectionalInput(sf::Keyboard::D,true);
-    player.handleDirectionalInput(sf::Keyboard::A,true);
-    player.handleDirectionalInput(sf::Keyboard::S,true);
-    player.handleDirectionalInput(sf::Keyboard::W,true);
+    player.movePlayer(Player::Direction::Right,true);
+    player.movePlayer(Player::Direction::Left,true);
+    player.movePlayer(Player::Direction::Down,true);
+    player.movePlayer(Player::Direction::Up,true);
     player.update();
     CHECK(player.getPos().x == 0.f);
     CHECK(player.getPos().y == 0.f);
@@ -46,8 +46,8 @@ TEST_CASE("Player movement two opposing keys pressed")
 TEST_CASE("Player diagonal movement speed is not same as cardinal")
 {
     auto player = Player{};
-    player.handleDirectionalInput(sf::Keyboard::S,true);
-    player.handleDirectionalInput(sf::Keyboard::D,true);
+    player.movePlayer(Player::Direction::Down,true);
+    player.movePlayer(Player::Direction::Right,true);
     player.update();
     CHECK(doctest::Approx(player.getPos().x) == 1.0f / sqrt(2));
     CHECK(doctest::Approx(player.getPos().y) == 1.0f / sqrt(2));
@@ -56,7 +56,7 @@ TEST_CASE("Player diagonal movement speed is not same as cardinal")
 TEST_CASE("Player movement scales with speed")
 {
     auto player = Player(10.f);
-    player.handleDirectionalInput(sf::Keyboard::D,true);
+    player.movePlayer(Player::Direction::Right,true);
     player.update();
     CHECK(player.getPos().x == 10.f);
     CHECK(player.getPos().y == 0.f);
@@ -65,11 +65,11 @@ TEST_CASE("Player movement scales with speed")
 TEST_CASE("Player diagonal movement scales with speed")
 {
     auto player = Player(10.f);
-    player.handleDirectionalInput(sf::Keyboard::D,true);
-    player.handleDirectionalInput(sf::Keyboard::S,true);
+    player.movePlayer(Player::Direction::Right,true);
+    player.movePlayer(Player::Direction::Down,true);
     player.update();
-    player.handleDirectionalInput(sf::Keyboard::D,false);
-    player.handleDirectionalInput(sf::Keyboard::S,false);
+    player.movePlayer(Player::Direction::Right,false);
+    player.movePlayer(Player::Direction::Down,false);
     CHECK(doctest::Approx(player.getPos().x) == 10.f / sqrt(2));
     CHECK(doctest::Approx(player.getPos().y) == 10.f / sqrt(2));
 }

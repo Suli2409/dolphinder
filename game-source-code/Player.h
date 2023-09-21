@@ -19,15 +19,15 @@ public:
     void update(sf::Time dt = sf::seconds(1.0f));
     virtual sf::FloatRect getHitbox() const override;
     virtual bool checkCollision(sf::FloatRect targetHitbox) override;
-    void handleDirectionalInput(sf::Keyboard::Key key, bool keyState);
-    sf::Vector2f handleMovement(sf::Time dt);
-    void handleAiming();
     sf::Vector2f getPos();
     bool getAlive();
     void enemyContact();
     void movePlayer(Direction direction, bool isMoving);
+    void aimPlayer(bool right, bool left);
 
 private:
+    sf::Vector2f handleMovement(sf::Time dt);
+    void handleAiming();
     void move(const sf::Vector2f &movement);
     void alignPlayer();
     void checkBounds();

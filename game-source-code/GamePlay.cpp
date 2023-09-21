@@ -68,6 +68,7 @@ void GamePlay::handleEvents(sf::Event& event)
 
 void GamePlay::handleInputs(sf::Keyboard::Key key, bool state)
 {
+    //Event based
     switch (key)
         {
         case sf::Keyboard::Key::Enter:
@@ -75,9 +76,14 @@ void GamePlay::handleInputs(sf::Keyboard::Key key, bool state)
                 sm->setNextState(new MainMenu);
             break;
         default:
-            eh.getPlayer().handleDirectionalInput(key,state);
             break;
         }
+
+        eh.getPlayer().movePlayer(Player::Direction::Up, sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W));
+        eh.getPlayer().movePlayer(Player::Direction::Left, sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A));
+        eh.getPlayer().movePlayer(Player::Direction::Down, sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S));
+        eh.getPlayer().movePlayer(Player::Direction::Right, sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D));
+        eh.getPlayer().aimPlayer(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right), sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left));
 }
 
 void GamePlay::render()
