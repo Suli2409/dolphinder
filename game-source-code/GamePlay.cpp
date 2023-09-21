@@ -86,7 +86,7 @@ void GamePlay::render()
     sm->context.window->setView(view);
     sm->context.window->draw(surfaceWater);
     sm->context.window->draw(seaFloor);
-    er.drawObjects(eh,*(sm->context.window));
+    er.drawEntities(eh,*(sm->context.window));
     sm->context.window->draw(waterFilm);
 
     sm->context.window->setView(hudView);
