@@ -15,8 +15,8 @@ Player::Player(float speed, float damping, float size, float verticalRatio, sf::
     _gameObjects.push_back(player);
     _gameObjects.push_back(gun);
 
-    hitbox.setSize(hitboxSize);
-    hitbox.setOrigin(hitboxOffset);
+    hitbox.setSize(_hitboxSize);
+    hitbox.setOrigin(_hitboxOffset);
     hitbox.setScale(-size,size);
     hitbox.setPosition(sf::Vector2f(origin.x,origin.y));
 }
@@ -27,6 +27,7 @@ void Player::update(sf::Time dt)
         checkBounds();
     if(isAlive)
         move(handleMovement(dt));
+        handleAiming();
 }
 
 void Player::move(const sf::Vector2f &movement)
@@ -41,12 +42,6 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
     velocity *= movementDamping;
 
     auto moveFactor = 1.0f;
-    
-    auto rightAim = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right);
-    auto leftAim = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left);
-
-    if(rightAim || leftAim)
-        aimingRight = rightAim || !(leftAim);
 
     if((movingUp || movingDown) && (movingRight || movingLeft)){
         moveFactor = 1.0f / static_cast<float>(sqrt(2));
@@ -61,6 +56,28 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
     if (movingLeft)
         velocity.x -= moveFactor;
 
+    alignPlayer();
+
+    auto movement = velocity * movementSpeed * dt.asSeconds();
+    return movement;
+}
+
+void Player::handleAiming()
+{
+    auto rightAim = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right);
+    auto leftAim = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left);
+
+    if(rightAim || leftAim)
+        aimingRight = rightAim || !(leftAim);
+
+    if(aimingRight)
+        gun->setScale(abs(gun->getScale().x) * -1 ,gun->getScale().y);
+    else
+        gun->setScale(abs(gun->getScale().x) ,gun->getScale().y);
+}
+
+void Player::alignPlayer()
+{
     player->setRotation(atan2(velocity.y,velocity.x) * 180 / M_PI);
     hitbox.setRotation(player->getRotation());
 
@@ -71,14 +88,6 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
         player->setScale((player->getScale().x) ,abs(player->getScale().y));
         hitbox.setScale((hitbox.getScale().x) ,abs(hitbox.getScale().y));
     }
-
-    if(aimingRight)
-        gun->setScale(abs(gun->getScale().x) * -1 ,gun->getScale().y);
-    else
-        gun->setScale(abs(gun->getScale().x) ,gun->getScale().y);
-
-    auto movement = velocity * movementSpeed * dt.asSeconds();
-    return movement;
 }
 
 void Player::handleDirectionalInput(sf::Keyboard::Key key, bool keyState)
@@ -96,6 +105,27 @@ void Player::handleDirectionalInput(sf::Keyboard::Key key, bool keyState)
         break;
      case sf::Keyboard::D:
         movingRight = keyState;
+        break;
+    default:
+        break;
+    }
+}
+
+void Player::movePlayer(Direction direction, bool isMoving)
+{
+    switch (direction)
+    {
+    case Direction::Up:
+        movingUp = isMoving;
+        break;
+     case Direction::Left:
+        movingLeft = isMoving;
+        break;
+     case Direction::Down:
+        movingDown = isMoving;
+        break;
+     case Direction::Right:
+        movingRight = isMoving;
         break;
     default:
         break;

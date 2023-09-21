@@ -6,6 +6,14 @@
 
 class Player : public Entity {
 public:
+    enum struct Direction
+    {
+        Up,
+        Down,
+        Right,
+        Left
+    };
+
     Player(float speed = 1.f, float damping = 0.f, float size = 2.f, float verticalRatio = 1.f,
            sf::Vector2f origin = sf::Vector2f(0, 0));
     void update(sf::Time dt = sf::seconds(1.0f));
@@ -13,12 +21,15 @@ public:
     virtual bool checkCollision(sf::FloatRect targetHitbox) override;
     void handleDirectionalInput(sf::Keyboard::Key key, bool keyState);
     sf::Vector2f handleMovement(sf::Time dt);
+    void handleAiming();
     sf::Vector2f getPos();
     bool getAlive();
     void enemyContact();
+    void movePlayer(Direction direction, bool isMoving);
 
 private:
     void move(const sf::Vector2f &movement);
+    void alignPlayer();
     void checkBounds();
 
     gameObjPtr player = std::make_shared<GameObject>(GameObject(GameObject::Type::Dolphin));
@@ -35,8 +46,8 @@ private:
     float movementDamping;
     float verticalSpeedRatio;
 
-    sf::Vector2f hitboxSize{50.f,11.f};
-    sf::Vector2f hitboxOffset{18.f,2.f};
+    sf::Vector2f _hitboxSize{50.f,11.f};
+    sf::Vector2f _hitboxOffset{18.f,2.f};
     sf::Vector2f _playerDimensions{64.f,25.f};
 };
 
