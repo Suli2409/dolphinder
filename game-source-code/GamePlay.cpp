@@ -8,46 +8,13 @@ GamePlay::GamePlay() {}
 
 bool GamePlay::start()
 {   
-    //TODO: Separate World Decor initialisations into specific members
     view.setViewport(sf::FloatRect(0.f, 0.2f, 1.f, 0.8f));
-    hudView.setViewport(sf::FloatRect(0.f, 0.f, 1.f, 0.2f));
-    minimap.setViewport(sf::FloatRect(0.25f, 0.f, 0.5f, 0.2f));
+
+    buildHud();
+    buildMinimap();
+    buildWorldDecor();
+
     eh.setBounds(bounds);
-
-    hudBackground.setFillColor(sf::Color::Transparent);
-    hudBackground.setSize(sf::Vector2f(hudView.getSize().x, hudView.getSize().y));
-    hudBackground.setOrigin(hudBackground.getSize()*0.5f);
-    hudBackground.setPosition(horizontalBoundSize*2,0);
-
-    auto borderSize = 10.f;
-    minimapBackground.setFillColor(waterColour);
-    minimapBackground.setSize(sf::Vector2f(hudView.getSize().x * 0.5, hudView.getSize().y - 2*borderSize));
-    minimapBackground.setOrigin(minimapBackground.getSize()*0.5f);
-    minimapBackground.setPosition(horizontalBoundSize*2,0);
-    minimapBackground.setOutlineThickness(borderSize);
-    minimapBackground.setOutlineColor(sf::Color::Black);
-
-    seaFloorTexture.loadFromFile("resources/seaFloor.png");
-    seaFloorTexture.setRepeated(true);
-    seaFloor.setTexture(&seaFloorTexture, false);
-    seaFloor.setTextureRect(sf::IntRect(0,0,horizontalBoundSize + seaFloorTexture.getSize().x*2,seaFloorTexture.getSize().y));
-    seaFloor.setSize(sf::Vector2f(horizontalBoundSize + seaFloorTexture.getSize().x*2,seaFloorTexture.getSize().y));
-    seaFloor.setOrigin(seaFloor.getSize()/2.f);
-    seaFloor.setPosition(0 ,verticalBoundSize/2 - seaFloor.getSize().y/2);
-
-    waterFilm.setFillColor(waterColour);
-    waterFilm.setSize(sf::Vector2f(horizontalBoundSize*2,verticalBoundSize));
-    waterFilm.setOrigin(waterFilm.getSize()/2.f);
-    waterFilm.setPosition(0,surfaceOffset);
-
-    surfaceWater.setFillColor(skyColour);
-    surfaceWater.setSize(sf::Vector2f(horizontalBoundSize*2,verticalBoundSize));
-    surfaceWater.setOrigin(sf::Vector2f(surfaceWater.getSize().x/2.f,surfaceWater.getSize().y));
-    surfaceWater.setPosition(0,-verticalBoundSize/2 + surfaceOffset);
-
-    titleFont.loadFromFile("resources/RobotInvaders.ttf");
-    gameOverText = AniText("PRESS ENTER TO RETURN",titleFont,60,sf::Vector2i(view.getSize().x/2,view.getSize().y), sf::Color::White);
-
     eh.addPlayer(std::make_unique<Player>(Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, VERTICAL_SPEED, sf::Vector2f(0,0))));
     //Demonstrative of entity handling
     for (auto i = 0; i < 20; i++)
@@ -55,6 +22,13 @@ bool GamePlay::start()
     eh.addEntity(std::make_unique<Enemy>(Enemy()));
     }
     return true;
+}
+
+void GamePlay::update(sf::Time dt)
+{
+    eh.update(dt);
+    cameraFollow();
+    gameOverSequence(dt);
 }
 
 void GamePlay::handleEvents(sf::Event& event)
@@ -100,7 +74,7 @@ void GamePlay::render()
     sm->context.window->draw(minimapBackground);
 
     //TODO: Make minimap rendering less intensive/specific icons
-    sm->context.window->setView(minimap);
+    sm->context.window->setView(minimapView);
 
     //GameOver Handling
     sm->context.window->setView(sm->context.window->getDefaultView());
@@ -109,20 +83,70 @@ void GamePlay::render()
     }
 }
 
-void GamePlay::update(sf::Time dt)
+void GamePlay::cameraFollow()
 {
     auto windowSize = sm->context.window->getSize();
-    view.setCenter((eh.getPlayer().getPos().x >= -(horizontalBoundSize/2 - windowSize.x/2) && eh.getPlayer().getPos().x <= (horizontalBoundSize/2 - windowSize.x/2)) ?  eh.getPlayer().getPos().x : view.getCenter().x,
-        (eh.getPlayer().getPos().y >= -(verticalBoundSize/2 - windowSize.y/3) && eh.getPlayer().getPos().y <= (verticalBoundSize/2 - windowSize.y/2*0.8)) ?  eh.getPlayer().getPos().y : view.getCenter().y);
-    eh.update(dt);
+    auto playerPosition = eh.getPlayer().getPos();
 
-    //GameOver Handling
-    if(!eh.getPlayer().getAlive()){
-        if(view.getRotation() < 30.f)
-            view.rotate(5.f * dt.asSeconds());
-        if(view.getSize().x > 500.f)
-            view.zoom(0.99f);
+    view.setCenter((playerPosition.x >= -(horizontalBoundSize / 2 - windowSize.x / 2) && playerPosition.x <= (horizontalBoundSize / 2 - windowSize.x / 2)) ? playerPosition.x : view.getCenter().x,
+                   (playerPosition.y >= -(verticalBoundSize / 2 - windowSize.y / 3) && playerPosition.y <= (verticalBoundSize / 2 - windowSize.y / 2 * 0.8)) ? playerPosition.y : view.getCenter().y);
+}
+
+void GamePlay::gameOverSequence(sf::Time dt)
+{
+    // GameOver Handling
+    if (!eh.getPlayer().getAlive())
+    {
+        if (view.getRotation() < 30.f)
+                view.rotate(5.f * dt.asSeconds());
+        if (view.getSize().x > 500.f)
+                view.zoom(0.99f);
         gameOver = true;
-        gameOverText.colourLerp(sf::Color::Red,sf::Color::Blue,5.f,dt);
+        gameOverText.colourLerp(sf::Color::Red, sf::Color::Blue, 5.f, dt);
     }
+}
+
+void GamePlay::buildWorldDecor()
+{
+    seaFloorTexture.loadFromFile("resources/seaFloor.png");
+    seaFloorTexture.setRepeated(true);
+    seaFloor.setTexture(&seaFloorTexture, false);
+    seaFloor.setTextureRect(sf::IntRect(0,0,horizontalBoundSize + seaFloorTexture.getSize().x*2,seaFloorTexture.getSize().y));
+    seaFloor.setSize(sf::Vector2f(horizontalBoundSize + seaFloorTexture.getSize().x*2,seaFloorTexture.getSize().y));
+    seaFloor.setOrigin(seaFloor.getSize()/2.f);
+    seaFloor.setPosition(0 ,verticalBoundSize/2 - seaFloor.getSize().y/2);
+
+    waterFilm.setFillColor(waterColour);
+    waterFilm.setSize(sf::Vector2f(horizontalBoundSize*2,verticalBoundSize));
+    waterFilm.setOrigin(waterFilm.getSize()/2.f);
+    waterFilm.setPosition(0,surfaceOffset);
+
+    surfaceWater.setFillColor(skyColour);
+    surfaceWater.setSize(sf::Vector2f(horizontalBoundSize*2,verticalBoundSize));
+    surfaceWater.setOrigin(sf::Vector2f(surfaceWater.getSize().x/2.f,surfaceWater.getSize().y));
+    surfaceWater.setPosition(0,-verticalBoundSize/2 + surfaceOffset);
+}
+
+void GamePlay::buildMinimap()
+{
+    minimapView.setViewport(sf::FloatRect(0.25f, 0.f, 0.5f, 0.2f));
+    auto borderSize = 10.f;
+    minimapBackground.setFillColor(waterColour);
+    minimapBackground.setSize(sf::Vector2f(hudView.getSize().x * 0.5, hudView.getSize().y - 2*borderSize));
+    minimapBackground.setOrigin(minimapBackground.getSize()*0.5f);
+    minimapBackground.setPosition(horizontalBoundSize*2,0);
+    minimapBackground.setOutlineThickness(borderSize);
+    minimapBackground.setOutlineColor(sf::Color::Black);
+}
+
+void GamePlay::buildHud()
+{
+    hudView.setViewport(sf::FloatRect(0.f, 0.f, 1.f, 0.2f));
+    hudBackground.setFillColor(sf::Color::Transparent);
+    hudBackground.setSize(sf::Vector2f(hudView.getSize().x, hudView.getSize().y));
+    hudBackground.setOrigin(hudBackground.getSize()*0.5f);
+    hudBackground.setPosition(horizontalBoundSize*2,0);
+
+    titleFont.loadFromFile("resources/RobotInvaders.ttf");
+    gameOverText = AniText("PRESS ENTER TO RETURN",titleFont,60,sf::Vector2i(view.getSize().x/2,view.getSize().y), sf::Color::White);
 }

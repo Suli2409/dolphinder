@@ -40,7 +40,7 @@ private:
         sf::Vector2f(sm->context.window->getSize().x, sm->context.window->getSize().y * 0.8f)};
     sf::View hudView{sf::Vector2f(horizontalBoundSize*2,0),
         sf::Vector2f(sm->context.window->getSize().x * 0.5, sm->context.window->getSize().y * 0.2)};
-    sf::View minimap{sf::Vector2f(0,0),
+    sf::View minimapView{sf::Vector2f(0,0),
         sf::Vector2f(horizontalBoundSize, verticalBoundSize)};
     sf::RectangleShape hudBackground;
     sf::RectangleShape minimapBackground;
@@ -55,5 +55,12 @@ private:
     AniText gameOverText;
     sf::Font titleFont;
     bool gameOver = false;
+
+    void cameraFollow();
+    void gameOverSequence(sf::Time dt);
+
+    void buildWorldDecor();
+    void buildHud();
+    void buildMinimap();
 };
 #endif
