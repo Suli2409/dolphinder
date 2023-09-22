@@ -8,7 +8,8 @@ GamePlay::GamePlay() {}
 
 bool GamePlay::start()
 {   
-    view.setViewport(sf::FloatRect(0.f, 0.2f, 1.f, 0.8f));
+    gameplayView.setViewport(sf::FloatRect(0.f, 0.2f, 1.f, 0.8f));
+    baseView.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
 
     buildHud();
     buildMinimap();
@@ -64,7 +65,7 @@ void GamePlay::handleInputs(sf::Keyboard::Key key, bool state)
 void GamePlay::render()
 {
     sm->context.window->clear();
-    sm->context.window->setView(view);
+    sm->context.window->setView(gameplayView);
     sm->context.window->draw(surfaceWater);
     sm->context.window->draw(seaFloor);
     er.drawEntities(eh,*(sm->context.window));
@@ -78,30 +79,33 @@ void GamePlay::render()
     sm->context.window->setView(minimapView);
     er.drawEntities(eh,*(sm->context.window));
     //GameOver Handling
-    sm->context.window->setView(sm->context.window->getDefaultView());
+    sm->context.window->setView(baseView);
     if(gameOver){
         sm->context.window->draw(gameOverText);
     }
+    sm->context.window->setView(sm->context.window->getDefaultView());
 }
 
 void GamePlay::cameraFollow()
 {
-    auto windowSize = sm->context.window->getSize();
+    auto windowSize = gameplayView.getSize();
     auto playerPosition = eh.getPlayer().getPos();
 
-    view.setCenter((playerPosition.x >= -(horizontalBoundSize / 2 - windowSize.x / 2) && playerPosition.x <= (horizontalBoundSize / 2 - windowSize.x / 2)) ? playerPosition.x : view.getCenter().x,
-                   (playerPosition.y >= -(verticalBoundSize / 2 - windowSize.y / 3) && playerPosition.y <= (verticalBoundSize / 2 - windowSize.y / 2 * 0.8)) ? playerPosition.y : view.getCenter().y);
+    if(eh.getPlayer().getAlive()){
+    gameplayView.setCenter((playerPosition.x >= -(horizontalBoundSize / 2 - windowSize.x / 2) && playerPosition.x <= (horizontalBoundSize / 2 - windowSize.x / 2)) ? playerPosition.x : gameplayView.getCenter().x,
+                   (playerPosition.y >= -(verticalBoundSize / 2 - windowSize.y / 2) && playerPosition.y <= (verticalBoundSize / 2 - windowSize.y / 2)) ? playerPosition.y : gameplayView.getCenter().y);
+    }
 }
 
 void GamePlay::gameOverSequence(sf::Time dt)
 {
     // GameOver Handling
     if (!eh.getPlayer().getAlive())
-    {
-        if (view.getRotation() < 30.f)
-                view.rotate(5.f * dt.asSeconds());
-        if (view.getSize().x > 500.f)
-                view.zoom(0.99f);
+    {   gameplayView.move((eh.getPlayer().getPos().x - gameplayView.getCenter().x) * dt.asSeconds(), (eh.getPlayer().getPos().y - gameplayView.getCenter().y) * dt.asSeconds());
+        if (gameplayView.getRotation() < 30.f)
+                gameplayView.rotate(5.f * dt.asSeconds());
+        if (gameplayView.getSize().x > 500.f)
+                gameplayView.zoom(0.99f);
         gameOver = true;
         gameOverText.colourLerp(sf::Color::Red, sf::Color::Blue, 5.f, dt);
     }
@@ -114,7 +118,7 @@ void GamePlay::buildWorldDecor()
     seaFloor.setTexture(&seaFloorTexture, false);
     seaFloor.setTextureRect(sf::IntRect(0,0,horizontalBoundSize + seaFloorTexture.getSize().x*2,seaFloorTexture.getSize().y));
     seaFloor.setSize(sf::Vector2f(horizontalBoundSize + seaFloorTexture.getSize().x*2,seaFloorTexture.getSize().y));
-    seaFloor.setOrigin(seaFloor.getSize()/2.f);
+    seaFloor.setOrigin(seaFloor.getSize().x/2.f,0.f);
     seaFloor.setPosition(0 ,verticalBoundSize/2 - seaFloor.getSize().y/2);
 
     waterFilm.setFillColor(waterColour);
@@ -149,5 +153,5 @@ void GamePlay::buildHud()
     hudBackground.setPosition(horizontalBoundSize*2,0);
 
     titleFont.loadFromFile("resources/RobotInvaders.ttf");
-    gameOverText = AniText("PRESS ENTER TO RETURN",titleFont,60,sf::Vector2i(view.getSize().x/2,view.getSize().y), sf::Color::White);
+    gameOverText = AniText("PRESS ENTER TO RETURN",titleFont,60,sf::Vector2i(800,baseView.getSize().y-100), sf::Color::White);
 }

@@ -24,6 +24,8 @@ private:
     bool isFullscreen = false;
     const sf::Time frameTime = sf::seconds(1.0f / 60.0f);
 
+    sf::Vector2u currWindowSize;
+
 };
 
 #endif

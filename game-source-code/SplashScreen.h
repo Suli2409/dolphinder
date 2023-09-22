@@ -24,5 +24,8 @@ private:
     TextureMap textures;
     SpriteMap sprites;
     StateManager* sm = StateManager::get();
+
+    sf::View baseView{sf::Vector2f(800.f,450.f),
+        sf::Vector2f(1600.f, 900.f)};
 };
 #endif

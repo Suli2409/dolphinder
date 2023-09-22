@@ -1,11 +1,14 @@
 #include "Game.h"
-#define WINDOW_SIZE_X 1600
-#define WINDOW_SIZE_Y 900
+#define WINDOW_SIZE_X 1280
+#define WINDOW_SIZE_Y 720
+#define FULLSCREEN_SIZE_X 1600
+#define FULLSCREEN_SIZE_Y 900
 #define PLAYER_SPEED 10.f
 
-Game::Game() : window(sf::VideoMode(WINDOW_SIZE_X, WINDOW_SIZE_Y), "Defender", sf::Style::Titlebar | sf::Style::Close)
+Game::Game() : window(sf::VideoMode(WINDOW_SIZE_X, WINDOW_SIZE_Y), "Defender", sf::Style::Titlebar | sf::Style::Close | sf::Style::Resize)
 {
     window.setVerticalSyncEnabled(true);
+    sf::Vector2u currWindowSize(window.getSize());
 }
 void Game::loop()
 {
@@ -62,6 +65,25 @@ void Game::handleEvents()
             window.close();
             break;
 
+        case sf::Event::Resized:
+            {
+                auto newWindowSize = window.getSize();
+                auto newAspect = static_cast<float>(newWindowSize.x) / static_cast<float>(newWindowSize.y);
+                if(newAspect != 16.f/9.f){
+                    if(currWindowSize.x != newWindowSize.x){
+                        window.setSize(sf::Vector2u(newWindowSize.x,newWindowSize.x/(16.f/9.f)));
+                    } else if(currWindowSize.y != newWindowSize.x){
+                        window.setSize(sf::Vector2u(newWindowSize.y*(16.f/9.f),newWindowSize.y));
+                    }
+                }
+                newWindowSize = window.getSize();
+                if(newWindowSize.x > 1600 || newWindowSize.y > 900){
+                    window.setSize(sf::Vector2u(1600,900));
+                }
+                currWindowSize = window.getSize();
+                break;
+            }
+
         default:
             sm->currentState->handleEvents(event);
             break;
@@ -89,7 +111,7 @@ void Game::handleInputs(sf::Keyboard::Key key, bool state)
 
 void Game::toggleFullscreen()
 {
-    window.create(sf::VideoMode(1600, 900), isFullscreen ? "Defender" : "DefenderFS", isFullscreen ? (sf::Style::Titlebar | sf::Style::Close) : sf::Style::Fullscreen);
+    window.create(isFullscreen ? sf::VideoMode(WINDOW_SIZE_X,WINDOW_SIZE_Y) : sf::VideoMode(FULLSCREEN_SIZE_X,FULLSCREEN_SIZE_Y), isFullscreen ? "Defender" : "DefenderFS", isFullscreen ? (sf::Style::Titlebar | sf::Style::Close |sf::Style::Resize) : sf::Style::Fullscreen);
     isFullscreen = !isFullscreen;
 }
 

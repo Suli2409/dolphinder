@@ -59,7 +59,7 @@ private:
     sf::Vector2f _playerDimensions{64.f,25.f};
 
     sf::Clock _cooldownTimer;
-    sf::Time _laserCooldown = sf::seconds(0.5f);
+    sf::Time _laserCooldown = sf::seconds(0.2f);
 };
 
 #endif

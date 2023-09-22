@@ -45,6 +45,7 @@ void SplashScreen::handleInputs(sf::Keyboard::Key key, bool state)
 
 void SplashScreen::render()
 {
+    sm->context.window->setView(baseView);
     drawObjects(sprites);
     drawObjects(textMap);
 }

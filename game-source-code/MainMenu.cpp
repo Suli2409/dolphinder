@@ -58,6 +58,7 @@ void MainMenu::handleInputs(sf::Keyboard::Key key, bool state)
 
 void MainMenu::render()
 {
+    sm->context.window->setView(baseView);
     drawObjects(textMap);
     drawObjects(sprites);
 }

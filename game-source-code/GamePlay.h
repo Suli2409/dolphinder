@@ -32,16 +32,18 @@ private:
 
     //This gives a 0,0 centred coordinate system with bounds on either side
     const float horizontalBoundSize = 6400.f;
-    const float verticalBoundSize = 1800.f;
+    const float verticalBoundSize = 900.f * 0.8f;
     const float surfaceOffset = 60.f;
     sf::FloatRect bounds{-horizontalBoundSize/2,-verticalBoundSize/2,horizontalBoundSize,verticalBoundSize};
 
-    sf::View view{sf::Vector2f(0,0),
-        sf::Vector2f(sm->context.window->getSize().x, sm->context.window->getSize().y * 0.8f)};
+    sf::View gameplayView{sf::Vector2f(0,0),
+        sf::Vector2f(horizontalBoundSize/4.f, verticalBoundSize)};
     sf::View hudView{sf::Vector2f(horizontalBoundSize*2,0),
         sf::Vector2f(sm->context.window->getSize().x * 0.5, sm->context.window->getSize().y * 0.2)};
     sf::View minimapView{sf::Vector2f(0,0),
         sf::Vector2f(horizontalBoundSize, verticalBoundSize)};
+    sf::View baseView{sf::Vector2f(800.f,450.f),
+        sf::Vector2f(1600.f, 900.f)};
     sf::RectangleShape hudBackground;
     sf::RectangleShape minimapBackground;
 

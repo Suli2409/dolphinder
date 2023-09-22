@@ -28,5 +28,8 @@ private:
     std::vector<AniText*> menuItems;
     int currentMenuItem = 0;
     StateManager *sm = StateManager::get();
+
+    sf::View baseView{sf::Vector2f(800.f,450.f),
+        sf::Vector2f(1600.f, 900.f)};
 };
 #endif
