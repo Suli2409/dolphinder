@@ -9,7 +9,7 @@ Enemy::Enemy()
     pirhana->setScale(-size,size);
 
     hitbox.setFillColor(sf::Color::Red);
-    hitbox.setSize(_dimensions/2.f);
+    hitbox.setSize(_dimensions);
     hitbox.setOrigin(hitbox.getSize().x/2,hitbox.getSize().y/2);
     hitbox.setPosition(pirhana->getPosition());
 }
@@ -48,10 +48,10 @@ bool Enemy::checkCollision(sf::FloatRect targetHitbox)
 
 void Enemy::checkBounds(){
     auto entityBounds = hitbox.getGlobalBounds();
-    auto boundsOffset = entityBounds.getSize().y/2;
+    auto boundsOffset = entityBounds.getSize().y*2.f;
     auto boundSize = bounds->height;
     auto entityHeight = entityBounds.height;
-    if(entityBounds.top <= (bounds->top + boundsOffset)){
+    if(pirhana->getPosition().y <= (bounds->top + boundsOffset)){
         velocity = sf::Vector2f(velocity.x,-velocity.y);
         move(sf::Vector2f(0.f,(bounds->top + boundsOffset) - entityBounds.top));
     }

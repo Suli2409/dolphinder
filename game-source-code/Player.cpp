@@ -39,6 +39,7 @@ void Player::update(sf::Time dt)
     if(getAlive())
         move(handleMovement(dt));
         handleAiming();
+        spawnLaser();
     
     for(auto iter : lasers)
     {
@@ -130,9 +131,17 @@ void Player::aimPlayer(bool right, bool left)
         aimingRight = right || !(left);
 }
 
-void Player::fireLaser()
+void Player::spawnLaser()
 {
-    lasers.push_back(std::make_shared<Laser>(Laser(sf::Vector2f{3000.f *(aimingRight ? 1 : -1) + velocity.x * movementSpeed, velocity.y * movementSpeed}, player->getPosition())));
+    if(_cooldownTimer.getElapsedTime() >= _laserCooldown && isFiring){
+        lasers.push_back(std::make_shared<Laser>(Laser(sf::Vector2f{3000.f *(aimingRight ? 1 : -1) + velocity.x * movementSpeed, velocity.y * movementSpeed}, player->getPosition())));
+        _cooldownTimer.restart();
+    }
+}
+
+void Player::fireLaser(bool firing)
+{
+    isFiring = firing;
 }
 
 sf::Vector2f Player::getPos()
@@ -153,10 +162,10 @@ bool Player::checkCollision(sf::FloatRect targetHitbox)
 //TODO: World wrap-around for left and right boundaries
 void Player::checkBounds(){
     auto playerBounds = hitbox.getGlobalBounds();
-    auto boundsOffset = player->getScale().y/2;
+    auto boundsOffset = playerBounds.getSize().y/2;
     auto boundSize = bounds->height;
     auto playerHeight = playerBounds.height;
-    if(playerBounds.top <= (bounds->top + boundsOffset)){
+    if(player->getPosition().y <= (bounds->top + boundsOffset)){
         velocity = sf::Vector2f(velocity.x,-velocity.y);
         move(sf::Vector2f(0.f,(bounds->top + boundsOffset) - playerBounds.top));
     }

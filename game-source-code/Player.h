@@ -26,7 +26,7 @@ public:
     sf::Vector2f getPos();
     void movePlayer(Direction direction, bool isMoving);
     void aimPlayer(bool right, bool left);
-    void fireLaser();
+    void fireLaser(bool firing);
     std::list<laserPtr>& getLasers();
 
 private:
@@ -35,6 +35,7 @@ private:
     void move(const sf::Vector2f &movement);
     void alignPlayer();
     void checkBounds();
+    void spawnLaser();
 
     gameObjPtr player = std::make_shared<GameObject>(GameObject(GameObject::Type::Dolphin));
     gameObjPtr gun = std::make_shared<GameObject>(GameObject(GameObject::Type::Gun));
@@ -47,6 +48,7 @@ private:
     bool movingDown = false;
     bool movingLeft = false;
     bool movingRight = false;
+    bool isFiring = false;
 
     float movementSpeed;
     float movementDamping;
@@ -55,6 +57,9 @@ private:
     sf::Vector2f _hitboxSize{50.f,11.f};
     sf::Vector2f _hitboxOffset{18.f,2.f};
     sf::Vector2f _playerDimensions{64.f,25.f};
+
+    sf::Clock _cooldownTimer;
+    sf::Time _laserCooldown = sf::seconds(0.5f);
 };
 
 #endif

@@ -30,15 +30,12 @@ void GamePlay::update(sf::Time dt)
     cameraFollow();
     gameOverSequence(dt);
 
-     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space)){
-            eh.getPlayer().fireLaser();
-        }
-
-        eh.getPlayer().movePlayer(Player::Direction::Up, sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W));
-        eh.getPlayer().movePlayer(Player::Direction::Left, sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A));
-        eh.getPlayer().movePlayer(Player::Direction::Down, sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S));
-        eh.getPlayer().movePlayer(Player::Direction::Right, sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D));
-        eh.getPlayer().aimPlayer(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right), sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left));
+    eh.getPlayer().movePlayer(Player::Direction::Up, sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W));
+    eh.getPlayer().movePlayer(Player::Direction::Left, sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A));
+    eh.getPlayer().movePlayer(Player::Direction::Down, sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S));
+    eh.getPlayer().movePlayer(Player::Direction::Right, sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D));
+    eh.getPlayer().aimPlayer(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right), sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left));
+    eh.getPlayer().fireLaser(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space));
 }
 
 void GamePlay::handleEvents(sf::Event& event)
