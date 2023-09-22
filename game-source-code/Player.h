@@ -2,11 +2,13 @@
 #define PLAYER_H
 #include <SFML/Graphics.hpp>
 #include <memory>
+#include <list>
 #include "Entity.h"
 #include "Laser.h"
 
 class Player : public Entity {
 public:
+    typedef std::shared_ptr<Laser> laserPtr;
     enum struct Direction
     {
         Up,
@@ -20,11 +22,12 @@ public:
     void update(sf::Time dt = sf::seconds(1.0f));
     virtual sf::FloatRect getHitbox() const override;
     virtual bool checkCollision(sf::FloatRect targetHitbox) override;
+    virtual std::vector<gameObjPtr>& getObjects() override;
     sf::Vector2f getPos();
     void movePlayer(Direction direction, bool isMoving);
     void aimPlayer(bool right, bool left);
     void fireLaser();
-    std::vector<std::shared_ptr<Laser>>& getLasers();
+    std::list<laserPtr>& getLasers();
 
 private:
     sf::Vector2f handleMovement(sf::Time dt);
@@ -36,7 +39,8 @@ private:
     gameObjPtr player = std::make_shared<GameObject>(GameObject(GameObject::Type::Dolphin));
     gameObjPtr gun = std::make_shared<GameObject>(GameObject(GameObject::Type::Gun));
 
-    std::vector<std::shared_ptr<Laser>> lasers; 
+    std::list<laserPtr> lasers; 
+    std::vector<gameObjPtr> _gameObjectsLasers;
 
     bool aimingRight = false;
     bool movingUp = false;

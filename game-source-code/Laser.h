@@ -2,6 +2,7 @@
 #define LASER_H
 #include <SFML/Graphics.hpp>
 #include "Entity.h"
+#include "GameObject.h"
 
 class Laser : public Entity
 {
@@ -15,7 +16,8 @@ public:
 private:
     gameObjPtr laser = std::make_shared<GameObject>(GameObject(GameObject::Type::Laser));
     virtual void move(const sf::Vector2f &movement) override;
-    sf::Vector2f position;
+    sf::Clock life;
+    sf::Time lifetime = sf::seconds(0.5f);
 };
 
 #endif

@@ -22,7 +22,18 @@ Player::Player(float speed, float damping, float size, float verticalRatio, sf::
 }
 
 void Player::update(sf::Time dt)
-{
+{   
+        lasers.erase(std::remove_if(lasers.begin(),lasers.end(),
+        [](laserPtr laser)
+        {
+            auto dead = !(laser->getAlive());
+            if(dead){
+                laser.reset();
+            }
+            return dead; 
+        }
+        ), lasers.end());
+
     if(bounds != nullptr)
         checkBounds();
     if(getAlive())
@@ -121,8 +132,7 @@ void Player::aimPlayer(bool right, bool left)
 
 void Player::fireLaser()
 {
-    lasers.push_back(std::make_shared<Laser>(Laser(sf::Vector2f{3000.f *(aimingRight ? 1 : -1),0.f}, player->getPosition())));
-    _gameObjects.push_back(lasers.back()->getObjects().back());
+    lasers.push_back(std::make_shared<Laser>(Laser(sf::Vector2f{3000.f *(aimingRight ? 1 : -1) + velocity.x * movementSpeed, velocity.y * movementSpeed}, player->getPosition())));
 }
 
 sf::Vector2f Player::getPos()
@@ -156,7 +166,16 @@ void Player::checkBounds(){
     }
 }
 
-std::vector<std::shared_ptr<Laser>>& Player::getLasers()
+std::list<Player::laserPtr>& Player::getLasers()
 {
     return lasers;
+}
+
+std::vector<Entity::gameObjPtr>& Player::getObjects()
+{
+    _gameObjectsLasers = _gameObjects;
+    for(auto laserIter : lasers){
+        _gameObjectsLasers.push_back(laserIter->getObjects().back());
+    }
+    return _gameObjectsLasers;
 }
