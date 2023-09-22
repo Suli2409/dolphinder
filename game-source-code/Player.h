@@ -3,6 +3,7 @@
 #include <SFML/Graphics.hpp>
 #include <memory>
 #include "Entity.h"
+#include "Laser.h"
 
 class Player : public Entity {
 public:
@@ -24,6 +25,7 @@ public:
     void enemyContact();
     void movePlayer(Direction direction, bool isMoving);
     void aimPlayer(bool right, bool left);
+    void fireLaser();
 
 private:
     sf::Vector2f handleMovement(sf::Time dt);
@@ -34,6 +36,8 @@ private:
 
     gameObjPtr player = std::make_shared<GameObject>(GameObject(GameObject::Type::Dolphin));
     gameObjPtr gun = std::make_shared<GameObject>(GameObject(GameObject::Type::Gun));
+
+    std::vector<std::shared_ptr<Laser>> lasers; 
 
     bool isAlive = true;
     bool aimingRight = false;

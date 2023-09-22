@@ -10,6 +10,7 @@ public:
         Dolphin,
         Gun,
         Pirhana,
+        Laser,
     };
     GameObject(GameObject::Type type) : _objectType(type) {}
     GameObject::Type getType() { return _objectType; }

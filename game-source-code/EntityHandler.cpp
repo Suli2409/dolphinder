@@ -38,6 +38,8 @@ void EntityHandler::update(sf::Time dt)
         (*iter)->update(dt);
         if((*iter)->checkCollision(player->getHitbox()))
             player->enemyContact();
+        if((*iter)->checkCollision(player->getHitbox()))
+            player->enemyContact();
     }
 }
 

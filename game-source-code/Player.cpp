@@ -28,6 +28,11 @@ void Player::update(sf::Time dt)
     if(isAlive)
         move(handleMovement(dt));
         handleAiming();
+    
+    for(auto iter : lasers)
+    {
+        iter->update(dt);
+    }
 }
 
 void Player::move(const sf::Vector2f &movement)
@@ -68,6 +73,8 @@ void Player::handleAiming()
         gun->setScale(abs(gun->getScale().x) * -1 ,gun->getScale().y);
     else
         gun->setScale(abs(gun->getScale().x) ,gun->getScale().y);
+
+    
 }
 
 void Player::alignPlayer()
@@ -110,6 +117,12 @@ void Player::aimPlayer(bool right, bool left)
 {
     if(right || left)
         aimingRight = right || !(left);
+}
+
+void Player::fireLaser()
+{
+    lasers.push_back(std::make_shared<Laser>(Laser(sf::Vector2f{2000.f *(aimingRight ? 1 : -1),0.f}, player->getPosition())));
+    _gameObjects.push_back(lasers.back()->getObjects().back());
 }
 
 sf::Vector2f Player::getPos()

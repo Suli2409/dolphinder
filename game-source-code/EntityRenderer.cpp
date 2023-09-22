@@ -35,4 +35,5 @@ void EntityRenderer::loadTextures()
     _textures[GameObject::Type::Dolphin].loadFromFile("resources/DolphinIdle.png");
     _textures[GameObject::Type::Gun].loadFromFile("resources/Gun.png");
     _textures[GameObject::Type::Pirhana].loadFromFile("resources/Enemy.png");
+    _textures[GameObject::Type::Laser].loadFromFile("resources/Laser.png");
 }
