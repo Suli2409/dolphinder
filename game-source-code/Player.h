@@ -60,6 +60,7 @@ private:
 
     sf::Clock _cooldownTimer;
     sf::Time _laserCooldown = sf::seconds(0.2f);
+    float _laserSpeed = 2000.f;
 };
 
 #endif

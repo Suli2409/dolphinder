@@ -41,14 +41,15 @@ private:
     sf::View hudView{sf::Vector2f(horizontalBoundSize*2,0),
         sf::Vector2f(sm->context.window->getSize().x * 0.5, sm->context.window->getSize().y * 0.2)};
     sf::View minimapView{sf::Vector2f(0,0),
-        sf::Vector2f(horizontalBoundSize, verticalBoundSize)};
+        sf::Vector2f(horizontalBoundSize, verticalBoundSize*1.2f)};
     sf::View baseView{sf::Vector2f(800.f,450.f),
         sf::Vector2f(1600.f, 900.f)};
     sf::RectangleShape hudBackground;
     sf::RectangleShape minimapBackground;
 
-    const sf::Color waterColour{4, 61, 194, 100}; //Semi-Transparent Blue
+    const sf::Color waterColour{0, 216, 255, 50}; //Semi-Transparent Blue
     const sf::Color skyColour{116, 205, 237};
+    const sf::Color floorColour{255, 189, 38};
     sf::Texture seaFloorTexture;
     sf::RectangleShape seaFloor;
     sf::RectangleShape waterFilm;

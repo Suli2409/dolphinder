@@ -3,7 +3,7 @@
 Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position)
 {
     laser->setPosition(position);
-    hitbox.setSize(sf::Vector2f(30.f,20.f));
+    hitbox.setSize(_laserDimensions);
     hitbox.setOrigin(hitbox.getScale()/2.f);
     hitbox.setPosition(position);
     velocity = initialVelocity;

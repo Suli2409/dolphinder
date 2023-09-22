@@ -134,7 +134,7 @@ void Player::aimPlayer(bool right, bool left)
 void Player::spawnLaser()
 {
     if(_cooldownTimer.getElapsedTime() >= _laserCooldown && isFiring){
-        lasers.push_back(std::make_shared<Laser>(Laser(sf::Vector2f{3000.f *(aimingRight ? 1 : -1) + velocity.x * movementSpeed, velocity.y * movementSpeed}, player->getPosition())));
+        lasers.push_back(std::make_shared<Laser>(Laser(sf::Vector2f{_laserSpeed *(aimingRight ? 1 : -1) + velocity.x * movementSpeed, 0.f}, player->getPosition())));
         _cooldownTimer.restart();
     }
 }
@@ -169,9 +169,13 @@ void Player::checkBounds(){
         velocity = sf::Vector2f(velocity.x,-velocity.y);
         move(sf::Vector2f(0.f,(bounds->top + boundsOffset) - playerBounds.top));
     }
-     else if(playerBounds.top + playerHeight >= (bounds->top + boundSize - boundsOffset)){
+     else if(player->getPosition().y >= (bounds->top + boundSize - boundsOffset)){
         velocity = sf::Vector2f(velocity.x,-velocity.y);
-        move(sf::Vector2f(0.f,((bounds->top + boundSize - boundsOffset) - (playerBounds.top + playerHeight))));
+        move(sf::Vector2f(0.f,((bounds->top + boundSize - boundsOffset) - (playerBounds.top + boundsOffset))));
+    }
+
+    if(abs(player->getPosition().x) >= bounds->width/2){
+        move(sf::Vector2f((player->getPosition().x)*-2,0.f));
     }
 }
 

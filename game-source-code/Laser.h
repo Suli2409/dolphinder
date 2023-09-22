@@ -18,6 +18,8 @@ private:
     virtual void move(const sf::Vector2f &movement) override;
     sf::Clock life;
     sf::Time lifetime = sf::seconds(0.5f);
+
+    sf::Vector2f _laserDimensions = sf::Vector2f(50.f,20.f);
 };
 
 #endif

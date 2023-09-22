@@ -77,6 +77,7 @@ void GamePlay::render()
 
     //TODO: Make minimap rendering less intensive/specific icons
     sm->context.window->setView(minimapView);
+    sm->context.window->draw(seaFloor);
     er.drawEntities(eh,*(sm->context.window));
     //GameOver Handling
     sm->context.window->setView(baseView);
@@ -94,6 +95,7 @@ void GamePlay::cameraFollow()
     if(eh.getPlayer().getAlive()){
     gameplayView.setCenter((playerPosition.x >= -(horizontalBoundSize / 2 - windowSize.x / 2) && playerPosition.x <= (horizontalBoundSize / 2 - windowSize.x / 2)) ? playerPosition.x : gameplayView.getCenter().x,
                    (playerPosition.y >= -(verticalBoundSize / 2 - windowSize.y / 2) && playerPosition.y <= (verticalBoundSize / 2 - windowSize.y / 2)) ? playerPosition.y : gameplayView.getCenter().y);
+    //
     }
 }
 
@@ -116,10 +118,11 @@ void GamePlay::buildWorldDecor()
     seaFloorTexture.loadFromFile("resources/seaFloor.png");
     seaFloorTexture.setRepeated(true);
     seaFloor.setTexture(&seaFloorTexture, false);
-    seaFloor.setTextureRect(sf::IntRect(0,0,horizontalBoundSize + seaFloorTexture.getSize().x*2,seaFloorTexture.getSize().y));
+    seaFloor.setTextureRect(sf::IntRect(0,0,horizontalBoundSize ,seaFloorTexture.getSize().y));
     seaFloor.setSize(sf::Vector2f(horizontalBoundSize + seaFloorTexture.getSize().x*2,seaFloorTexture.getSize().y));
-    seaFloor.setOrigin(seaFloor.getSize().x/2.f,0.f);
-    seaFloor.setPosition(0 ,verticalBoundSize/2 - seaFloor.getSize().y/2);
+    seaFloor.setOrigin(seaFloor.getSize()/2.f);
+    seaFloor.setPosition(0 ,verticalBoundSize/2 - seaFloor.getSize().y/3);
+    seaFloor.setFillColor(floorColour);
 
     waterFilm.setFillColor(waterColour);
     waterFilm.setSize(sf::Vector2f(horizontalBoundSize*2,verticalBoundSize));
