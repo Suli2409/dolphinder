@@ -79,7 +79,7 @@ void GamePlay::render()
 
     //TODO: Make minimap rendering less intensive/specific icons
     sm->context.window->setView(minimapView);
-
+    er.drawEntities(eh,*(sm->context.window));
     //GameOver Handling
     sm->context.window->setView(sm->context.window->getDefaultView());
     if(gameOver){

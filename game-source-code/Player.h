@@ -21,11 +21,10 @@ public:
     virtual sf::FloatRect getHitbox() const override;
     virtual bool checkCollision(sf::FloatRect targetHitbox) override;
     sf::Vector2f getPos();
-    bool getAlive();
-    void enemyContact();
     void movePlayer(Direction direction, bool isMoving);
     void aimPlayer(bool right, bool left);
     void fireLaser();
+    std::vector<std::shared_ptr<Laser>>& getLasers();
 
 private:
     sf::Vector2f handleMovement(sf::Time dt);
@@ -39,7 +38,6 @@ private:
 
     std::vector<std::shared_ptr<Laser>> lasers; 
 
-    bool isAlive = true;
     bool aimingRight = false;
     bool movingUp = false;
     bool movingDown = false;

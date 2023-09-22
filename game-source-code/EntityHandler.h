@@ -1,6 +1,6 @@
 #ifndef ENTITYHANDLER_H
 #define ENTITYHANDLER_H
-#include <vector>
+#include <list>
 #include <memory>
 #include "Entity.h"
 #include "Player.h"
@@ -14,12 +14,14 @@ public:
     bool addEntity(entityPtr entity);
     bool addPlayer(playerPtr currPlayer);
     void update(sf::Time dt = sf::seconds(1.0f));
-    void setBounds(sf::FloatRect& currBounds);
+    void setBounds(sf::FloatRect currBounds);
     Player& getPlayer();
-    std::vector<entityPtr>& getEntities();
+    std::list<entityPtr>& getEntities();
 private:
-    std::vector<entityPtr> entities;
-    sf::FloatRect* bounds = nullptr;
+    std::list<entityPtr> entities;
+    std::shared_ptr<sf::FloatRect> bounds = nullptr;
     playerPtr player = nullptr;
+
+    void removeDeadEntities();
 };
 #endif

@@ -25,7 +25,7 @@ void Player::update(sf::Time dt)
 {
     if(bounds != nullptr)
         checkBounds();
-    if(isAlive)
+    if(getAlive())
         move(handleMovement(dt));
         handleAiming();
     
@@ -121,7 +121,7 @@ void Player::aimPlayer(bool right, bool left)
 
 void Player::fireLaser()
 {
-    lasers.push_back(std::make_shared<Laser>(Laser(sf::Vector2f{2000.f *(aimingRight ? 1 : -1),0.f}, player->getPosition())));
+    lasers.push_back(std::make_shared<Laser>(Laser(sf::Vector2f{3000.f *(aimingRight ? 1 : -1),0.f}, player->getPosition())));
     _gameObjects.push_back(lasers.back()->getObjects().back());
 }
 
@@ -129,8 +129,6 @@ sf::Vector2f Player::getPos()
 {
     return player->getPosition();
 }
-
-bool Player::getAlive() { return isAlive; }
 
 sf::FloatRect Player::getHitbox() const
 {
@@ -140,12 +138,6 @@ sf::FloatRect Player::getHitbox() const
 bool Player::checkCollision(sf::FloatRect targetHitbox)
 {
     return targetHitbox.intersects(hitbox.getGlobalBounds());
-}
-
-
-void Player::enemyContact()
-{
-    isAlive = false;
 }
 
 //TODO: World wrap-around for left and right boundaries
@@ -162,4 +154,9 @@ void Player::checkBounds(){
         velocity = sf::Vector2f(velocity.x,-velocity.y);
         move(sf::Vector2f(0.f,((bounds->top + boundSize - boundsOffset) - (playerBounds.top + playerHeight))));
     }
+}
+
+std::vector<std::shared_ptr<Laser>>& Player::getLasers()
+{
+    return lasers;
 }
