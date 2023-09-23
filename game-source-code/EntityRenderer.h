@@ -11,7 +11,7 @@ class EntityRenderer
 { 
 public:
     EntityRenderer();
-    void drawEntities(EntityHandler& entityHandler, sf::RenderWindow& window);
+    void drawEntities(EntityHandler& entityHandler, sf::RenderTarget& window);
 private:
     sf::Sprite spriteFromObject(Entity::gameObjPtr& gameObject);
     void loadTextures();

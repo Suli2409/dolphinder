@@ -32,7 +32,8 @@ public:
 private:
     sf::Vector2f handleMovement(sf::Time dt);
     void handleAiming();
-    void move(const sf::Vector2f &movement);
+    virtual void move(const sf::Vector2f &movement) override;
+    virtual void wrapAround() override;
     void alignPlayer();
     void checkBounds();
     void spawnLaser();

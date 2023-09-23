@@ -135,6 +135,7 @@ void Player::spawnLaser()
 {
     if(_cooldownTimer.getElapsedTime() >= _laserCooldown && isFiring){
         lasers.push_back(std::make_shared<Laser>(Laser(sf::Vector2f{_laserSpeed *(aimingRight ? 1 : -1) + velocity.x * movementSpeed, 0.f}, player->getPosition())));
+        lasers.back()->setBounds(*bounds);
         _cooldownTimer.restart();
     }
 }
@@ -191,4 +192,11 @@ std::vector<Entity::gameObjPtr>& Player::getObjects()
         _gameObjectsLasers.push_back(laserIter->getObjects().back());
     }
     return _gameObjectsLasers;
+}
+
+void Player::wrapAround()
+{
+    if(abs(player->getPosition().x) >= bounds->width/2){
+        move(sf::Vector2f((player->getPosition().x)*-2,0.f));
+    }
 }

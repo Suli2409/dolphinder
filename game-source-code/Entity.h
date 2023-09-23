@@ -25,5 +25,6 @@ protected:
 private:
     virtual void move(const sf::Vector2f &movement) = 0;
     bool isAlive = true;
+    virtual void wrapAround() = 0;
 };
 #endif

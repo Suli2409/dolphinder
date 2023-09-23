@@ -9,7 +9,7 @@ Enemy::Enemy()
     pirhana->setScale(-size,size);
 
     hitbox.setFillColor(sf::Color::Red);
-    hitbox.setSize(_dimensions);
+    hitbox.setSize(_dimensions*1.5f);
     hitbox.setOrigin(hitbox.getSize().x/2,hitbox.getSize().y/2);
     hitbox.setPosition(pirhana->getPosition());
 }
@@ -33,6 +33,7 @@ sf::Vector2f Enemy::handleMovement(sf::Time dt)
 void Enemy::update(sf::Time dt)
 {
     checkBounds();
+    wrapAround();
     move(handleMovement(dt));
 }
 
@@ -65,4 +66,11 @@ void Enemy::move(const sf::Vector2f &movement)
 {
     pirhana->move(movement);
     hitbox.move(movement);
+}
+
+void Enemy::wrapAround()
+{
+    if(abs(pirhana->getPosition().x) >= bounds->width/2){
+        move(sf::Vector2f((pirhana->getPosition().x)*-2,0.f));
+    }
 }

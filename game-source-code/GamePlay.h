@@ -38,6 +38,10 @@ private:
 
     sf::View gameplayView{sf::Vector2f(0,0),
         sf::Vector2f(horizontalBoundSize/4.f, verticalBoundSize)};
+    sf::View rightView{sf::Vector2f(-horizontalBoundSize/2 + horizontalBoundSize/8,0),
+        sf::Vector2f(horizontalBoundSize/4.f, verticalBoundSize)};
+    sf::View leftView{sf::Vector2f(horizontalBoundSize/2 - horizontalBoundSize/8,0),
+        sf::Vector2f(horizontalBoundSize/4.f, verticalBoundSize)};
     sf::View hudView{sf::Vector2f(horizontalBoundSize*2,0),
         sf::Vector2f(sm->context.window->getSize().x * 0.5, sm->context.window->getSize().y * 0.2)};
     sf::View minimapView{sf::Vector2f(0,0),
@@ -54,6 +58,11 @@ private:
     sf::RectangleShape seaFloor;
     sf::RectangleShape waterFilm;
     sf::RectangleShape surfaceWater;
+
+    sf::RectangleShape leftWrap;
+    sf::RectangleShape rightWrap;
+    sf::RenderTexture leftScreen;
+    sf::RenderTexture rightScreen;
 
     AniText gameOverText;
     sf::Font titleFont;

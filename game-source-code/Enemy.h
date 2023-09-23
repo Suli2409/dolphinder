@@ -15,6 +15,7 @@ private:
     sf::Vector2f _dimensions{64.f,25.f};
     void checkBounds();
     virtual void move(const sf::Vector2f &movement) override;
+    virtual void wrapAround() override;
     float size = 2.5f;
     float movementSpeed = 5.f;
 };

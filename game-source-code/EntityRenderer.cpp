@@ -5,7 +5,7 @@ EntityRenderer::EntityRenderer()
     loadTextures();
 }
 
-void EntityRenderer::drawEntities(EntityHandler& entityHandler, sf::RenderWindow& window)
+void EntityRenderer::drawEntities(EntityHandler& entityHandler, sf::RenderTarget& window)
 {
     for(auto iter : entityHandler.getEntities())
     {

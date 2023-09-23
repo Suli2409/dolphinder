@@ -20,6 +20,7 @@ void Laser::update(sf::Time dt)
     if(life.getElapsedTime() >= lifetime)
         setDead();
     move(velocity * dt.asSeconds()); 
+    wrapAround();
 }
 
 sf::FloatRect Laser::getHitbox() const
@@ -31,4 +32,11 @@ void Laser::move(const sf::Vector2f &movement)
 {
     laser->move(movement);
     hitbox.move(movement);
+}
+
+void Laser::wrapAround()
+{
+    if(abs(laser->getPosition().x) >= bounds->width/2){
+        move(sf::Vector2f((laser->getPosition().x)*-2,0.f));
+    }
 }

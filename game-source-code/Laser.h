@@ -16,6 +16,7 @@ public:
 private:
     gameObjPtr laser = std::make_shared<GameObject>(GameObject(GameObject::Type::Laser));
     virtual void move(const sf::Vector2f &movement) override;
+    virtual void wrapAround() override;
     sf::Clock life;
     sf::Time lifetime = sf::seconds(0.5f);
 

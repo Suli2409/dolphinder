@@ -11,6 +11,9 @@ bool GamePlay::start()
     gameplayView.setViewport(sf::FloatRect(0.f, 0.2f, 1.f, 0.8f));
     baseView.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
 
+    rightScreen.create(rightView.getSize().x,verticalBoundSize,false);
+    leftScreen.create(leftView.getSize().x,verticalBoundSize,false);
+    
     buildHud();
     buildMinimap();
     buildWorldDecor();
@@ -64,13 +67,32 @@ void GamePlay::handleInputs(sf::Keyboard::Key key, bool state)
 
 void GamePlay::render()
 {
+    leftScreen.clear();
+    leftScreen.setView(leftView);
+    leftScreen.draw(surfaceWater);
+    leftScreen.draw(seaFloor);
+    er.drawEntities(eh,leftScreen);
+    leftScreen.display();
+    leftWrap.setTexture(&leftScreen.getTexture());
+
+    rightScreen.clear();
+    rightScreen.setView(rightView);
+    rightScreen.draw(surfaceWater);
+    rightScreen.draw(seaFloor);
+    er.drawEntities(eh,rightScreen);
+    rightScreen.display();
+    rightWrap.setTexture(&rightScreen.getTexture());
+
     sm->context.window->clear();
     sm->context.window->setView(gameplayView);
     sm->context.window->draw(surfaceWater);
     sm->context.window->draw(seaFloor);
+    sm->context.window->draw(rightWrap);
+    sm->context.window->draw(leftWrap);
     er.drawEntities(eh,*(sm->context.window));
     sm->context.window->draw(waterFilm);
-
+ 
+    
     sm->context.window->setView(hudView);
     sm->context.window->draw(hudBackground);
     sm->context.window->draw(minimapBackground);
@@ -93,9 +115,9 @@ void GamePlay::cameraFollow()
     auto playerPosition = eh.getPlayer().getPos();
 
     if(eh.getPlayer().getAlive()){
-    gameplayView.setCenter((playerPosition.x >= -(horizontalBoundSize / 2 - windowSize.x / 2) && playerPosition.x <= (horizontalBoundSize / 2 - windowSize.x / 2)) ? playerPosition.x : gameplayView.getCenter().x,
-                   (playerPosition.y >= -(verticalBoundSize / 2 - windowSize.y / 2) && playerPosition.y <= (verticalBoundSize / 2 - windowSize.y / 2)) ? playerPosition.y : gameplayView.getCenter().y);
-    //
+    // gameplayView.setCenter((playerPosition.x >= -(horizontalBoundSize / 2 - windowSize.x / 2) && playerPosition.x <= (horizontalBoundSize / 2 - windowSize.x / 2)) ? playerPosition.x : gameplayView.getCenter().x,
+    //                (playerPosition.y >= -(verticalBoundSize / 2 - windowSize.y / 2) && playerPosition.y <= (verticalBoundSize / 2 - windowSize.y / 2)) ? playerPosition.y : gameplayView.getCenter().y);
+    gameplayView.setCenter(playerPosition.x,0.f);
     }
 }
 
@@ -133,6 +155,14 @@ void GamePlay::buildWorldDecor()
     surfaceWater.setSize(sf::Vector2f(horizontalBoundSize*2,verticalBoundSize));
     surfaceWater.setOrigin(sf::Vector2f(surfaceWater.getSize().x/2.f,surfaceWater.getSize().y));
     surfaceWater.setPosition(0,-verticalBoundSize/2 + surfaceOffset);
+
+    leftWrap.setSize(sf::Vector2f(leftScreen.getSize().x,leftScreen.getSize().y));
+    leftWrap.setOrigin(leftWrap.getSize().x,leftWrap.getSize().y);
+    leftWrap.setPosition(-horizontalBoundSize/2,verticalBoundSize/2);
+
+    rightWrap.setSize(sf::Vector2f(rightScreen.getSize().x,rightScreen.getSize().y));
+    rightWrap.setOrigin(0,rightWrap.getSize().y);
+    rightWrap.setPosition(horizontalBoundSize/2,verticalBoundSize/2);
 }
 
 void GamePlay::buildMinimap()
