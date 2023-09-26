@@ -21,6 +21,7 @@ private:
     sf::Vector2f _dimensions{64.f,25.f};
     void checkBounds();
     sf::Vector2f directionToPlayer();
+    void alignEnemy();
     void fireMissile();
 
     std::list<missilePtr> _missiles;
@@ -34,6 +35,6 @@ private:
     virtual void move(const sf::Vector2f &movement) override;
     virtual void wrapAround() override;
     float size = 2.5f;
-    float movementSpeed = 5.f;
+    float movementSpeed = 100.f;
 };
 #endif

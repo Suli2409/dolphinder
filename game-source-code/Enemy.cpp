@@ -16,18 +16,22 @@ Enemy::Enemy()
 
 sf::Vector2f Enemy::handleMovement(sf::Time dt)
 {   
-    //(unseeded) Random walk - demonstrative purposes
-    velocity.x += rand() % 3 + (-1);
-    velocity.y += rand() % 3 + (-1);
+    //Move towards player
+    velocity = directionToPlayer();
 
+    alignEnemy();
+    auto movement = velocity * movementSpeed * dt.asSeconds();
+    return movement;
+}
+
+void Enemy::alignEnemy()
+{
     pirhana->setRotation(atan2(velocity.y,velocity.x) * 180 / M_PI);
     if(pirhana->getRotation() > 90 && pirhana->getRotation() < 270){
         pirhana->setScale((pirhana->getScale().x),abs(pirhana->getScale().y)* -1);
     }else{
         pirhana->setScale((pirhana->getScale().x),abs(pirhana->getScale().y));
     }
-    auto movement = velocity * movementSpeed * dt.asSeconds();
-    return movement;
 }
 
 void Enemy::update(sf::Time dt)
@@ -130,7 +134,8 @@ sf::Vector2f Enemy::directionToPlayer()
     else
         directionX = _playerPos->x - currPosition.x;
     
-    auto direction = sf::Vector2f(directionX,_playerPos->y);
+    auto directionY = _playerPos->y - currPosition.y;
+    auto direction = sf::Vector2f(directionX,directionY);
     direction = direction/sqrt((direction.x*direction.x + direction.y*direction.y));
     return direction;
 }
