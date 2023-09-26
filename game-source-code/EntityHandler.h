@@ -19,6 +19,7 @@ public:
     void setBounds(sf::FloatRect currBounds);
     Player& getPlayer();
     std::list<enemyPtr>& getEntities();
+    bool getWon();
 private:
     std::list<enemyPtr> enemies;
     std::shared_ptr<sf::FloatRect> bounds = nullptr;
@@ -30,9 +31,11 @@ private:
     std::mt19937 _dist;
     sf::Vector2f getRandomPosition();
     void spawnPirhana();
-    float _playerSafeRange = 100.f;
+    sf::Clock _cooldownTimer;
+    sf::Time _spawnCooldown = sf::seconds(1.0f);
+    float _playerSafeRange = 500.f;
 
-    int _maxPirhanas = 7;
+    int _maxPirhanas = 18;
     int _enemyCount = 0;
 };
 #endif

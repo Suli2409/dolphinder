@@ -29,6 +29,7 @@ private:
     sf::Clock _cooldownTimer;
     sf::Time _missileCooldown = sf::seconds(2.f);
     float _missileSpeed = 200.f;
+    float _missileLifetime = 4.f;
     sf::Vector2f _missileDimensions{5.f,5.f};
     std::shared_ptr<sf::Vector2f> _playerPos;
 

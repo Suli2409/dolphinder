@@ -107,7 +107,7 @@ void Enemy::fireMissile()
 {   
     auto missileDirection = directionToPlayer();
     if(_cooldownTimer.getElapsedTime() >= _missileCooldown){
-    _missiles.push_back(std::make_shared<Laser>(Laser(missileDirection * _missileSpeed, pirhana->getPosition(), GameObject::Type::Missile, 2.f, _missileDimensions)));
+    _missiles.push_back(std::make_shared<Laser>(Laser(missileDirection * _missileSpeed, pirhana->getPosition(), GameObject::Type::Missile, _missileLifetime, _missileDimensions)));
     _missiles.back()->setBounds(*bounds);
     _cooldownTimer.restart();
     }

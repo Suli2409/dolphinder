@@ -78,9 +78,10 @@ void EntityHandler::removeDeadEntities()
 
 void EntityHandler::spawnPirhana()
 {
-    if(_enemyCount < _maxPirhanas){
+    if(_enemyCount < _maxPirhanas && _cooldownTimer.getElapsedTime() > _spawnCooldown){
         addEnemy(std::make_unique<Enemy>(Enemy(getRandomPosition())));
         _enemyCount++;
+        _cooldownTimer.restart();
     }
 }
 
@@ -95,4 +96,9 @@ sf::Vector2f EntityHandler::getRandomPosition()
         position.x += playerDistance.x > 0 ? _playerSafeRange : -_playerSafeRange;
     }
     return position;
+}
+
+bool EntityHandler::getWon()
+{
+    return (_enemyCount <= 0 && _cooldownTimer.getElapsedTime() > _spawnCooldown);
 }

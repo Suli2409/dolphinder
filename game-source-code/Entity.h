@@ -14,7 +14,7 @@ public:
     virtual bool checkCollision(sf::FloatRect targetHitbox) = 0;
     void setBounds(sf::FloatRect& currBounds){ bounds = &currBounds; }
     virtual std::vector<gameObjPtr>& getObjects() { return _gameObjects; }
-    void setDead() { isAlive = false; }
+    virtual void setDead() { isAlive = false; }
     bool getAlive() { return isAlive; }
     virtual ~Entity(){};
 protected:

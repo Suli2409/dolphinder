@@ -22,7 +22,7 @@ private:
     void alignLaser();
     sf::Clock _life;
     sf::Time _lifetime = sf::seconds(0.5f);
-    sf::Vector2f _laserDimensions = sf::Vector2f(50.f,20.f);
+    sf::Vector2f _laserDimensions = sf::Vector2f(50.f,50.f);
 };
 
 #endif

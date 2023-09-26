@@ -95,7 +95,9 @@ void GamePlay::render()
     //TODO: Make minimap rendering less intensive/specific icons
     sm->context.window->setView(minimapView);
     sm->context.window->draw(seaFloor);
+    sm->context.window->draw(surfaceWater);
     er.drawEntities(eh,*(sm->context.window));
+    sm->context.window->draw(minimapActiveBorder);
     //GameOver Handling
     sm->context.window->setView(baseView);
     if(gameOver){
@@ -108,6 +110,7 @@ void GamePlay::cameraFollow()
 {
     auto windowSize = gameplayView.getSize();
     auto playerPosition = eh.getPlayer().getPos();
+    minimapActiveBorder.setPosition(gameplayView.getCenter().x,0.f);
 
     if(eh.getPlayer().getAlive()){
     // gameplayView.setCenter((playerPosition.x >= -(horizontalBoundSize / 2 - windowSize.x / 2) && playerPosition.x <= (horizontalBoundSize / 2 - windowSize.x / 2)) ? playerPosition.x : gameplayView.getCenter().x,
@@ -126,6 +129,16 @@ void GamePlay::gameOverSequence(sf::Time dt)
         if (gameplayView.getSize().x > 500.f)
                 gameplayView.zoom(0.99f);
         gameOver = true;
+        gameOverText.colourLerp(sf::Color::Red, sf::Color::Blue, 5.f, dt);
+    }
+
+    if(eh.getWon()){
+        gameplayView.move((eh.getPlayer().getPos().x - gameplayView.getCenter().x) * dt.asSeconds(), (eh.getPlayer().getPos().y - gameplayView.getCenter().y) * dt.asSeconds());
+        if (gameplayView.getSize().x > 500.f)
+                gameplayView.zoom(0.99f);
+        gameOver = true;
+        gameOverText.setString("YOU WIN - Press ENTER to return");
+        gameOverText.setOrigin(gameOverText.getGlobalBounds().getSize()/2.f);
         gameOverText.colourLerp(sf::Color::Red, sf::Color::Blue, 5.f, dt);
     }
 }
@@ -170,6 +183,14 @@ void GamePlay::buildMinimap()
     minimapBackground.setPosition(horizontalBoundSize*2,0);
     minimapBackground.setOutlineThickness(borderSize);
     minimapBackground.setOutlineColor(sf::Color::Black);
+
+    auto activeBorderSize = 20.f;
+    minimapActiveBorder.setSize(gameplayView.getSize()-sf::Vector2f{activeBorderSize,activeBorderSize});
+    minimapActiveBorder.setOrigin(minimapActiveBorder.getSize()*0.5f);
+    minimapActiveBorder.setFillColor(sf::Color{0,0,0,0});
+    minimapActiveBorder.setOutlineThickness(activeBorderSize);
+    minimapActiveBorder.setOutlineColor(sf::Color::White);
+    minimapActiveBorder.setPosition(gameplayView.getCenter());
 }
 
 void GamePlay::buildHud()
