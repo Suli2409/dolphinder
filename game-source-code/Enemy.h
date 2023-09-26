@@ -20,6 +20,7 @@ private:
     gameObjPtr pirhana = std::make_shared<GameObject>(GameObject(GameObject::Type::Pirhana));
     sf::Vector2f _dimensions{64.f,25.f};
     void checkBounds();
+    sf::Vector2f directionToPlayer();
     void fireMissile();
 
     std::list<missilePtr> _missiles;

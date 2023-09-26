@@ -100,9 +100,8 @@ std::vector<Entity::gameObjPtr>& Enemy::getObjects()
 }
 
 void Enemy::fireMissile()
-{
-    auto missileDirection = *(_playerPos) - pirhana->getPosition();
-    missileDirection = missileDirection/sqrt((missileDirection.x*missileDirection.x + missileDirection.y*missileDirection.y));
+{   
+    auto missileDirection = directionToPlayer();
     if(_cooldownTimer.getElapsedTime() >= _missileCooldown){
     _missiles.push_back(std::make_shared<Laser>(Laser(missileDirection * _missileSpeed, pirhana->getPosition(), GameObject::Type::Missile, 2.f, _missileDimensions)));
     _missiles.back()->setBounds(*bounds);
@@ -118,4 +117,20 @@ void Enemy::setPlayerLocation(std::shared_ptr<sf::Vector2f> playerPos)
 std::list<Enemy::missilePtr> Enemy::getProjectiles()
 {
     return _missiles;
+}
+
+sf::Vector2f Enemy::directionToPlayer()
+{
+    auto directionX = 0.f;
+    auto currPosition = pirhana->getPosition();
+    if(currPosition.x - _playerPos->x > bounds->width/2)
+        directionX = _playerPos->x + bounds->width - currPosition.x;
+    else if(_playerPos->x - currPosition.x > bounds->width /2)
+        directionX = _playerPos->x - bounds->width - currPosition.x;
+    else
+        directionX = _playerPos->x - currPosition.x;
+    
+    auto direction = sf::Vector2f(directionX,_playerPos->y);
+    direction = direction/sqrt((direction.x*direction.x + direction.y*direction.y));
+    return direction;
 }
