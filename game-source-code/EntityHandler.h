@@ -22,7 +22,7 @@ private:
     std::list<enemyPtr> enemies;
     std::shared_ptr<sf::FloatRect> bounds = nullptr;
     playerPtr player = nullptr;
-
+    std::shared_ptr<sf::Vector2f> _playerPos = std::make_shared<sf::Vector2f>(sf::Vector2f(0.f,0.f));
     void removeDeadEntities();
 };
 #endif

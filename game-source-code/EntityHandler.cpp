@@ -4,6 +4,7 @@ bool EntityHandler::addEnemy(enemyPtr entity)
 {
     enemies.push_back(std::move(entity));
     enemies.back()->setBounds(*bounds);
+    enemies.back()->setPlayerLocation(_playerPos);
     return true;
 }
 
@@ -32,7 +33,8 @@ void EntityHandler::setBounds(sf::FloatRect currBounds)
 void EntityHandler::update(sf::Time dt)
 {
     player->update(dt);
-
+    _playerPos->x = player->getPos().x;
+    _playerPos->y = player->getPos().y;
     for (auto entityIter : enemies)
     {
         entityIter->update(dt);

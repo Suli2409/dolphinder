@@ -25,7 +25,7 @@ private:
     std::vector<gameObjPtr> _gameObjectsMissiles;
     sf::Clock _cooldownTimer;
     sf::Time _missileCooldown = sf::seconds(2.f);
-    float _missileSpeed = 50000.f;
+    float _missileSpeed = 500.f;
     std::shared_ptr<sf::Vector2f> _playerPos;
 
     virtual void move(const sf::Vector2f &movement) override;

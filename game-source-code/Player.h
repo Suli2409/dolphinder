@@ -55,7 +55,7 @@ private:
     float movementDamping;
     float verticalSpeedRatio;
 
-    sf::Vector2f _hitboxSize{50.f,11.f};
+    sf::Vector2f _hitboxSize{30.f,5.f};
     sf::Vector2f _hitboxOffset{18.f,2.f};
     sf::Vector2f _playerDimensions{64.f,25.f};
 

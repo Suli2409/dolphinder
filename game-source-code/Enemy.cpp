@@ -9,7 +9,7 @@ Enemy::Enemy()
     pirhana->setScale(-size,size);
 
     hitbox.setFillColor(sf::Color::Red);
-    hitbox.setSize(_dimensions*1.5f);
+    hitbox.setSize(_dimensions/2.f);
     hitbox.setOrigin(hitbox.getSize().x/2,hitbox.getSize().y/2);
     hitbox.setPosition(pirhana->getPosition());
 }
@@ -32,9 +32,24 @@ sf::Vector2f Enemy::handleMovement(sf::Time dt)
 
 void Enemy::update(sf::Time dt)
 {
+    _missiles.erase(std::remove_if(_missiles.begin(),_missiles.end(),
+        [](missilePtr missile)
+        {
+            auto dead = !(missile->getAlive());
+            if(dead){
+                missile.reset();
+            }
+            return dead; 
+        }
+        ), _missiles.end());
     checkBounds();
     wrapAround();
     move(handleMovement(dt));
+    fireMissile();
+
+    for(auto iter : _missiles){
+        iter->update(dt);
+    }
 }
 
 sf::FloatRect Enemy::getHitbox() const
@@ -82,4 +97,20 @@ std::vector<Entity::gameObjPtr>& Enemy::getObjects()
         _gameObjectsMissiles.push_back(missileIter->getObjects().back());
     }
     return _gameObjectsMissiles;
+}
+
+void Enemy::fireMissile()
+{
+    auto missileDirection = *(_playerPos) - pirhana->getPosition();
+    missileDirection = missileDirection/sqrt((missileDirection.x*missileDirection.x + missileDirection.y*missileDirection.y));
+    if(_cooldownTimer.getElapsedTime() >= _missileCooldown){
+    _missiles.push_back(std::make_shared<Laser>(Laser(missileDirection * _missileSpeed, pirhana->getPosition())));
+    _missiles.back()->setBounds(*bounds);
+    _cooldownTimer.restart();
+    }
+}
+
+void Enemy::setPlayerLocation(std::shared_ptr<sf::Vector2f> playerPos)
+{
+    _playerPos = playerPos;
 }
