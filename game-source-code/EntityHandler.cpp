@@ -35,14 +35,18 @@ void EntityHandler::update(sf::Time dt)
     player->update(dt);
     _playerPos->x = player->getPos().x;
     _playerPos->y = player->getPos().y;
-    for (auto entityIter : enemies)
+    for (auto enemyIter : enemies)
     {
-        entityIter->update(dt);
-        if(entityIter->checkCollision(player->getHitbox()))
+        enemyIter->update(dt);
+        if(enemyIter->checkCollision(player->getHitbox()))
             player->setDead();
         for(auto laserIter : player->getLasers()){
-            if(entityIter->checkCollision(laserIter->getHitbox()))
-                entityIter->setDead();
+            if(enemyIter->checkCollision(laserIter->getHitbox()))
+                enemyIter->setDead();
+        }
+        for(auto enemyProjectileIter : enemyIter->getProjectiles()){
+            if(enemyProjectileIter->checkCollision(player->getHitbox()))
+                player->setDead();
         }
     }
 

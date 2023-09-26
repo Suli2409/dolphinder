@@ -104,7 +104,7 @@ void Enemy::fireMissile()
     auto missileDirection = *(_playerPos) - pirhana->getPosition();
     missileDirection = missileDirection/sqrt((missileDirection.x*missileDirection.x + missileDirection.y*missileDirection.y));
     if(_cooldownTimer.getElapsedTime() >= _missileCooldown){
-    _missiles.push_back(std::make_shared<Laser>(Laser(missileDirection * _missileSpeed, pirhana->getPosition())));
+    _missiles.push_back(std::make_shared<Laser>(Laser(missileDirection * _missileSpeed, pirhana->getPosition(), GameObject::Type::Missile, 2.f, _missileDimensions)));
     _missiles.back()->setBounds(*bounds);
     _cooldownTimer.restart();
     }
@@ -113,4 +113,9 @@ void Enemy::fireMissile()
 void Enemy::setPlayerLocation(std::shared_ptr<sf::Vector2f> playerPos)
 {
     _playerPos = playerPos;
+}
+
+std::list<Enemy::missilePtr> Enemy::getProjectiles()
+{
+    return _missiles;
 }

@@ -2,12 +2,28 @@
 
 Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position)
 {
-    laser->setPosition(position);
+    _laser = std::make_shared<GameObject>(GameObject(GameObject::Type::Laser));
+    _laser->setPosition(position);
     hitbox.setSize(_laserDimensions);
     hitbox.setOrigin(hitbox.getScale()/2.f);
     hitbox.setPosition(position);
     velocity = initialVelocity;
-    _gameObjects.push_back(laser);
+    alignLaser();
+    _gameObjects.push_back(_laser);
+}
+
+Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position, GameObject::Type type, float lifetime, sf::Vector2f dimensions)
+{
+    _laser = std::make_shared<GameObject>(GameObject(type));   
+    _laser->setPosition(position);
+    _laserDimensions = dimensions;
+    hitbox.setSize(_laserDimensions);
+    hitbox.setOrigin(hitbox.getScale()/2.f);
+    hitbox.setPosition(position);
+    velocity = initialVelocity;
+    alignLaser();   
+    _gameObjects.push_back(_laser);
+    _lifetime = sf::seconds(lifetime);
 }
 
 bool Laser::checkCollision(sf::FloatRect targetHitbox)
@@ -17,7 +33,7 @@ bool Laser::checkCollision(sf::FloatRect targetHitbox)
 
 void Laser::update(sf::Time dt) 
 { 
-    if(life.getElapsedTime() >= lifetime)
+    if(_life.getElapsedTime() >= _lifetime)
         setDead();
     move(velocity * dt.asSeconds()); 
     wrapAround();
@@ -30,13 +46,19 @@ sf::FloatRect Laser::getHitbox() const
 
 void Laser::move(const sf::Vector2f &movement)
 {
-    laser->move(movement);
+    _laser->move(movement);
     hitbox.move(movement);
 }
 
 void Laser::wrapAround()
 {
-    if(abs(laser->getPosition().x) > bounds->width/2){
-        move(sf::Vector2f((laser->getPosition().x)*-2,0.f));
+    if(abs(_laser->getPosition().x) > bounds->width/2){
+        move(sf::Vector2f((_laser->getPosition().x)*-2,0.f));
     }
+}
+
+void Laser::alignLaser()
+{
+    auto angle = atan2(velocity.y,velocity.x) * 180/M_PI;
+    _laser->setRotation(angle);
 }

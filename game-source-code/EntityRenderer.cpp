@@ -36,5 +36,5 @@ void EntityRenderer::loadTextures()
     _textures[GameObject::Type::Gun].loadFromFile("resources/Gun.png");
     _textures[GameObject::Type::Pirhana].loadFromFile("resources/Enemy.png");
     _textures[GameObject::Type::Laser].loadFromFile("resources/Laser.png");
-    _textures[GameObject::Type::Missile].loadFromFile("resources/Laser.png");
+    _textures[GameObject::Type::Missile].loadFromFile("resources/Missile.png");
 }
