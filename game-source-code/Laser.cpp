@@ -36,7 +36,7 @@ void Laser::move(const sf::Vector2f &movement)
 
 void Laser::wrapAround()
 {
-    if(abs(laser->getPosition().x) >= bounds->width/2){
+    if(abs(laser->getPosition().x) > bounds->width/2){
         move(sf::Vector2f((laser->getPosition().x)*-2,0.f));
     }
 }

@@ -174,10 +174,6 @@ void Player::checkBounds(){
         velocity = sf::Vector2f(velocity.x,-velocity.y);
         move(sf::Vector2f(0.f,((bounds->top + boundSize - boundsOffset) - (playerBounds.top + boundsOffset))));
     }
-
-    if(abs(player->getPosition().x) >= bounds->width/2){
-        move(sf::Vector2f((player->getPosition().x)*-2,0.f));
-    }
 }
 
 std::list<Player::laserPtr>& Player::getLasers()
@@ -196,7 +192,7 @@ std::vector<Entity::gameObjPtr>& Player::getObjects()
 
 void Player::wrapAround()
 {
-    if(abs(player->getPosition().x) >= bounds->width/2){
+    if(abs(player->getPosition().x) > bounds->width/2){
         move(sf::Vector2f((player->getPosition().x)*-2,0.f));
     }
 }

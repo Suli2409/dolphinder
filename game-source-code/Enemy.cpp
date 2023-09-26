@@ -70,7 +70,7 @@ void Enemy::move(const sf::Vector2f &movement)
 
 void Enemy::wrapAround()
 {
-    if(abs(pirhana->getPosition().x) >= bounds->width/2){
+    if(abs(pirhana->getPosition().x) > bounds->width/2){
         move(sf::Vector2f((pirhana->getPosition().x)*-2,0.f));
     }
 }
