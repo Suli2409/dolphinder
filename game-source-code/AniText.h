@@ -10,25 +10,25 @@ public:
     AniText(){}
     AniText(const std::string& text, sf::Font &font, int size, const sf::Vector2i& position, const sf::Color& color = sf::Color::White, AniText::Align align = AniText::Align::Centre )
     {
-        this->setString(text);
-        this->setFont(font);
-        this->setCharacterSize(size);
+        setString(text);
+        setFont(font);
+        setCharacterSize(size);
         switch (align)
         {
         case AniText::Align::Centre:
-            this->setOrigin(this->getLocalBounds().getSize().x / 2, this->getLocalBounds().getSize().y / 2);
+            setOrigin(getLocalBounds().getSize().x / 2, getLocalBounds().getSize().y / 2);
             break;
         case AniText::Align::Left:
-            this->setOrigin(0, this->getLocalBounds().getSize().y / 2);
+            setOrigin(0, getLocalBounds().getSize().y / 2);
             break;
         case AniText::Align::Right:
-            this->setOrigin(this->getLocalBounds().getSize().x, this->getLocalBounds().getSize().y / 2);
+            setOrigin(getLocalBounds().getSize().x, getLocalBounds().getSize().y / 2);
             break;
         default:
             break;
         }
-        this->setPosition(sf::Vector2f(position));
-        this->setFillColor(color);
+        setPosition(sf::Vector2f(position));
+        setFillColor(color);
     }
     void wiggle(float wiggleAmount, float speed, sf::Time dt)
     {

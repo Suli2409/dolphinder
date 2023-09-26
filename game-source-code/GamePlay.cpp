@@ -132,14 +132,15 @@ void GamePlay::gameOverSequence(sf::Time dt)
         gameOverText.colourLerp(sf::Color::Red, sf::Color::Blue, 5.f, dt);
     }
 
-    if(eh.getWon()){
+    if(eh.getAllEnemiesDead()){
         gameplayView.move((eh.getPlayer().getPos().x - gameplayView.getCenter().x) * dt.asSeconds(), (eh.getPlayer().getPos().y - gameplayView.getCenter().y) * dt.asSeconds());
         if (gameplayView.getSize().x > 500.f)
                 gameplayView.zoom(0.99f);
+
+        if(!gameOver)
+            gameOverText = AniText("YOU WIN - Press ENTER to return",titleFont,80,sf::Vector2i(baseView.getSize().x/2.f,baseView.getSize().y/2), sf::Color::White);        
         gameOver = true;
-        gameOverText.setString("YOU WIN - Press ENTER to return");
-        gameOverText.setOrigin(gameOverText.getGlobalBounds().getSize()/2.f);
-        gameOverText.colourLerp(sf::Color::Red, sf::Color::Blue, 5.f, dt);
+        gameOverText.colourLerp(sf::Color::Green, sf::Color::Blue, 5.f, dt);
     }
 }
 

@@ -19,7 +19,7 @@ public:
     void setBounds(sf::FloatRect currBounds);
     Player& getPlayer();
     std::list<enemyPtr>& getEntities();
-    bool getWon();
+    bool getAllEnemiesDead();
 private:
     std::list<enemyPtr> enemies;
     std::shared_ptr<sf::FloatRect> bounds = nullptr;
@@ -36,6 +36,8 @@ private:
     float _playerSafeRange = 500.f;
 
     int _maxPirhanas = 18;
+    int _totalEnemies = 30;
+    int _totalEnemiesSpawned = 0;
     int _enemyCount = 0;
 };
 #endif
