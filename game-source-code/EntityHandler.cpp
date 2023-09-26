@@ -1,9 +1,9 @@
 #include "EntityHandler.h"
 
-bool EntityHandler::addEntity(entityPtr entity)
+bool EntityHandler::addEnemy(enemyPtr entity)
 {
-    entities.push_back(std::move(entity));
-    entities.back()->setBounds(*bounds);
+    enemies.push_back(std::move(entity));
+    enemies.back()->setBounds(*bounds);
     return true;
 }
 
@@ -19,9 +19,9 @@ Player& EntityHandler::getPlayer()
     return *player;
 }
 
-std::list<EntityHandler::entityPtr>& EntityHandler::getEntities()
+std::list<EntityHandler::enemyPtr>& EntityHandler::getEntities()
 {
-    return entities;
+    return enemies;
 }
 
 void EntityHandler::setBounds(sf::FloatRect currBounds)
@@ -33,7 +33,7 @@ void EntityHandler::update(sf::Time dt)
 {
     player->update(dt);
 
-    for (auto entityIter : entities)
+    for (auto entityIter : enemies)
     {
         entityIter->update(dt);
         if(entityIter->checkCollision(player->getHitbox()))
@@ -49,9 +49,9 @@ void EntityHandler::update(sf::Time dt)
 
 void EntityHandler::removeDeadEntities()
 {
-    entities.erase(std::remove_if(entities.begin(),entities.end(),
+    enemies.erase(std::remove_if(enemies.begin(),enemies.end(),
         //check if Entity is dead
-        [](entityPtr ent)
+        [](enemyPtr ent)
         {
             auto dead = !(ent->getAlive());
             if(dead){
@@ -59,6 +59,6 @@ void EntityHandler::removeDeadEntities()
             }
             return dead; 
         }
-        ), entities.end());
+        ), enemies.end());
 }
 

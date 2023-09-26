@@ -1,19 +1,33 @@
-#ifndef ENENMY_H
+#ifndef ENEMY_H
 #define ENEMY_H
 #include <math.h>
+#include <list>
 #include "Entity.h"
+#include "Laser.h"
 
 class Enemy : public Entity {
 public:
     Enemy();
+    typedef std::shared_ptr<Laser> missilePtr;
     virtual void update(sf::Time dt) override;
     virtual bool checkCollision(sf::FloatRect targetHitbox) override;
+    virtual std::vector<gameObjPtr>& getObjects() override;
     virtual sf::FloatRect getHitbox() const override;
     sf::Vector2f handleMovement(sf::Time dt);
+    void setPlayerLocation(std::shared_ptr<sf::Vector2f> playerPos);
 private:
     gameObjPtr pirhana = std::make_shared<GameObject>(GameObject(GameObject::Type::Pirhana));
     sf::Vector2f _dimensions{64.f,25.f};
     void checkBounds();
+    void fireMissile();
+
+    std::list<missilePtr> _missiles;
+    std::vector<gameObjPtr> _gameObjectsMissiles;
+    sf::Clock _cooldownTimer;
+    sf::Time _missileCooldown = sf::seconds(2.f);
+    float _missileSpeed = 50000.f;
+    std::shared_ptr<sf::Vector2f> _playerPos;
+
     virtual void move(const sf::Vector2f &movement) override;
     virtual void wrapAround() override;
     float size = 2.5f;

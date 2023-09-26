@@ -11,8 +11,8 @@ bool GamePlay::start()
     gameplayView.setViewport(sf::FloatRect(0.f, 0.2f, 1.f, 0.8f));
     baseView.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
 
-    rightScreen.create(rightView.getSize().x,verticalBoundSize,false);
-    leftScreen.create(leftView.getSize().x,verticalBoundSize,false);
+    rightScreen.create(rightView.getSize().x,verticalBoundSize,sf::ContextSettings{});
+    leftScreen.create(leftView.getSize().x,verticalBoundSize,sf::ContextSettings{});
     
     buildHud();
     buildMinimap();
@@ -23,7 +23,7 @@ bool GamePlay::start()
     //Demonstrative of entity handling
     for (auto i = 0; i < 20; i++)
     {
-    eh.addEntity(std::make_unique<Enemy>(Enemy()));
+    eh.addEnemy(std::make_unique<Enemy>(Enemy()));
     }
     return true;
 }

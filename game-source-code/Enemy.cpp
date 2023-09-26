@@ -74,3 +74,12 @@ void Enemy::wrapAround()
         move(sf::Vector2f((pirhana->getPosition().x)*-2,0.f));
     }
 }
+
+std::vector<Entity::gameObjPtr>& Enemy::getObjects()
+{
+    _gameObjectsMissiles = _gameObjects;
+    for(auto missileIter : _missiles){
+        _gameObjectsMissiles.push_back(missileIter->getObjects().back());
+    }
+    return _gameObjectsMissiles;
+}

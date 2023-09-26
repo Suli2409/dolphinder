@@ -11,6 +11,7 @@ public:
         Gun,
         Pirhana,
         Laser,
+        Missile,
     };
     GameObject(GameObject::Type type) : _objectType(type) {}
     GameObject::Type getType() { return _objectType; }
