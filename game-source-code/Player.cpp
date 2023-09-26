@@ -36,6 +36,7 @@ void Player::update(sf::Time dt)
 
     if(bounds != nullptr)
         checkBounds();
+        wrapAround();
     if(getAlive())
         move(handleMovement(dt));
         handleAiming();
