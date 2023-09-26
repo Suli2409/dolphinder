@@ -1,5 +1,10 @@
 #include "EntityHandler.h"
 
+EntityHandler::EntityHandler()
+{
+    _dist = std::mt19937(_seed());
+}
+
 bool EntityHandler::addEnemy(enemyPtr entity)
 {
     enemies.push_back(std::move(entity));
@@ -41,8 +46,10 @@ void EntityHandler::update(sf::Time dt)
         if(enemyIter->checkCollision(player->getHitbox()))
             player->setDead();
         for(auto laserIter : player->getLasers()){
-            if(enemyIter->checkCollision(laserIter->getHitbox()))
+            if(enemyIter->checkCollision(laserIter->getHitbox())){
                 enemyIter->setDead();
+                _enemyCount--;
+            }
         }
         for(auto enemyProjectileIter : enemyIter->getProjectiles()){
             if(enemyProjectileIter->checkCollision(player->getHitbox()))
@@ -50,6 +57,7 @@ void EntityHandler::update(sf::Time dt)
         }
     }
 
+    spawnPirhana();
     removeDeadEntities();
 }
 
@@ -68,3 +76,23 @@ void EntityHandler::removeDeadEntities()
         ), enemies.end());
 }
 
+void EntityHandler::spawnPirhana()
+{
+    if(_enemyCount < _maxPirhanas){
+        addEnemy(std::make_unique<Enemy>(Enemy(getRandomPosition())));
+        _enemyCount++;
+    }
+}
+
+sf::Vector2f EntityHandler::getRandomPosition()
+{
+    std::uniform_int_distribution<int> distX(bounds->left,bounds->left+bounds->width);
+    std::uniform_int_distribution<int> distY(bounds->top,bounds->top+bounds->height);
+
+    auto position = sf::Vector2f(distX(_dist),distY(_dist));
+    auto playerDistance = position - *(_playerPos);
+    if(sqrt(pow(playerDistance.x,2) + pow(playerDistance.y,2)) < _playerSafeRange){
+        position.x += playerDistance.x > 0 ? _playerSafeRange : -_playerSafeRange;
+    }
+    return position;
+}

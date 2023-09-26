@@ -1,11 +1,11 @@
 #include "Enemy.h"
 
-Enemy::Enemy()
+Enemy::Enemy(sf::Vector2f position)
 {
     _gameObjects.push_back(pirhana);
     pirhana->setScale(_dimensions);
     pirhana->setOrigin(pirhana->getScale()/2.f);
-    pirhana->setPosition(rand() % 5000 - 2500, rand() % 1500 - 750);
+    pirhana->setPosition(position);
     pirhana->setScale(-size,size);
 
     hitbox.setFillColor(sf::Color::Red);

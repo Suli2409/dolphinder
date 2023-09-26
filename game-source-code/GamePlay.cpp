@@ -20,11 +20,6 @@ bool GamePlay::start()
 
     eh.setBounds(bounds);
     eh.addPlayer(std::make_unique<Player>(Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, VERTICAL_SPEED, sf::Vector2f(0,0))));
-    //Demonstrative of entity handling
-    for (auto i = 0; i < 20; i++)
-    {
-    eh.addEnemy(std::make_unique<Enemy>(Enemy()));
-    }
     return true;
 }
 

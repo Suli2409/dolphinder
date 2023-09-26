@@ -2,6 +2,7 @@
 #define ENTITYHANDLER_H
 #include <list>
 #include <memory>
+#include <random>
 #include "Entity.h"
 #include "Enemy.h"
 #include "Player.h"
@@ -11,7 +12,7 @@ class EntityHandler
 public:
     typedef std::shared_ptr<Enemy> enemyPtr;
     typedef std::shared_ptr<Player> playerPtr;
-    EntityHandler(){};
+    EntityHandler();
     bool addEnemy(enemyPtr entity);
     bool addPlayer(playerPtr currPlayer);
     void update(sf::Time dt = sf::seconds(1.0f));
@@ -24,5 +25,14 @@ private:
     playerPtr player = nullptr;
     std::shared_ptr<sf::Vector2f> _playerPos = std::make_shared<sf::Vector2f>(sf::Vector2f(0.f,0.f));
     void removeDeadEntities();
+
+    std::random_device _seed;
+    std::mt19937 _dist;
+    sf::Vector2f getRandomPosition();
+    void spawnPirhana();
+    float _playerSafeRange = 100.f;
+
+    int _maxPirhanas = 7;
+    int _enemyCount = 0;
 };
 #endif
