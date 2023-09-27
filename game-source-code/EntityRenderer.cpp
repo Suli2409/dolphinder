@@ -5,17 +5,25 @@ EntityRenderer::EntityRenderer()
     loadTextures();
 }
 
-void EntityRenderer::drawEntities(EntityHandler& entityHandler, sf::RenderTarget& window)
+void EntityRenderer::drawEntities(EntityHandler& entityHandler, sf::RenderTarget& window, bool isMinimap)
 {
     for(auto iter : entityHandler.getEntities())
     {
         for(auto iter2 : iter->getObjects())
         {
-            window.draw(spriteFromObject(iter2));
+            if(!isMinimap){
+                window.draw(spriteFromObject(iter2));
+            } else {
+                window.draw(miniIconFromObject(iter2));
+            }
         }
     }
     for(auto iter : entityHandler.getPlayer().getObjects()){
-        window.draw(spriteFromObject(iter));
+        if(!isMinimap){
+            window.draw(spriteFromObject(iter));
+        } else {
+            window.draw(miniIconFromObject(iter));
+        }
     }
 }
 
@@ -28,6 +36,42 @@ sf::Sprite EntityRenderer::spriteFromObject(Entity::gameObjPtr& gameObject)
     sprite.setRotation(gameObject->getRotation());
     sprite.setScale(gameObject->getScale());
     return sprite;
+}
+
+sf::RectangleShape EntityRenderer::miniIconFromObject(Entity::gameObjPtr& gameObject)
+{
+    auto dimensions = sf::Vector2f{40.f,20.f};
+    auto rect = sf::RectangleShape{dimensions};
+    auto scale = 1.f;
+    rect.setOrigin(rect.getSize().x/2.f,rect.getSize().y/2.f);
+    rect.setPosition(gameObject->getPosition());
+    switch (gameObject->getType())
+    {
+    case GameObject::Type::Dolphin:
+        rect.setFillColor(sf::Color::Green);
+        break;
+    case GameObject::Type::Gun:
+        rect.setFillColor(sf::Color::Green);
+        scale = 2.f;
+        break;
+    case GameObject::Type::Shield:
+        rect.setFillColor(sf::Color::Transparent);
+        break;
+    case GameObject::Type::Laser:
+        rect.setFillColor(sf::Color::Blue);
+        scale = 0.5f;
+        break;
+    case GameObject::Type::Missile:
+        rect.setFillColor(sf::Color::Magenta);
+        scale = 0.5f;
+        break;
+    default:
+        rect.setFillColor(sf::Color::Red);
+        break;
+    }
+    scale = gameObject->getScale().x == 0.f ? 0.f : scale;
+    rect.scale(scale,scale);
+    return rect;
 }
 
 void EntityRenderer::loadTextures()

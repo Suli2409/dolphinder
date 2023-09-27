@@ -84,7 +84,7 @@ void GamePlay::renderToWrap(sf::RenderTexture& target, sf::View& view)
     target.setView(view);
     target.draw(surfaceWater);
     target.draw(seaFloor);
-    er.drawEntities(eh,target);
+    er.drawEntities(eh,target,false);
     target.display();
 }
 
@@ -96,7 +96,7 @@ void GamePlay::renderGameView()
     sm->context.window->draw(seaFloor);
     sm->context.window->draw(rightWrap);
     sm->context.window->draw(leftWrap);
-    er.drawEntities(eh,*(sm->context.window));
+    er.drawEntities(eh,*(sm->context.window),false);
     sm->context.window->draw(waterFilm);
 }
 
@@ -112,11 +112,10 @@ void GamePlay::renderHUD()
 
 void GamePlay::renderMiniMap()
 {
-    //TODO: Make minimap rendering less intensive/specific icons
     sm->context.window->setView(minimapView);
     sm->context.window->draw(seaFloor);
     sm->context.window->draw(surfaceWater);
-    er.drawEntities(eh,*(sm->context.window));
+    er.drawEntities(eh,*(sm->context.window),true);
     sm->context.window->draw(minimapActiveBorder);
 }
 
