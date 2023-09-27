@@ -7,8 +7,8 @@
 
 class Enemy : public Entity {
 public:
-    Enemy(sf::Vector2f position = sf::Vector2f(0.f,0.f));
     typedef std::shared_ptr<Laser> missilePtr;
+    Enemy(sf::Vector2f position = sf::Vector2f(0.f,0.f));
     virtual void update(sf::Time dt) override;
     virtual bool checkCollision(sf::FloatRect targetHitbox) override;
     virtual std::vector<gameObjPtr>& getObjects() override;

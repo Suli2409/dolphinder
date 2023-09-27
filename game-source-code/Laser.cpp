@@ -7,7 +7,7 @@ Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position)
     hitbox.setSize(_laserDimensions);
     hitbox.setOrigin(hitbox.getScale()/2.f);
     hitbox.setPosition(position);
-    velocity = initialVelocity;
+    _velocity = initialVelocity;
     alignLaser();
     _gameObjects.push_back(_laser);
 }
@@ -20,7 +20,7 @@ Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position, GameObject::Ty
     hitbox.setSize(_laserDimensions);
     hitbox.setOrigin(hitbox.getScale()/2.f);
     hitbox.setPosition(position);
-    velocity = initialVelocity;
+    _velocity = initialVelocity;
     alignLaser();   
     _gameObjects.push_back(_laser);
     _lifetime = sf::seconds(lifetime);
@@ -35,7 +35,7 @@ void Laser::update(sf::Time dt)
 { 
     if(_life.getElapsedTime() >= _lifetime)
         killEntity();
-    move(velocity * dt.asSeconds()); 
+    move(_velocity * dt.asSeconds()); 
     wrapAround();
 }
 
@@ -59,6 +59,6 @@ void Laser::wrapAround()
 
 void Laser::alignLaser()
 {
-    auto angle = atan2(velocity.y,velocity.x) * 180/M_PI;
+    auto angle = atan2(_velocity.y,_velocity.x) * 180/M_PI;
     _laser->setRotation(angle);
 }

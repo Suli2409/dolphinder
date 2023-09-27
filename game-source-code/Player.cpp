@@ -64,7 +64,7 @@ void Player::move(const sf::Vector2f &movement)
 
 sf::Vector2f Player::handleMovement(sf::Time dt)
 {
-    velocity *= movementDamping;
+    _velocity *= movementDamping;
 
     auto moveFactor = 1.0f;
 
@@ -73,17 +73,17 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
     }
 
     if (movingUp)
-        velocity.y -= moveFactor * verticalSpeedRatio;
+        _velocity.y -= moveFactor * verticalSpeedRatio;
     if (movingDown)
-        velocity.y += moveFactor * verticalSpeedRatio;
+        _velocity.y += moveFactor * verticalSpeedRatio;
     if (movingRight)
-        velocity.x += moveFactor;
+        _velocity.x += moveFactor;
     if (movingLeft)
-        velocity.x -= moveFactor;
+        _velocity.x -= moveFactor;
 
     alignPlayer();
 
-    auto movement = velocity * movementSpeed * dt.asSeconds();
+    auto movement = _velocity * movementSpeed * dt.asSeconds();
     return movement;
 }
 
@@ -99,7 +99,7 @@ void Player::handleAiming()
 
 void Player::alignPlayer()
 {
-    player->setRotation(atan2(velocity.y,velocity.x) * 180 / M_PI);
+    player->setRotation(atan2(_velocity.y,_velocity.x) * 180 / M_PI);
     hitbox.setRotation(player->getRotation());
 
     if(player->getRotation() > 90 && player->getRotation() < 270){
@@ -142,7 +142,7 @@ void Player::aimPlayer(bool right, bool left)
 void Player::spawnLaser()
 {
     if(_cooldownTimer.getElapsedTime() >= _laserCooldown && isFiring){
-        lasers.push_back(std::make_shared<Laser>(Laser(sf::Vector2f{_laserSpeed *(aimingRight ? 1 : -1) + velocity.x * movementSpeed, 0.f}, player->getPosition())));
+        lasers.push_back(std::make_shared<Laser>(Laser(sf::Vector2f{_laserSpeed *(aimingRight ? 1 : -1) + _velocity.x * movementSpeed, 0.f}, player->getPosition())));
         lasers.back()->setBounds(*bounds);
         _cooldownTimer.restart();
     }
@@ -177,11 +177,11 @@ void Player::checkBounds(){
     auto boundSize = bounds->height;
     auto playerHeight = playerBounds.height;
     if(player->getPosition().y <= (bounds->top + boundsOffset)){
-        velocity = sf::Vector2f(velocity.x,-velocity.y);
+        _velocity = sf::Vector2f(_velocity.x,-_velocity.y);
         move(sf::Vector2f(0.f,(bounds->top + boundsOffset) - playerBounds.top));
     }
      else if(player->getPosition().y >= (bounds->top + boundSize - boundsOffset)){
-        velocity = sf::Vector2f(velocity.x,-velocity.y);
+        _velocity = sf::Vector2f(_velocity.x,-_velocity.y);
         move(sf::Vector2f(0.f,((bounds->top + boundSize - boundsOffset) - (playerBounds.top + boundsOffset))));
     }
 }

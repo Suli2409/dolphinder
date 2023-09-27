@@ -17,16 +17,16 @@ Enemy::Enemy(sf::Vector2f position)
 sf::Vector2f Enemy::handleMovement(sf::Time dt)
 {   
     //Move towards player
-    velocity = directionToPlayer();
+    _velocity = directionToPlayer();
 
     alignEnemy();
-    auto movement = velocity * movementSpeed * dt.asSeconds();
+    auto movement = _velocity * movementSpeed * dt.asSeconds();
     return movement;
 }
 
 void Enemy::alignEnemy()
 {
-    pirhana->setRotation(atan2(velocity.y,velocity.x) * 180 / M_PI);
+    pirhana->setRotation(atan2(_velocity.y,_velocity.x) * 180 / M_PI);
     if(pirhana->getRotation() > 90 && pirhana->getRotation() < 270){
         pirhana->setScale((pirhana->getScale().x),abs(pirhana->getScale().y)* -1);
     }else{
@@ -48,7 +48,7 @@ void Enemy::update(sf::Time dt)
         ), _missiles.end());
     checkBounds();
     wrapAround();
-    if(!_deathFlag){
+    if(!_isDying){
         move(handleMovement(dt));
         fireMissile();
     }
@@ -57,7 +57,7 @@ void Enemy::update(sf::Time dt)
         iter->update(dt);
     }
 
-    if(_deathFlag && _missiles.size() == 0){
+    if(_isDying && _missiles.size() == 0){
         setDead();
     }
 }
@@ -78,11 +78,11 @@ void Enemy::checkBounds(){
     auto boundSize = bounds->height;
     auto entityHeight = entityBounds.height;
     if(pirhana->getPosition().y <= (bounds->top + boundsOffset)){
-        velocity = sf::Vector2f(velocity.x,-velocity.y);
+        _velocity = sf::Vector2f(_velocity.x,-_velocity.y);
         move(sf::Vector2f(0.f,(bounds->top + boundsOffset) - entityBounds.top));
     }
      else if(entityBounds.top + entityHeight >= (bounds->top + boundSize - boundsOffset)){
-        velocity = sf::Vector2f(velocity.x,-velocity.y);
+        _velocity = sf::Vector2f(_velocity.x,-_velocity.y);
         move(sf::Vector2f(0.f,((bounds->top + boundSize - boundsOffset) - (entityBounds.top + entityHeight))));
     }
 }
@@ -148,7 +148,7 @@ sf::Vector2f Enemy::directionToPlayer()
 
 void Enemy::killEntity()
 {
-    _deathFlag = true;
+    _isDying = true;
     hitbox.scale(0.f,0.f);
     for(auto iter : _gameObjects){
         iter->scale(0.f,0.f);
