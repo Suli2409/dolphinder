@@ -34,7 +34,7 @@ bool Laser::checkCollision(sf::FloatRect targetHitbox)
 void Laser::update(sf::Time dt) 
 { 
     if(_life.getElapsedTime() >= _lifetime)
-        setDead();
+        killEntity();
     move(velocity * dt.asSeconds()); 
     wrapAround();
 }

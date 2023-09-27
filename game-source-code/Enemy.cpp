@@ -48,11 +48,17 @@ void Enemy::update(sf::Time dt)
         ), _missiles.end());
     checkBounds();
     wrapAround();
-    move(handleMovement(dt));
-    fireMissile();
+    if(!_deathFlag){
+        move(handleMovement(dt));
+        fireMissile();
+    }
 
     for(auto iter : _missiles){
         iter->update(dt);
+    }
+
+    if(_deathFlag && _missiles.size() == 0){
+        setDead();
     }
 }
 
@@ -138,4 +144,16 @@ sf::Vector2f Enemy::directionToPlayer()
     auto direction = sf::Vector2f(directionX,directionY);
     direction = direction/sqrt((direction.x*direction.x + direction.y*direction.y));
     return direction;
+}
+
+void Enemy::killEntity()
+{
+    _deathFlag = true;
+    hitbox.scale(0.f,0.f);
+    for(auto iter : _gameObjects){
+        iter->scale(0.f,0.f);
+    }
+    if(_missiles.size() == 0){
+        setDead();
+    }
 }

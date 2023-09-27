@@ -44,16 +44,16 @@ void EntityHandler::update(sf::Time dt)
     {
         enemyIter->update(dt);
         if(enemyIter->checkCollision(player->getHitbox()))
-            player->setDead();
+            player->killEntity();
         for(auto laserIter : player->getLasers()){
             if(enemyIter->checkCollision(laserIter->getHitbox())){
-                enemyIter->setDead();
+                enemyIter->killEntity();
                 _enemyCount--;
             }
         }
         for(auto enemyProjectileIter : enemyIter->getProjectiles()){
             if(enemyProjectileIter->checkCollision(player->getHitbox()))
-                player->setDead();
+                player->killEntity();
         }
     }
 

@@ -14,6 +14,7 @@ public:
     virtual bool checkCollision(sf::FloatRect targetHitbox) = 0;
     void setBounds(sf::FloatRect& currBounds){ bounds = &currBounds; }
     virtual std::vector<gameObjPtr>& getObjects() { return _gameObjects; }
+    virtual void killEntity() { _deathFlag = true; isAlive = false; }
     virtual void setDead() { isAlive = false; }
     bool getAlive() { return isAlive; }
     virtual ~Entity(){};
@@ -22,6 +23,7 @@ protected:
     sf::RectangleShape hitbox;
     sf::Vector2f velocity;
     sf::FloatRect* bounds = nullptr;
+    bool _deathFlag = false;
 private:
     virtual void move(const sf::Vector2f &movement) = 0;
     bool isAlive = true;
