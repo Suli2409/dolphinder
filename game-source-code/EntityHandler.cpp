@@ -2,7 +2,7 @@
 
 EntityHandler::EntityHandler()
 {
-    _dist = std::mt19937(_seed());
+    _randomNumGen = std::mt19937(_seed());
 }
 
 bool EntityHandler::addEnemy(enemyPtr entity)
@@ -33,6 +33,8 @@ std::list<EntityHandler::enemyPtr>& EntityHandler::getEntities()
 void EntityHandler::setBounds(sf::FloatRect currBounds)
 {
     bounds = std::make_shared<sf::FloatRect>(currBounds);
+    _distX = std::uniform_int_distribution<int>(bounds->left,bounds->left+bounds->width);
+    _distY = std::uniform_int_distribution<int>(bounds->top,bounds->top+bounds->height);
 }
 
 void EntityHandler::update(sf::Time dt)
@@ -88,10 +90,7 @@ void EntityHandler::spawnPirhana()
 
 sf::Vector2f EntityHandler::getRandomPosition()
 {
-    std::uniform_int_distribution<int> distX(bounds->left,bounds->left+bounds->width);
-    std::uniform_int_distribution<int> distY(bounds->top,bounds->top+bounds->height);
-
-    auto position = sf::Vector2f(distX(_dist),distY(_dist));
+    auto position = sf::Vector2f(_distX(_randomNumGen),_distY(_randomNumGen));
     auto playerDistance = position - *(_playerPos);
     if(sqrt(pow(playerDistance.x,2) + pow(playerDistance.y,2)) < _playerSafeRange){
         position.x += playerDistance.x > 0 ? _playerSafeRange : -_playerSafeRange;

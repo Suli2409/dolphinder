@@ -28,7 +28,9 @@ private:
     void removeDeadEntities();
 
     std::random_device _seed;
-    std::mt19937 _dist;
+    std::mt19937 _randomNumGen;
+    std::uniform_int_distribution<int> _distX;
+    std::uniform_int_distribution<int> _distY;
     sf::Vector2f getRandomPosition();
     void spawnPirhana();
     sf::Clock _cooldownTimer;
