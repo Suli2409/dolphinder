@@ -65,6 +65,7 @@ private:
     sf::RectangleShape seaFloor;
     sf::RectangleShape waterFilm;
     sf::RectangleShape surfaceWater;
+    sf::RectangleShape minimapFloor;
 
     sf::RectangleShape leftWrap;
     sf::RectangleShape rightWrap;

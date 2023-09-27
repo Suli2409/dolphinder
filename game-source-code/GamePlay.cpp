@@ -11,8 +11,8 @@ bool GamePlay::start()
     leftScreen.create(leftView.getSize().x,verticalBoundSize,sf::ContextSettings{});
     
     buildHud();
-    buildMinimap();
     buildWorldDecor();
+    buildMinimap();
 
     eh.setBounds(_bounds);
     eh.addPlayer(std::make_unique<Player>(Player(_playerSpeed, _playerDamping, _playerSize, _verticalSpeedRatio, sf::Vector2f(0,0))));
@@ -113,7 +113,7 @@ void GamePlay::renderHUD()
 void GamePlay::renderMiniMap()
 {
     sm->context.window->setView(minimapView);
-    sm->context.window->draw(seaFloor);
+    sm->context.window->draw(minimapFloor);
     sm->context.window->draw(surfaceWater);
     er.drawEntities(eh,*(sm->context.window),true);
     sm->context.window->draw(minimapActiveBorder);
@@ -204,6 +204,11 @@ void GamePlay::buildMinimap()
     minimapActiveBorder.setOutlineThickness(activeBorderSize);
     minimapActiveBorder.setOutlineColor(sf::Color::White);
     minimapActiveBorder.setPosition(gameplayView.getCenter());
+
+    minimapFloor.setSize(sf::Vector2f(horizontalBoundSize*2,verticalBoundSize * (1 - _gameViewRatio)));
+    minimapFloor.setOrigin(minimapFloor.getSize()/2.f);
+    minimapFloor.setPosition(0 ,verticalBoundSize/2 - minimapFloor.getSize().y/3);
+    minimapFloor.setFillColor(floorColour);
 }
 
 void GamePlay::buildHud()
