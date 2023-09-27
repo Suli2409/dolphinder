@@ -32,14 +32,14 @@ private:
     EntityRenderer er;
 
     //This gives a 0,0 centred coordinate system with bounds on either side
-    const float horizontalBoundSize = 6400.f;
-    const float verticalBoundSize = 900.f * 0.8f;
-    const float surfaceOffset = 60.f;
     const float horizontalScreenSize = 1600.f;
     const float verticalScreenSize = 900.f;
+    const float horizontalBoundSize = 6400.f;
+    const float _gameViewRatio = 0.8f;
+    const float verticalBoundSize = verticalScreenSize * _gameViewRatio;
+    const float surfaceOffset = 60.f;
     sf::FloatRect _bounds{-horizontalBoundSize/2,-verticalBoundSize/2,horizontalBoundSize,verticalBoundSize};
 
-    const float _gameViewRatio = 0.8f;
     sf::View gameplayView{sf::Vector2f(0,0),
         sf::Vector2f(horizontalBoundSize/4.f, verticalBoundSize)};
     sf::View rightView{sf::Vector2f(-horizontalBoundSize/2 + horizontalBoundSize/8,0),

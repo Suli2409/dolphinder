@@ -120,7 +120,7 @@ void GamePlay::cameraFollow()
     minimapActiveBorder.setPosition(gameplayView.getCenter().x,0.f);
 
     if(eh.getPlayer().getAlive()){
-    gameplayView.setCenter(playerPosition.x,0.f);
+        gameplayView.setCenter(playerPosition.x,0.f);
     }
 }
 
