@@ -11,6 +11,10 @@ Player::Player(float speed, float damping, float size, float verticalRatio, sf::
     gun->setOrigin(gun->getScale()/2.f);
     gun->setPosition(player->getPosition().x,player->getPosition().y);
     gun->setScale(-size,size);
+    shield->setScale(_playerDimensions);
+    shield->setOrigin(shield->getScale()/2.f);
+    shield->setPosition(player->getPosition().x,player->getPosition().y);
+    shield->setScale(-size,size);
 
     _gameObjects.push_back(player);
     _gameObjects.push_back(gun);
@@ -46,6 +50,8 @@ void Player::update(sf::Time dt)
     {
         iter->update(dt);
     }
+
+    handleShield();
 }
 
 void Player::move(const sf::Vector2f &movement)
@@ -53,6 +59,7 @@ void Player::move(const sf::Vector2f &movement)
     player->move(movement);
     gun->move(movement);
     hitbox.move(movement);
+    shield->move(movement);
 }
 
 sf::Vector2f Player::handleMovement(sf::Time dt)
@@ -153,6 +160,8 @@ sf::Vector2f Player::getPos()
 
 sf::FloatRect Player::getHitbox() const
 {
+    if(_shieldActive)
+        return sf::FloatRect();
     return hitbox.getGlobalBounds();
 }
 
@@ -188,6 +197,8 @@ std::vector<Entity::gameObjPtr>& Player::getObjects()
     for(auto laserIter : lasers){
         _gameObjectsLasers.push_back(laserIter->getObjects().back());
     }
+    if(_shieldActive)
+        _gameObjectsLasers.push_back(shield);
     return _gameObjectsLasers;
 }
 
@@ -196,4 +207,25 @@ void Player::wrapAround()
     if(abs(player->getPosition().x) > bounds->width/2){
         move(sf::Vector2f((player->getPosition().x)*-2,0.f));
     }
+}
+
+void Player::activateShield()
+{
+    if(_shieldCount > 0 && !_shieldActive){
+        _shieldCount--;
+        _shieldActive = true;
+        _shieldTimer.restart();
+    }
+}
+
+void Player::handleShield()
+{
+    if(_shieldTimer.getElapsedTime() >= _shieldLifespan){
+        _shieldActive = false;
+    }
+}
+
+int Player::getShieldCount()
+{
+    return _shieldCount;
 }

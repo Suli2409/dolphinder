@@ -9,6 +9,7 @@ public:
     {
         Dolphin,
         Gun,
+        Shield,
         Pirhana,
         Laser,
         Missile,

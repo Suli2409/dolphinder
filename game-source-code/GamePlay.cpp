@@ -35,6 +35,7 @@ void GamePlay::update(sf::Time dt)
     eh.getPlayer().movePlayer(Player::Direction::Right, sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D));
     eh.getPlayer().aimPlayer(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right), sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left));
     eh.getPlayer().fireLaser(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space));
+    
 }
 
 void GamePlay::handleEvents(sf::Event& event)
@@ -54,6 +55,9 @@ void GamePlay::handleInputs(sf::Keyboard::Key key, bool state)
         case sf::Keyboard::Key::Enter:
             if(gameOver && !state)
                 sm->setNextState(new MainMenu);
+            break;
+        case sf::Keyboard::Key::LShift:
+            eh.getPlayer().activateShield();
             break;
         default:
             break;
@@ -87,17 +91,20 @@ void GamePlay::render()
     er.drawEntities(eh,*(sm->context.window));
     sm->context.window->draw(waterFilm);
  
-    
-    sm->context.window->setView(hudView);
-    sm->context.window->draw(hudBackground);
-    sm->context.window->draw(minimapBackground);
-
     //TODO: Make minimap rendering less intensive/specific icons
     sm->context.window->setView(minimapView);
     sm->context.window->draw(seaFloor);
     sm->context.window->draw(surfaceWater);
     er.drawEntities(eh,*(sm->context.window));
     sm->context.window->draw(minimapActiveBorder);
+
+    sm->context.window->setView(baseView);
+    sm->context.window->draw(hudBackground);
+    sm->context.window->draw(minimapBackground);
+    for(auto shieldIcon = 0; shieldIcon < eh.getPlayer().getShieldCount();shieldIcon++){
+        sm->context.window->draw(_shieldIcons[shieldIcon]);
+    }
+
     //GameOver Handling
     sm->context.window->setView(baseView);
     if(gameOver){
@@ -177,13 +184,13 @@ void GamePlay::buildWorldDecor()
 void GamePlay::buildMinimap()
 {
     minimapView.setViewport(sf::FloatRect(0.25f, 0.f, 0.5f, 0.2f));
-    auto borderSize = 10.f;
+    auto borderSize = 5.f;
     minimapBackground.setFillColor(waterColour);
-    minimapBackground.setSize(sf::Vector2f(hudView.getSize().x * 0.5, hudView.getSize().y - 2*borderSize));
+    minimapBackground.setSize(sf::Vector2f(baseView.getSize().x / 2.f - borderSize*2, baseView.getSize().y * 0.2f - borderSize*2));
     minimapBackground.setOrigin(minimapBackground.getSize()*0.5f);
-    minimapBackground.setPosition(horizontalBoundSize*2,0);
+    minimapBackground.setPosition(baseView.getSize().x / 2.f,baseView.getSize().y*0.2 / 2.f);
     minimapBackground.setOutlineThickness(borderSize);
-    minimapBackground.setOutlineColor(sf::Color::Black);
+    minimapBackground.setOutlineColor(sf::Color::Blue);
 
     auto activeBorderSize = 20.f;
     minimapActiveBorder.setSize(gameplayView.getSize()-sf::Vector2f{activeBorderSize,activeBorderSize});
@@ -196,12 +203,18 @@ void GamePlay::buildMinimap()
 
 void GamePlay::buildHud()
 {
+    auto borderSize = 5.f;
     hudView.setViewport(sf::FloatRect(0.f, 0.f, 1.f, 0.2f));
     hudBackground.setFillColor(sf::Color::Transparent);
-    hudBackground.setSize(sf::Vector2f(hudView.getSize().x, hudView.getSize().y));
-    hudBackground.setOrigin(hudBackground.getSize()*0.5f);
-    hudBackground.setPosition(horizontalBoundSize*2,0);
+    hudBackground.setSize(sf::Vector2f(baseView.getSize().x - borderSize*2, baseView.getSize().y * 0.2f - borderSize*2));
+    hudBackground.setPosition(borderSize,borderSize);
+    hudBackground.setOutlineThickness(borderSize);
+    hudBackground.setOutlineColor(sf::Color::Blue);
 
+    _shieldTexture.loadFromFile("resources/Bubble.png");
+    _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(110,baseView.getSize().y * 0.2f / 2.f),sf::Color::White));
+    _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(200,baseView.getSize().y * 0.2f / 2.f),sf::Color::White));
+    _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(290,baseView.getSize().y * 0.2f / 2.f),sf::Color::White));
     titleFont.loadFromFile("resources/RobotInvaders.ttf");
     gameOverText = AniText("PRESS ENTER TO RETURN",titleFont,60,sf::Vector2i(800,baseView.getSize().y-100), sf::Color::White);
 }

@@ -13,6 +13,7 @@
 #include "GameState.h"
 #include "MainMenu.h"
 #include "AniText.h"
+#include "AniSprite.h"
 
 class GamePlay : public GameState
 
@@ -66,7 +67,9 @@ private:
     sf::RenderTexture rightScreen;
 
     AniText gameOverText;
+    std::vector<AniSprite> _shieldIcons;
     sf::Font titleFont;
+    sf::Texture _shieldTexture;
     bool gameOver = false;
 
     void cameraFollow();

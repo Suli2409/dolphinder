@@ -28,6 +28,8 @@ public:
     void aimPlayer(bool right, bool left);
     void fireLaser(bool firing);
     std::list<laserPtr>& getLasers();
+    int getShieldCount();
+    void activateShield();
 
 private:
     sf::Vector2f handleMovement(sf::Time dt);
@@ -37,9 +39,16 @@ private:
     void alignPlayer();
     void checkBounds();
     void spawnLaser();
+    void handleShield();
+
+    bool _shieldActive = false;
+    int _shieldCount = 3;
+    sf::Clock _shieldTimer;
+    sf::Time _shieldLifespan = sf::seconds(5.f);
 
     gameObjPtr player = std::make_shared<GameObject>(GameObject(GameObject::Type::Dolphin));
     gameObjPtr gun = std::make_shared<GameObject>(GameObject(GameObject::Type::Gun));
+    gameObjPtr shield = std::make_shared<GameObject>(GameObject(GameObject::Type::Shield));
 
     std::list<laserPtr> lasers; 
     std::vector<gameObjPtr> _gameObjectsLasers;
