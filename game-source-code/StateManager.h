@@ -1,6 +1,6 @@
 #ifndef STATEMANAGER_H
 #define STATEMANAGER_H
-#include "GameState.h"
+#include "State.h"
 
 class StateManager
 {
@@ -13,10 +13,10 @@ public:
         
     Context context;
     static StateManager *get() { return &stateManager;};
-    static void setNextState(GameState *newState);
+    static void setNextState(State *newState);
     static void changeState();
-    static GameState *currentState;
-    static GameState *nextState;
+    static State *currentState;
+    static State *nextState;
 private:
     static StateManager stateManager;
     StateManager();

@@ -5,7 +5,7 @@ void StateManager::Context::setWindowContext(sf::RenderWindow& windowContext)
     Context::window = &windowContext;
 }
 
-void StateManager::setNextState(GameState *newState)
+void StateManager::setNextState(State *newState)
 {
     nextState = newState;
 }
@@ -26,6 +26,6 @@ void StateManager::changeState()
 }
 
 StateManager StateManager::stateManager;
-GameState *StateManager::currentState = nullptr;
-GameState *StateManager::nextState = nullptr;
+State *StateManager::currentState = nullptr;
+State *StateManager::nextState = nullptr;
 StateManager::StateManager() {}

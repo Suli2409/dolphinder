@@ -10,12 +10,12 @@
 #include "EntityRenderer.h"
 #include "Entity.h"
 #include "Enemy.h"
-#include "GameState.h"
+#include "State.h"
 #include "MainMenu.h"
 #include "AniText.h"
 #include "AniSprite.h"
 
-class GamePlay : public GameState
+class GamePlay : public State
 
 {
 public:

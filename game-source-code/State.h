@@ -1,11 +1,11 @@
-#ifndef GAMESTATE_H
-#define GAMESTATE_H
+#ifndef STATE_H
+#define STATE_H
 #include <SFML/Graphics.hpp>
 #include "StateManager.h"
 #include "AniSprite.h"
 #include "AniText.h"
 
-class GameState
+class State
 {
 public:
     typedef std::map<std::string, AniText> TextMap;
@@ -17,6 +17,6 @@ public:
     virtual void handleInputs(sf::Keyboard::Key key, bool state) = 0;
     virtual void update(sf::Time dt) = 0;
     virtual void render() = 0;
-    virtual ~GameState(){};
+    virtual ~State(){};
 };
 #endif

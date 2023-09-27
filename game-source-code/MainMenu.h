@@ -3,11 +3,11 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
 #include "StateManager.h"
-#include "GameState.h"
+#include "State.h"
 #include "GamePlay.h"
 #include "SplashScreen.h"
 
-class MainMenu : public GameState
+class MainMenu : public State
 {
 public:
     MainMenu(){};
