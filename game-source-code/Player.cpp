@@ -212,7 +212,6 @@ void Player::wrapAround()
 void Player::activateShield()
 {
     if(_shieldCount > 0 && !_shieldActive){
-        _shieldCount--;
         _shieldActive = true;
         _shieldTimer.restart();
     }
@@ -220,12 +219,22 @@ void Player::activateShield()
 
 void Player::handleShield()
 {
-    if(_shieldTimer.getElapsedTime() >= _shieldLifespan){
+    if(_shieldTimer.getElapsedTime() >= _shieldLifespan && _shieldActive){
         _shieldActive = false;
+        _shieldCount--;
     }
 }
 
 int Player::getShieldCount()
 {
     return _shieldCount;
+}
+
+float Player::getShieldRemaining()
+{
+    if(_shieldActive){
+        auto timeRatio = 1.f - _shieldTimer.getElapsedTime().asSeconds() / _shieldLifespan.asSeconds();
+        return timeRatio;
+    }
+    return 1.f;
 }

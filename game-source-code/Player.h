@@ -29,6 +29,7 @@ public:
     void fireLaser(bool firing);
     std::list<laserPtr>& getLasers();
     int getShieldCount();
+    float getShieldRemaining();
     void activateShield();
 
 private:
