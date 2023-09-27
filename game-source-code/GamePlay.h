@@ -35,20 +35,21 @@ private:
     const float horizontalBoundSize = 6400.f;
     const float verticalBoundSize = 900.f * 0.8f;
     const float surfaceOffset = 60.f;
+    const float horizontalScreenSize = 1600.f;
+    const float verticalScreenSize = 900.f;
     sf::FloatRect bounds{-horizontalBoundSize/2,-verticalBoundSize/2,horizontalBoundSize,verticalBoundSize};
 
+    const float _gameViewRatio = 0.8f;
     sf::View gameplayView{sf::Vector2f(0,0),
         sf::Vector2f(horizontalBoundSize/4.f, verticalBoundSize)};
     sf::View rightView{sf::Vector2f(-horizontalBoundSize/2 + horizontalBoundSize/8,0),
         sf::Vector2f(horizontalBoundSize/4.f, verticalBoundSize)};
     sf::View leftView{sf::Vector2f(horizontalBoundSize/2 - horizontalBoundSize/8,0),
         sf::Vector2f(horizontalBoundSize/4.f, verticalBoundSize)};
-    sf::View hudView{sf::Vector2f(horizontalBoundSize*2,0),
-        sf::Vector2f(sm->context.window->getSize().x * 0.5, sm->context.window->getSize().y * 0.2)};
     sf::View minimapView{sf::Vector2f(0,0),
         sf::Vector2f(horizontalBoundSize, verticalBoundSize)};
-    sf::View baseView{sf::Vector2f(800.f,450.f),
-        sf::Vector2f(1600.f, 900.f)};
+    sf::View hudView{sf::Vector2f(horizontalScreenSize/2,verticalScreenSize/2),
+        sf::Vector2f(horizontalScreenSize, verticalScreenSize)};
     sf::RectangleShape hudBackground;
     sf::RectangleShape minimapBackground;
     sf::RectangleShape minimapActiveBorder;
@@ -70,7 +71,11 @@ private:
     std::vector<AniSprite> _shieldIcons;
     sf::Font titleFont;
     sf::Texture _shieldTexture;
+
     bool gameOver = false;
+    const float _gameOverRotation = 30.f;
+    const float _gameOverMaxZoom = 500.f;
+    const float _gameOverZoom = 0.99;
 
     void cameraFollow();
     void gameOverSequence(sf::Time dt);

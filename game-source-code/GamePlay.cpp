@@ -8,8 +8,8 @@ GamePlay::GamePlay() {}
 
 bool GamePlay::start()
 {   
-    gameplayView.setViewport(sf::FloatRect(0.f, 0.2f, 1.f, 0.8f));
-    baseView.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
+    gameplayView.setViewport(sf::FloatRect(0.f, 1 - _gameViewRatio, 1.f, _gameViewRatio));
+    hudView.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
 
     rightScreen.create(rightView.getSize().x,verticalBoundSize,sf::ContextSettings{});
     leftScreen.create(leftView.getSize().x,verticalBoundSize,sf::ContextSettings{});
@@ -98,7 +98,7 @@ void GamePlay::render()
     er.drawEntities(eh,*(sm->context.window));
     sm->context.window->draw(minimapActiveBorder);
 
-    sm->context.window->setView(baseView);
+    sm->context.window->setView(hudView);
     sm->context.window->draw(hudBackground);
     sm->context.window->draw(minimapBackground);
     for(auto shieldIcon = 0; shieldIcon < eh.getPlayer().getShieldCount();shieldIcon++){
@@ -106,7 +106,7 @@ void GamePlay::render()
     }
 
     //GameOver Handling
-    sm->context.window->setView(baseView);
+    sm->context.window->setView(hudView);
     if(gameOver){
         sm->context.window->draw(gameOverText);
     }
@@ -120,8 +120,6 @@ void GamePlay::cameraFollow()
     minimapActiveBorder.setPosition(gameplayView.getCenter().x,0.f);
 
     if(eh.getPlayer().getAlive()){
-    // gameplayView.setCenter((playerPosition.x >= -(horizontalBoundSize / 2 - windowSize.x / 2) && playerPosition.x <= (horizontalBoundSize / 2 - windowSize.x / 2)) ? playerPosition.x : gameplayView.getCenter().x,
-    //                (playerPosition.y >= -(verticalBoundSize / 2 - windowSize.y / 2) && playerPosition.y <= (verticalBoundSize / 2 - windowSize.y / 2)) ? playerPosition.y : gameplayView.getCenter().y);
     gameplayView.setCenter(playerPosition.x,0.f);
     }
 }
@@ -131,22 +129,23 @@ void GamePlay::gameOverSequence(sf::Time dt)
     // GameOver Handling
     if (!eh.getPlayer().getAlive())
     {   gameplayView.move((eh.getPlayer().getPos().x - gameplayView.getCenter().x) * dt.asSeconds(), (eh.getPlayer().getPos().y - gameplayView.getCenter().y) * dt.asSeconds());
-        if (gameplayView.getRotation() < 30.f)
+        if (gameplayView.getRotation() < _gameOverRotation)
                 gameplayView.rotate(5.f * dt.asSeconds());
-        if (gameplayView.getSize().x > 500.f)
-                gameplayView.zoom(0.99f);
+        if (gameplayView.getSize().x > _gameOverMaxZoom)
+                gameplayView.zoom(_gameOverZoom);
         gameOver = true;
         gameOverText.colourLerp(sf::Color::Red, sf::Color::Blue, 5.f, dt);
     }
 
     if(eh.getAllEnemiesDead()){
         gameplayView.move((eh.getPlayer().getPos().x - gameplayView.getCenter().x) * dt.asSeconds(), (eh.getPlayer().getPos().y - gameplayView.getCenter().y) * dt.asSeconds());
-        if (gameplayView.getSize().x > 500.f)
-                gameplayView.zoom(0.99f);
+        if (gameplayView.getSize().x > _gameOverMaxZoom)
+                gameplayView.zoom(_gameOverZoom);
 
         if(!gameOver)
-            gameOverText = AniText("YOU WIN - Press ENTER to return",titleFont,80,sf::Vector2i(baseView.getSize().x/2.f,baseView.getSize().y/2), sf::Color::White);        
+            gameOverText = AniText("YOU WIN - Press ENTER to return",titleFont,80,sf::Vector2i(hudView.getSize().x/2.f,hudView.getSize().y/2), sf::Color::White);        
         gameOver = true;
+        gameplayView.setCenter(eh.getPlayer().getPos());
         gameOverText.colourLerp(sf::Color::Green, sf::Color::Blue, 5.f, dt);
     }
 }
@@ -186,16 +185,16 @@ void GamePlay::buildMinimap()
     minimapView.setViewport(sf::FloatRect(0.25f, 0.f, 0.5f, 0.2f));
     auto borderSize = 5.f;
     minimapBackground.setFillColor(waterColour);
-    minimapBackground.setSize(sf::Vector2f(baseView.getSize().x / 2.f - borderSize*2, baseView.getSize().y * 0.2f - borderSize*2));
+    minimapBackground.setSize(sf::Vector2f(hudView.getSize().x / 2.f - borderSize*2, hudView.getSize().y * 0.2f - borderSize*2));
     minimapBackground.setOrigin(minimapBackground.getSize()*0.5f);
-    minimapBackground.setPosition(baseView.getSize().x / 2.f,baseView.getSize().y*0.2 / 2.f);
+    minimapBackground.setPosition(hudView.getSize().x / 2.f,hudView.getSize().y*0.2 / 2.f);
     minimapBackground.setOutlineThickness(borderSize);
     minimapBackground.setOutlineColor(sf::Color::Blue);
 
     auto activeBorderSize = 20.f;
     minimapActiveBorder.setSize(gameplayView.getSize()-sf::Vector2f{activeBorderSize,activeBorderSize});
     minimapActiveBorder.setOrigin(minimapActiveBorder.getSize()*0.5f);
-    minimapActiveBorder.setFillColor(sf::Color{0,0,0,0});
+    minimapActiveBorder.setFillColor(sf::Color::Transparent);
     minimapActiveBorder.setOutlineThickness(activeBorderSize);
     minimapActiveBorder.setOutlineColor(sf::Color::White);
     minimapActiveBorder.setPosition(gameplayView.getCenter());
@@ -204,17 +203,16 @@ void GamePlay::buildMinimap()
 void GamePlay::buildHud()
 {
     auto borderSize = 5.f;
-    hudView.setViewport(sf::FloatRect(0.f, 0.f, 1.f, 0.2f));
     hudBackground.setFillColor(sf::Color::Transparent);
-    hudBackground.setSize(sf::Vector2f(baseView.getSize().x - borderSize*2, baseView.getSize().y * 0.2f - borderSize*2));
+    hudBackground.setSize(sf::Vector2f(hudView.getSize().x - borderSize*2, hudView.getSize().y * (1.f - _gameViewRatio) - borderSize*2));
     hudBackground.setPosition(borderSize,borderSize);
     hudBackground.setOutlineThickness(borderSize);
     hudBackground.setOutlineColor(sf::Color::Blue);
 
     _shieldTexture.loadFromFile("resources/Bubble.png");
-    _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(110,baseView.getSize().y * 0.2f / 2.f),sf::Color::White));
-    _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(200,baseView.getSize().y * 0.2f / 2.f),sf::Color::White));
-    _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(290,baseView.getSize().y * 0.2f / 2.f),sf::Color::White));
+    _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(110,hudView.getSize().y * (1.f - _gameViewRatio) / 2.f),sf::Color::White));
+    _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(200,hudView.getSize().y * (1.f - _gameViewRatio) / 2.f),sf::Color::White));
+    _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(290,hudView.getSize().y * (1.f - _gameViewRatio) / 2.f),sf::Color::White));
     titleFont.loadFromFile("resources/RobotInvaders.ttf");
-    gameOverText = AniText("PRESS ENTER TO RETURN",titleFont,60,sf::Vector2i(800,baseView.getSize().y-100), sf::Color::White);
+    gameOverText = AniText("PRESS ENTER TO RETURN",titleFont,60,sf::Vector2i(800,hudView.getSize().y-100), sf::Color::White);
 }
