@@ -31,6 +31,10 @@ private:
     EntityHandler eh;
     EntityRenderer er;
 
+    const float _playerSpeed = 100.f;
+    const float _playerDamping = 0.9f;
+    const float _verticalSpeedRatio = 0.5f;
+    const float _playerSize = 2.f;
     //This gives a 0,0 centred coordinate system with bounds on either side
     const float horizontalScreenSize = 1600.f;
     const float verticalScreenSize = 900.f;
@@ -79,6 +83,10 @@ private:
 
     void cameraFollow();
     void gameOverSequence(sf::Time dt);
+    void renderToWrap(sf::RenderTexture& target, sf::View& view);
+    void renderGameView();
+    void renderHUD();
+    void renderMiniMap();
 
     void buildWorldDecor();
     void buildHud();

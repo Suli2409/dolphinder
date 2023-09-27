@@ -1,8 +1,4 @@
 #include "GamePlay.h"
-#define PLAYER_SPEED 100.f
-#define PLAYER_DAMPING 0.9f
-#define VERTICAL_SPEED 0.5f
-#define PLAYER_SIZE 2.f
 
 GamePlay::GamePlay() {}
 
@@ -19,7 +15,7 @@ bool GamePlay::start()
     buildWorldDecor();
 
     eh.setBounds(_bounds);
-    eh.addPlayer(std::make_unique<Player>(Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, VERTICAL_SPEED, sf::Vector2f(0,0))));
+    eh.addPlayer(std::make_unique<Player>(Player(_playerSpeed, _playerDamping, _playerSize, _verticalSpeedRatio, sf::Vector2f(0,0))));
     return true;
 }
 
@@ -66,22 +62,34 @@ void GamePlay::handleInputs(sf::Keyboard::Key key, bool state)
 
 void GamePlay::render()
 {
-    leftScreen.clear();
-    leftScreen.setView(leftView);
-    leftScreen.draw(surfaceWater);
-    leftScreen.draw(seaFloor);
-    er.drawEntities(eh,leftScreen);
-    leftScreen.display();
+    renderToWrap(leftScreen, leftView);
+    renderToWrap(rightScreen, rightView);
+    rightWrap.setTexture(&rightScreen.getTexture());
     leftWrap.setTexture(&leftScreen.getTexture());
 
-    rightScreen.clear();
-    rightScreen.setView(rightView);
-    rightScreen.draw(surfaceWater);
-    rightScreen.draw(seaFloor);
-    er.drawEntities(eh,rightScreen);
-    rightScreen.display();
-    rightWrap.setTexture(&rightScreen.getTexture());
+    renderGameView();    
+    renderMiniMap();
+    renderHUD();
 
+    //GameOver Handling
+    sm->context.window->setView(hudView);
+    if(gameOver)
+        sm->context.window->draw(gameOverText);
+    sm->context.window->setView(sm->context.window->getDefaultView());
+}
+
+void GamePlay::renderToWrap(sf::RenderTexture& target, sf::View& view)
+{
+    target.clear();
+    target.setView(view);
+    target.draw(surfaceWater);
+    target.draw(seaFloor);
+    er.drawEntities(eh,target);
+    target.display();
+}
+
+void GamePlay::renderGameView()
+{
     sm->context.window->clear();
     sm->context.window->setView(gameplayView);
     sm->context.window->draw(surfaceWater);
@@ -90,27 +98,26 @@ void GamePlay::render()
     sm->context.window->draw(leftWrap);
     er.drawEntities(eh,*(sm->context.window));
     sm->context.window->draw(waterFilm);
- 
-    //TODO: Make minimap rendering less intensive/specific icons
-    sm->context.window->setView(minimapView);
-    sm->context.window->draw(seaFloor);
-    sm->context.window->draw(surfaceWater);
-    er.drawEntities(eh,*(sm->context.window));
-    sm->context.window->draw(minimapActiveBorder);
+}
 
+void GamePlay::renderHUD()
+{
     sm->context.window->setView(hudView);
     sm->context.window->draw(hudBackground);
     sm->context.window->draw(minimapBackground);
     for(auto shieldIcon = 0; shieldIcon < eh.getPlayer().getShieldCount();shieldIcon++){
         sm->context.window->draw(_shieldIcons[shieldIcon]);
     }
+}
 
-    //GameOver Handling
-    sm->context.window->setView(hudView);
-    if(gameOver){
-        sm->context.window->draw(gameOverText);
-    }
-    sm->context.window->setView(sm->context.window->getDefaultView());
+void GamePlay::renderMiniMap()
+{
+    //TODO: Make minimap rendering less intensive/specific icons
+    sm->context.window->setView(minimapView);
+    sm->context.window->draw(seaFloor);
+    sm->context.window->draw(surfaceWater);
+    er.drawEntities(eh,*(sm->context.window));
+    sm->context.window->draw(minimapActiveBorder);
 }
 
 void GamePlay::cameraFollow()
