@@ -8,7 +8,7 @@ EntityHandler::EntityHandler()
 bool EntityHandler::addEnemy(enemyPtr entity)
 {
     enemies.push_back(std::move(entity));
-    enemies.back()->setBounds(*bounds);
+    enemies.back()->setBounds(*_bounds);
     enemies.back()->setPlayerLocation(_playerPos);
     return true;
 }
@@ -16,7 +16,7 @@ bool EntityHandler::addEnemy(enemyPtr entity)
 bool EntityHandler::addPlayer(playerPtr currPlayer)
 {
     player = std::move(currPlayer);
-    player->setBounds(*bounds);
+    player->setBounds(*_bounds);
     return true;
 }
 
@@ -32,9 +32,9 @@ std::list<EntityHandler::enemyPtr>& EntityHandler::getEntities()
 
 void EntityHandler::setBounds(sf::FloatRect currBounds)
 {
-    bounds = std::make_shared<sf::FloatRect>(currBounds);
-    _distX = std::uniform_int_distribution<int>(bounds->left,bounds->left+bounds->width);
-    _distY = std::uniform_int_distribution<int>(bounds->top,bounds->top+bounds->height);
+    _bounds = std::make_shared<sf::FloatRect>(currBounds);
+    _distX = std::uniform_int_distribution<int>(_bounds->left,_bounds->left+_bounds->width);
+    _distY = std::uniform_int_distribution<int>(_bounds->top,_bounds->top+_bounds->height);
 }
 
 void EntityHandler::update(sf::Time dt)

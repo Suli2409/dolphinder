@@ -19,10 +19,10 @@ Player::Player(float speed, float damping, float size, float verticalRatio, sf::
     _gameObjects.push_back(player);
     _gameObjects.push_back(gun);
 
-    hitbox.setSize(_hitboxSize);
-    hitbox.setOrigin(_hitboxOffset);
-    hitbox.setScale(-size,size);
-    hitbox.setPosition(sf::Vector2f(origin.x,origin.y));
+    _hitbox.setSize(_hitboxSize);
+    _hitbox.setOrigin(_hitboxOffset);
+    _hitbox.setScale(-size,size);
+    _hitbox.setPosition(sf::Vector2f(origin.x,origin.y));
 }
 
 void Player::update(sf::Time dt)
@@ -38,7 +38,7 @@ void Player::update(sf::Time dt)
         }
         ), lasers.end());
 
-    if(bounds != nullptr)
+    if(_bounds != nullptr)
         checkBounds();
         wrapAround();
     if(getAlive())
@@ -58,7 +58,7 @@ void Player::move(const sf::Vector2f &movement)
 {
     player->move(movement);
     gun->move(movement);
-    hitbox.move(movement);
+    _hitbox.move(movement);
     shield->move(movement);
 }
 
@@ -100,14 +100,14 @@ void Player::handleAiming()
 void Player::alignPlayer()
 {
     player->setRotation(atan2(_velocity.y,_velocity.x) * 180 / M_PI);
-    hitbox.setRotation(player->getRotation());
+    _hitbox.setRotation(player->getRotation());
 
     if(player->getRotation() > 90 && player->getRotation() < 270){
         player->setScale((player->getScale().x) ,abs(player->getScale().y) * -1);
-        hitbox.setScale((hitbox.getScale().x) ,abs(hitbox.getScale().y) * -1);
+        _hitbox.setScale((_hitbox.getScale().x) ,abs(_hitbox.getScale().y) * -1);
     }else{
         player->setScale((player->getScale().x) ,abs(player->getScale().y));
-        hitbox.setScale((hitbox.getScale().x) ,abs(hitbox.getScale().y));
+        _hitbox.setScale((_hitbox.getScale().x) ,abs(_hitbox.getScale().y));
     }
 }
 
@@ -143,7 +143,7 @@ void Player::spawnLaser()
 {
     if(_cooldownTimer.getElapsedTime() >= _laserCooldown && isFiring){
         lasers.push_back(std::make_shared<Laser>(Laser(sf::Vector2f{_laserSpeed *(aimingRight ? 1 : -1) + _velocity.x * movementSpeed, 0.f}, player->getPosition())));
-        lasers.back()->setBounds(*bounds);
+        lasers.back()->setBounds(*_bounds);
         _cooldownTimer.restart();
     }
 }
@@ -162,27 +162,27 @@ sf::FloatRect Player::getHitbox() const
 {
     if(_shieldActive)
         return sf::FloatRect();
-    return hitbox.getGlobalBounds();
+    return _hitbox.getGlobalBounds();
 }
 
 bool Player::checkCollision(sf::FloatRect targetHitbox)
 {
-    return targetHitbox.intersects(hitbox.getGlobalBounds());
+    return targetHitbox.intersects(_hitbox.getGlobalBounds());
 }
 
 //TODO: World wrap-around for left and right boundaries
 void Player::checkBounds(){
-    auto playerBounds = hitbox.getGlobalBounds();
+    auto playerBounds = _hitbox.getGlobalBounds();
     auto boundsOffset = playerBounds.getSize().y/2;
-    auto boundSize = bounds->height;
+    auto boundSize = _bounds->height;
     auto playerHeight = playerBounds.height;
-    if(player->getPosition().y <= (bounds->top + boundsOffset)){
+    if(player->getPosition().y <= (_bounds->top + boundsOffset)){
         _velocity = sf::Vector2f(_velocity.x,-_velocity.y);
-        move(sf::Vector2f(0.f,(bounds->top + boundsOffset) - playerBounds.top));
+        move(sf::Vector2f(0.f,(_bounds->top + boundsOffset) - playerBounds.top));
     }
-     else if(player->getPosition().y >= (bounds->top + boundSize - boundsOffset)){
+     else if(player->getPosition().y >= (_bounds->top + boundSize - boundsOffset)){
         _velocity = sf::Vector2f(_velocity.x,-_velocity.y);
-        move(sf::Vector2f(0.f,((bounds->top + boundSize - boundsOffset) - (playerBounds.top + boundsOffset))));
+        move(sf::Vector2f(0.f,((_bounds->top + boundSize - boundsOffset) - (playerBounds.top + boundsOffset))));
     }
 }
 
@@ -204,7 +204,7 @@ std::vector<Entity::gameObjPtr>& Player::getObjects()
 
 void Player::wrapAround()
 {
-    if(abs(player->getPosition().x) > bounds->width/2){
+    if(abs(player->getPosition().x) > _bounds->width/2){
         move(sf::Vector2f((player->getPosition().x)*-2,0.f));
     }
 }

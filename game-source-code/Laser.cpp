@@ -4,9 +4,9 @@ Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position)
 {
     _laser = std::make_shared<GameObject>(GameObject(GameObject::Type::Laser));
     _laser->setPosition(position);
-    hitbox.setSize(_laserDimensions);
-    hitbox.setOrigin(hitbox.getScale()/2.f);
-    hitbox.setPosition(position);
+    _hitbox.setSize(_laserDimensions);
+    _hitbox.setOrigin(_hitbox.getScale()/2.f);
+    _hitbox.setPosition(position);
     _velocity = initialVelocity;
     alignLaser();
     _gameObjects.push_back(_laser);
@@ -17,9 +17,9 @@ Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position, GameObject::Ty
     _laser = std::make_shared<GameObject>(GameObject(type));   
     _laser->setPosition(position);
     _laserDimensions = dimensions;
-    hitbox.setSize(_laserDimensions);
-    hitbox.setOrigin(hitbox.getScale()/2.f);
-    hitbox.setPosition(position);
+    _hitbox.setSize(_laserDimensions);
+    _hitbox.setOrigin(_hitbox.getScale()/2.f);
+    _hitbox.setPosition(position);
     _velocity = initialVelocity;
     alignLaser();   
     _gameObjects.push_back(_laser);
@@ -28,7 +28,7 @@ Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position, GameObject::Ty
 
 bool Laser::checkCollision(sf::FloatRect targetHitbox)
 {
-    return targetHitbox.intersects(hitbox.getGlobalBounds());
+    return targetHitbox.intersects(_hitbox.getGlobalBounds());
 }
 
 void Laser::update(sf::Time dt) 
@@ -41,18 +41,18 @@ void Laser::update(sf::Time dt)
 
 sf::FloatRect Laser::getHitbox() const
 {
-    return hitbox.getGlobalBounds();
+    return _hitbox.getGlobalBounds();
 }
 
 void Laser::move(const sf::Vector2f &movement)
 {
     _laser->move(movement);
-    hitbox.move(movement);
+    _hitbox.move(movement);
 }
 
 void Laser::wrapAround()
 {
-    if(abs(_laser->getPosition().x) > bounds->width/2){
+    if(abs(_laser->getPosition().x) > _bounds->width/2){
         move(sf::Vector2f((_laser->getPosition().x)*-2,0.f));
     }
 }

@@ -18,7 +18,7 @@ bool GamePlay::start()
     buildMinimap();
     buildWorldDecor();
 
-    eh.setBounds(bounds);
+    eh.setBounds(_bounds);
     eh.addPlayer(std::make_unique<Player>(Player(PLAYER_SPEED, PLAYER_DAMPING, PLAYER_SIZE, VERTICAL_SPEED, sf::Vector2f(0,0))));
     return true;
 }

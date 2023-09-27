@@ -8,10 +8,10 @@ Enemy::Enemy(sf::Vector2f position)
     pirhana->setPosition(position);
     pirhana->setScale(-size,size);
 
-    hitbox.setFillColor(sf::Color::Red);
-    hitbox.setSize(_dimensions/2.f);
-    hitbox.setOrigin(hitbox.getSize().x/2,hitbox.getSize().y/2);
-    hitbox.setPosition(pirhana->getPosition());
+    _hitbox.setFillColor(sf::Color::Red);
+    _hitbox.setSize(_dimensions/2.f);
+    _hitbox.setOrigin(_hitbox.getSize().x/2,_hitbox.getSize().y/2);
+    _hitbox.setPosition(pirhana->getPosition());
 }
 
 sf::Vector2f Enemy::handleMovement(sf::Time dt)
@@ -64,38 +64,38 @@ void Enemy::update(sf::Time dt)
 
 sf::FloatRect Enemy::getHitbox() const
 {
-    return hitbox.getGlobalBounds();
+    return _hitbox.getGlobalBounds();
 }
 
 bool Enemy::checkCollision(sf::FloatRect targetHitbox)
 {
-    return targetHitbox.intersects(hitbox.getGlobalBounds());
+    return targetHitbox.intersects(_hitbox.getGlobalBounds());
 }
 
 void Enemy::checkBounds(){
-    auto entityBounds = hitbox.getGlobalBounds();
+    auto entityBounds = _hitbox.getGlobalBounds();
     auto boundsOffset = entityBounds.getSize().y*2.f;
-    auto boundSize = bounds->height;
+    auto boundSize = _bounds->height;
     auto entityHeight = entityBounds.height;
-    if(pirhana->getPosition().y <= (bounds->top + boundsOffset)){
+    if(pirhana->getPosition().y <= (_bounds->top + boundsOffset)){
         _velocity = sf::Vector2f(_velocity.x,-_velocity.y);
-        move(sf::Vector2f(0.f,(bounds->top + boundsOffset) - entityBounds.top));
+        move(sf::Vector2f(0.f,(_bounds->top + boundsOffset) - entityBounds.top));
     }
-     else if(entityBounds.top + entityHeight >= (bounds->top + boundSize - boundsOffset)){
+     else if(entityBounds.top + entityHeight >= (_bounds->top + boundSize - boundsOffset)){
         _velocity = sf::Vector2f(_velocity.x,-_velocity.y);
-        move(sf::Vector2f(0.f,((bounds->top + boundSize - boundsOffset) - (entityBounds.top + entityHeight))));
+        move(sf::Vector2f(0.f,((_bounds->top + boundSize - boundsOffset) - (entityBounds.top + entityHeight))));
     }
 }
 
 void Enemy::move(const sf::Vector2f &movement)
 {
     pirhana->move(movement);
-    hitbox.move(movement);
+    _hitbox.move(movement);
 }
 
 void Enemy::wrapAround()
 {
-    if(abs(pirhana->getPosition().x) > bounds->width/2){
+    if(abs(pirhana->getPosition().x) > _bounds->width/2){
         move(sf::Vector2f((pirhana->getPosition().x)*-2,0.f));
     }
 }
@@ -114,7 +114,7 @@ void Enemy::fireMissile()
     auto missileDirection = directionToPlayer();
     if(_cooldownTimer.getElapsedTime() >= _missileCooldown){
     _missiles.push_back(std::make_shared<Laser>(Laser(missileDirection * _missileSpeed, pirhana->getPosition(), GameObject::Type::Missile, _missileLifetime, _missileDimensions)));
-    _missiles.back()->setBounds(*bounds);
+    _missiles.back()->setBounds(*_bounds);
     _cooldownTimer.restart();
     }
 }
@@ -133,10 +133,10 @@ sf::Vector2f Enemy::directionToPlayer()
 {
     auto directionX = 0.f;
     auto currPosition = pirhana->getPosition();
-    if(currPosition.x - _playerPos->x > bounds->width/2)
-        directionX = _playerPos->x + bounds->width - currPosition.x;
-    else if(_playerPos->x - currPosition.x > bounds->width /2)
-        directionX = _playerPos->x - bounds->width - currPosition.x;
+    if(currPosition.x - _playerPos->x > _bounds->width/2)
+        directionX = _playerPos->x + _bounds->width - currPosition.x;
+    else if(_playerPos->x - currPosition.x > _bounds->width /2)
+        directionX = _playerPos->x - _bounds->width - currPosition.x;
     else
         directionX = _playerPos->x - currPosition.x;
     
@@ -149,7 +149,7 @@ sf::Vector2f Enemy::directionToPlayer()
 void Enemy::killEntity()
 {
     _isDying = true;
-    hitbox.scale(0.f,0.f);
+    _hitbox.scale(0.f,0.f);
     for(auto iter : _gameObjects){
         iter->scale(0.f,0.f);
     }
