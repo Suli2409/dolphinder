@@ -26,11 +26,6 @@ Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position, GameObject::Ty
     _lifetime = sf::seconds(lifetime);
 }
 
-bool Laser::checkCollision(sf::FloatRect targetHitbox)
-{
-    return targetHitbox.intersects(_hitbox.getGlobalBounds());
-}
-
 void Laser::update(sf::Time dt) 
 { 
     if(_life.getElapsedTime() >= _lifetime)
@@ -39,25 +34,10 @@ void Laser::update(sf::Time dt)
     wrapAround();
 }
 
-sf::FloatRect Laser::getHitbox() const
-{
-    return _hitbox.getGlobalBounds();
-}
-
 void Laser::move(const sf::Vector2f &movement)
 {
     _laser->move(movement);
     _hitbox.move(movement);
-}
-
-void Laser::wrapAround()
-{
-    if(_gameObjects.front()->getPosition().x > _bounds->width/2.f){
-        move(sf::Vector2f(-_bounds->width,0.f));
-    }
-    if(_gameObjects.front()->getPosition().x < -_bounds->width/2.f){
-        move(sf::Vector2f(_bounds->width,0.f));
-    }
 }
 
 void Laser::alignLaser()

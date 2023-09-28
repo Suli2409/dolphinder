@@ -13,16 +13,18 @@ public:
     virtual ~Entity(){};
 
     virtual void update(sf::Time dt) = 0;
-    virtual sf::FloatRect getHitbox() const = 0;
-    virtual bool checkCollision(sf::FloatRect targetHitbox) = 0;
+    virtual sf::FloatRect getHitbox() const;
+    virtual bool checkCollision(sf::FloatRect targetHitbox);
     virtual std::vector<gameObjPtr>& getObjects() { return _gameObjects; }
-    virtual void killEntity() { _isDying = true; _isAlive = false; }
-    virtual void setDead() { _isAlive = false; }
+    virtual void killEntity();
 
-    void setBounds(sf::FloatRect& currBounds){ _bounds = &currBounds; }
-    bool getAlive() { return _isAlive; }
+    void setBounds(sf::FloatRect& currBounds);
+    bool getAlive();
 
 protected:
+    void wrapAround();
+    void setDead();
+
     std::vector<gameObjPtr> _gameObjects;
     sf::RectangleShape _hitbox;
     sf::Vector2f _velocity;
@@ -31,8 +33,6 @@ protected:
     
 private:
     virtual void move(const sf::Vector2f &movement) = 0;
-    virtual void wrapAround() = 0;
-
     bool _isAlive = true;
 };
 #endif

@@ -165,11 +165,6 @@ sf::FloatRect Player::getHitbox() const
     return _hitbox.getGlobalBounds();
 }
 
-bool Player::checkCollision(sf::FloatRect targetHitbox)
-{
-    return targetHitbox.intersects(_hitbox.getGlobalBounds());
-}
-
 //TODO: World wrap-around for left and right boundaries
 void Player::checkBounds(){
     auto playerBounds = _hitbox.getGlobalBounds();
@@ -200,16 +195,6 @@ std::vector<Entity::gameObjPtr>& Player::getObjects()
     if(_shieldActive)
         _gameObjectsLasers.push_back(shield);
     return _gameObjectsLasers;
-}
-
-void Player::wrapAround()
-{
-    if(_gameObjects.front()->getPosition().x > _bounds->width/2.f){
-        move(sf::Vector2f(-_bounds->width,0.f));
-    }
-    if(_gameObjects.front()->getPosition().x < -_bounds->width/2.f){
-        move(sf::Vector2f(_bounds->width,0.f));
-    }
 }
 
 void Player::activateShield()

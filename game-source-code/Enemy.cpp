@@ -62,16 +62,6 @@ void Enemy::update(sf::Time dt)
     }
 }
 
-sf::FloatRect Enemy::getHitbox() const
-{
-    return _hitbox.getGlobalBounds();
-}
-
-bool Enemy::checkCollision(sf::FloatRect targetHitbox)
-{
-    return targetHitbox.intersects(_hitbox.getGlobalBounds());
-}
-
 void Enemy::checkBounds(){
     auto entityBounds = _hitbox.getGlobalBounds();
     auto boundsOffset = entityBounds.getSize().y*2.f;
@@ -91,16 +81,6 @@ void Enemy::move(const sf::Vector2f &movement)
 {
     pirhana->move(movement);
     _hitbox.move(movement);
-}
-
-void Enemy::wrapAround()
-{   
-    if(_gameObjects.front()->getPosition().x > _bounds->width/2.f){
-        move(sf::Vector2f(-_bounds->width,0.f));
-    }
-    if(_gameObjects.front()->getPosition().x < -_bounds->width/2.f){
-        move(sf::Vector2f(_bounds->width,0.f));
-    }
 }
 
 std::vector<Entity::gameObjPtr>& Enemy::getObjects()

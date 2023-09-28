@@ -21,7 +21,6 @@ public:
            sf::Vector2f origin = sf::Vector2f(0, 0));
     void update(sf::Time dt = sf::seconds(1.0f));
     virtual sf::FloatRect getHitbox() const override;
-    virtual bool checkCollision(sf::FloatRect targetHitbox) override;
     virtual std::vector<gameObjPtr>& getObjects() override;
     sf::Vector2f getPos();
     void movePlayer(Direction direction, bool isMoving);
@@ -36,7 +35,6 @@ private:
     sf::Vector2f handleMovement(sf::Time dt);
     void handleAiming();
     virtual void move(const sf::Vector2f &movement) override;
-    virtual void wrapAround() override;
     void alignPlayer();
     void checkBounds();
     void spawnLaser();

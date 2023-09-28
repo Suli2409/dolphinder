@@ -10,9 +10,7 @@ public:
     typedef std::shared_ptr<Laser> missilePtr;
     Enemy(sf::Vector2f position = sf::Vector2f(0.f,0.f));
     virtual void update(sf::Time dt) override;
-    virtual bool checkCollision(sf::FloatRect targetHitbox) override;
     virtual std::vector<gameObjPtr>& getObjects() override;
-    virtual sf::FloatRect getHitbox() const override;
     virtual void killEntity() override;
     std::list<missilePtr> getProjectiles();
     sf::Vector2f handleMovement(sf::Time dt);
@@ -36,7 +34,6 @@ private:
     bool _hasProjectiles = false;
 
     virtual void move(const sf::Vector2f &movement) override;
-    virtual void wrapAround() override;
     float size = 2.5f;
     float movementSpeed = 100.f;
 };
