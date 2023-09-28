@@ -21,7 +21,7 @@ bool SplashScreen::start()
     textMap["shootInstruction1"] = std::make_shared<AniText>("Use",titleFont,40,sf::Vector2i(shootInstPos,topInstruction));
     textMap["shootInstruction2"] = std::make_shared<AniText>("to fire a laser",titleFont,40,sf::Vector2i(shootInstPos,bottomInstruction));
     textMap["shieldInstruction1"] = std::make_shared<AniText>("Use",titleFont,40,sf::Vector2i(shieldInstPos,topInstruction));
-    textMap["shieldInstruction2"] = std::make_shared<AniText>("key to shield up",titleFont,40,sf::Vector2i(shieldInstPos,bottomInstruction));
+    textMap["shieldInstruction2"] = std::make_shared<AniText>("to shield up",titleFont,40,sf::Vector2i(shieldInstPos,bottomInstruction));
     textMap["esc - exit"] = std::make_shared<AniText>("ESC - Exit",titleFont,20,sf::Vector2i(50,800), sf::Color(100,100,100), AniText::Align::Left);
     textMap["f11 - togglefullscreen"] = std::make_shared<AniText>("F11 - Toggle Fullscreen",titleFont,20,sf::Vector2i(50,850), sf::Color(100,100,100) , AniText::Align::Left);
 
@@ -96,9 +96,12 @@ void SplashScreen::render()
 
 void SplashScreen::update(sf::Time dt)
 {   
-    for(auto iter : _toWiggle){ iter->wiggle(1.f,2.f,dt);};
-    for(auto iter : _toLerpBlueRed){ iter->colourLerp(sf::Color::Blue,sf::Color::Red,5.f,dt);};
-    textMap["proceedInstruction1"]->colourLerp(sf::Color::Black,sf::Color(86,176,255),5.f,dt);
+    auto colorRate = 5.f;
+    auto wiggleAmount = 1.f;
+    auto wiggleRate = 2.f;
+    for(auto iter : _toWiggle){ iter->wiggle(wiggleAmount,wiggleRate,dt);};
+    for(auto iter : _toLerpBlueRed){ iter->colourLerp(sf::Color::Blue,sf::Color::Red,colorRate,dt);};
+    textMap["proceedInstruction1"]->colourLerp(sf::Color::Black,sf::Color(86,176,255),colorRate,dt);
 }
 
 template <typename T>
