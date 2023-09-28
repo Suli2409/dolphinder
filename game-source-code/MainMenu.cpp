@@ -8,6 +8,7 @@ bool MainMenu::start()
     textMap["title"].setOutlineColor(sf::Color(86,176,255));
     textMap["Use the"] = AniText("Use",titleFont,60,sf::Vector2i(500,380), sf::Color(86,176,255));
     textMap["keys to select"] = AniText("to make a selection",titleFont,50,sf::Vector2i(500,630), sf::Color(86,176,255));
+    textMap["winCondition"] = AniText("Defeat 30 Enemies to Win!",titleFont,30,sf::Vector2i(800,850), sf::Color::Green);
     textMap["Press"] = AniText("Press the \"ENTER\" key to proceed",titleFont,50,sf::Vector2i(800,800));
     textMap["START"] = AniText("START",titleFont,60,sf::Vector2i(1300,400), sf::Color::White, AniText::Align::Right);
     textMap["SCORES"] = AniText("SCORES (WIP)",titleFont,60,sf::Vector2i(1300,500), sf::Color(100,100,100), AniText::Align::Right);
@@ -76,6 +77,7 @@ void MainMenu::update(sf::Time dt)
     textMap["Use the"].colourLerp(sf::Color::Black,sf::Color(86,176,255),fadeOut,dt);
     textMap["keys to select"].colourLerp(sf::Color::Black,sf::Color(86,176,255),fadeOut,dt);
     textMap["Press"].colourLerp(sf::Color::Black,sf::Color::Blue,5.f,dt);
+    textMap["winCondition"].colourLerp(sf::Color::Black,sf::Color::Green,5.f,dt);
     sprites["wasd"].colourLerp(sf::Color::Black,sf::Color(86,176,255),fadeOut,dt);
 }
 
