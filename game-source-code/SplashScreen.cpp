@@ -29,18 +29,18 @@ bool SplashScreen::start()
     textures["arrowKeys"].loadFromFile("resources/ArrowKeys.png");
     textures["dolphin"].loadFromFile("resources/DolphinIdle.png");
     textures["spaceKey"].loadFromFile("resources/SpaceKey.png");
-    textures["rshiftKey"].loadFromFile("resources/RShiftKey.png");
+    textures["lshiftKey"].loadFromFile("resources/LShiftKey.png");
 
     sprites["wasd"] = std::make_shared<AniSprite>(textures["wasd"],sf::Vector2f(0.75f,0.75f),sf::Vector2f(moveInstPos,550),sf::Color::White);
     sprites["arrowKeys"] = std::make_shared<AniSprite>(textures["arrowKeys"],sf::Vector2f(1,1),sf::Vector2f(aimInstPos,550),sf::Color::White);
     sprites["spaceKey"] = std::make_shared<AniSprite>(textures["spaceKey"],sf::Vector2f(1,1),sf::Vector2f(shootInstPos,550),sf::Color::White);
-    sprites["rshiftKey"] = std::make_shared<AniSprite>(textures["rshiftKey"],sf::Vector2f(1,1),sf::Vector2f(shieldInstPos,550),sf::Color::White);
+    sprites["lshiftKey"] = std::make_shared<AniSprite>(textures["lshiftKey"],sf::Vector2f(1,1),sf::Vector2f(shieldInstPos,550),sf::Color::White);
     sprites["dolphin"] = std::make_shared<AniSprite>(textures["dolphin"],sf::Vector2f(11,11),sf::Vector2f(horizontalScreenSize/2 - 75,100),sf::Color::White);
 
     addToAnimGroup(_toWiggle,sprites["wasd"]);
     addToAnimGroup(_toWiggle,sprites["arrowKeys"]);
     addToAnimGroup(_toWiggle,sprites["spaceKey"]);
-    addToAnimGroup(_toWiggle,sprites["rshiftKey"]);
+    addToAnimGroup(_toWiggle,sprites["lshiftKey"]);
     addToAnimGroup(_toWiggle,sprites["dolphin"]);
     addToAnimGroup(_toWiggle,textMap["title"]);
     addToAnimGroup(_toWiggle,textMap["proceedInstruction1"]);
@@ -56,7 +56,7 @@ bool SplashScreen::start()
     addToAnimGroup(_toLerpBlueRed,sprites["wasd"]);
     addToAnimGroup(_toLerpBlueRed,sprites["arrowKeys"]);
     addToAnimGroup(_toLerpBlueRed,sprites["spaceKey"]);
-    addToAnimGroup(_toLerpBlueRed,sprites["rshiftKey"]);
+    addToAnimGroup(_toLerpBlueRed,sprites["lshiftKey"]);
     addToAnimGroup(_toLerpBlueRed,textMap["moveInstruction1"]);
     addToAnimGroup(_toLerpBlueRed,textMap["moveInstruction2"]);
     addToAnimGroup(_toLerpBlueRed,textMap["aimInstruction1"]);
