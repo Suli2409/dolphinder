@@ -2,6 +2,7 @@
 #define SPLASHSCREEN_H
 #include <SFML/Graphics.hpp>
 #include <map>
+#include <memory>
 #include "StateManager.h"
 #include "State.h"
 #include "MainMenu.h"
@@ -17,8 +18,14 @@ public:
     virtual void handleInputs(sf::Keyboard::Key key, bool state) override;
     virtual void render() override;
 private:
+    typedef std::map<std::string, std::shared_ptr<AniText>> TextMap;
+    typedef std::map<std::string, sf::Texture> TextureMap;
+    typedef std::map<std::string, std::shared_ptr<AniSprite>> SpriteMap;
+    typedef std::shared_ptr<Animatable> animatablePtr;
+    typedef std::vector<animatablePtr> animationGroup;
     template <typename T>
     void drawObjects(std::map<std::string,T>& map);
+    void addToAnimGroup(animationGroup group, animatablePtr target);
     sf::Font titleFont;
     TextMap textMap;
     TextureMap textures;
@@ -29,5 +36,8 @@ private:
     const float verticalScreenSize = 900.f;
     sf::View baseView{sf::Vector2f(horizontalScreenSize/2,verticalScreenSize/2),
         sf::Vector2f(horizontalScreenSize, verticalScreenSize)};
+    
+    animationGroup _toWiggle;
+    animationGroup _toLerpBlueRed;
 };
 #endif

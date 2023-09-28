@@ -30,7 +30,7 @@ public:
         setPosition(sf::Vector2f(position));
         setFillColor(color);
     }
-    void wiggle(float wiggleAmount, float speed, sf::Time dt)
+    virtual void wiggle(float wiggleAmount, float speed, sf::Time dt) override
     {
         auto angle = getRotation();
         speed = isClockwise ? speed : -speed;
@@ -43,7 +43,7 @@ public:
         rotate(speed * dt.asSeconds());
     }
 
-    void colourLerp(sf::Color colour1, sf::Color colour2, float speed, sf::Time dt)
+    virtual void colourLerp(sf::Color colour1, sf::Color colour2, float speed, sf::Time dt) override
     {
         colourTarget = isColour ? colour1 : colour2;
         auto colour = getFillColor();

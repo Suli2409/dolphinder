@@ -19,6 +19,9 @@ public:
     virtual void render() override;
 
 private:
+    typedef std::map<std::string, AniText> TextMap;
+    typedef std::map<std::string, sf::Texture> TextureMap;
+    typedef std::map<std::string, AniSprite> SpriteMap;
     template <typename T>
     void drawObjects(std::map<std::string,T>& map);
     sf::Font titleFont;

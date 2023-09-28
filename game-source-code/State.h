@@ -1,6 +1,7 @@
 #ifndef STATE_H
 #define STATE_H
 #include <SFML/Graphics.hpp>
+#include <memory>
 #include "StateManager.h"
 #include "AniSprite.h"
 #include "AniText.h"
@@ -8,9 +9,6 @@
 class State
 {
 public:
-    typedef std::map<std::string, AniText> TextMap;
-    typedef std::map<std::string, sf::Texture> TextureMap;
-    typedef std::map<std::string, AniSprite> SpriteMap;
     virtual bool start() = 0;
     virtual bool exit() = 0;
     virtual void handleEvents(sf::Event& event) = 0;
