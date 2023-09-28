@@ -13,6 +13,7 @@ public:
         Pirhana,
         Laser,
         Missile,
+        Oxygen,
     };
     GameObject(GameObject::Type type) : _objectType(type) {}
     GameObject::Type getType() { return _objectType; }

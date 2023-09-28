@@ -6,15 +6,18 @@
 #include "Entity.h"
 #include "Enemy.h"
 #include "Player.h"
+#include "Oxygen.h"
 
 class EntityHandler
 { 
 public:
     typedef std::shared_ptr<Enemy> enemyPtr;
     typedef std::shared_ptr<Player> playerPtr;
+    typedef std::shared_ptr<Oxygen> oxygenPtr;
     EntityHandler();
     bool addEnemy(enemyPtr entity);
     bool addPlayer(playerPtr currPlayer);
+    bool addOxygen(oxygenPtr oxygen);
     void update(sf::Time dt = sf::seconds(1.0f));
     void setBounds(sf::FloatRect currBounds);
     Player& getPlayer();
@@ -22,6 +25,7 @@ public:
     bool getAllEnemiesDead();
 private:
     std::list<enemyPtr> enemies;
+    std::list<oxygenPtr> _oxygens;
     std::shared_ptr<sf::FloatRect> _bounds = nullptr;
     playerPtr player = nullptr;
     std::shared_ptr<sf::Vector2f> _playerPos = std::make_shared<sf::Vector2f>(sf::Vector2f(0.f,0.f));
@@ -33,13 +37,18 @@ private:
     std::uniform_int_distribution<int> _distY;
     sf::Vector2f getRandomPosition();
     void spawnPirhana();
+    void spawnOxygen();
     sf::Clock _cooldownTimer;
     sf::Time _spawnCooldown = sf::seconds(1.0f);
+    sf::Clock _oxygenSpawnTimer;
+    sf::Time _oxygenSpawnCooldown = sf::seconds(5.0f);
     float _playerSafeRange = 500.f;
 
     int _maxPirhanas = 18;
     int _totalEnemies = 30;
     int _totalEnemiesSpawned = 0;
     int _enemyCount = 0;
+    int _maxOxygen = 2;
+    int _oxygenCount = 0;
 };
 #endif

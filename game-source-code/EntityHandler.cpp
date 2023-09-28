@@ -20,6 +20,13 @@ bool EntityHandler::addPlayer(playerPtr currPlayer)
     return true;
 }
 
+bool EntityHandler::addOxygen(oxygenPtr oxygen)
+{
+    _oxygens.push_back(std::move(oxygen));
+    _oxygens.back()->setBounds(*_bounds);
+    return true;
+}
+
 Player& EntityHandler::getPlayer()
 {   
     return *player;
@@ -85,6 +92,15 @@ void EntityHandler::spawnPirhana()
         _enemyCount++;
         _totalEnemiesSpawned++;
         _cooldownTimer.restart();
+    }
+}
+
+void EntityHandler::spawnOxygen()
+{
+        if(_oxygenCount < _maxOxygen && _oxygenSpawnTimer.getElapsedTime() > _oxygenSpawnCooldown){
+        addOxygen(std::make_unique<Oxygen>(Oxygen(getRandomPosition().x, *_bounds)));
+        _oxygenCount++;
+        _oxygenSpawnTimer.restart();
     }
 }
 
