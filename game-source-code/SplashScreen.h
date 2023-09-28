@@ -25,7 +25,9 @@ private:
     SpriteMap sprites;
     StateManager* sm = StateManager::get();
 
-    sf::View baseView{sf::Vector2f(800.f,450.f),
-        sf::Vector2f(1600.f, 900.f)};
+    const float horizontalScreenSize = 1600.f;
+    const float verticalScreenSize = 900.f;
+    sf::View baseView{sf::Vector2f(horizontalScreenSize/2,verticalScreenSize/2),
+        sf::Vector2f(horizontalScreenSize, verticalScreenSize)};
 };
 #endif
