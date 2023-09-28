@@ -46,12 +46,12 @@ void Enemy::update(sf::Time dt)
             return dead; 
         }
         ), _missiles.end());
-    checkBounds();
-    wrapAround();
     if(!_isDying){
         move(handleMovement(dt));
         fireMissile();
     }
+    checkBounds();
+    wrapAround();
 
     for(auto iter : _missiles){
         iter->update(dt);

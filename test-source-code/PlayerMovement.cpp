@@ -1,6 +1,5 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
-#include <SFML/Graphics.hpp>
 #include "Player.h"
 
 TEST_CASE("Testing the player's cardinal movement per keyboard input")
