@@ -94,9 +94,12 @@ void Enemy::move(const sf::Vector2f &movement)
 }
 
 void Enemy::wrapAround()
-{
-    if(abs(pirhana->getPosition().x) > _bounds->width/2){
-        move(sf::Vector2f((pirhana->getPosition().x)*-2,0.f));
+{   
+    if(_gameObjects.front()->getPosition().x > _bounds->width/2.f){
+        move(sf::Vector2f(-_bounds->width,0.f));
+    }
+    if(_gameObjects.front()->getPosition().x < -_bounds->width/2.f){
+        move(sf::Vector2f(_bounds->width,0.f));
     }
 }
 

@@ -204,8 +204,11 @@ std::vector<Entity::gameObjPtr>& Player::getObjects()
 
 void Player::wrapAround()
 {
-    if(abs(player->getPosition().x) > _bounds->width/2){
-        move(sf::Vector2f((player->getPosition().x)*-2,0.f));
+    if(_gameObjects.front()->getPosition().x > _bounds->width/2.f){
+        move(sf::Vector2f(-_bounds->width,0.f));
+    }
+    if(_gameObjects.front()->getPosition().x < -_bounds->width/2.f){
+        move(sf::Vector2f(_bounds->width,0.f));
     }
 }
 

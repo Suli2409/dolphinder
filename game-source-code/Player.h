@@ -45,7 +45,7 @@ private:
     bool _shieldActive = false;
     int _shieldCount = 3;
     sf::Clock _shieldTimer;
-    sf::Time _shieldLifespan = sf::seconds(5.f);
+    sf::Time _shieldLifespan = sf::seconds(500.f);
 
     gameObjPtr player = std::make_shared<GameObject>(GameObject(GameObject::Type::Dolphin));
     gameObjPtr gun = std::make_shared<GameObject>(GameObject(GameObject::Type::Gun));
