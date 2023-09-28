@@ -40,6 +40,29 @@ bool SplashScreen::start()
     addToAnimGroup(_toWiggle,sprites["spaceKey"]);
     addToAnimGroup(_toWiggle,sprites["rshiftKey"]);
     addToAnimGroup(_toWiggle,sprites["dolphin"]);
+    addToAnimGroup(_toWiggle,textMap["title"]);
+    addToAnimGroup(_toWiggle,textMap["proceedInstruction1"]);
+    addToAnimGroup(_toWiggle,textMap["moveInstruction1"]);
+    addToAnimGroup(_toWiggle,textMap["moveInstruction2"]);
+    addToAnimGroup(_toWiggle,textMap["aimInstruction1"]);
+    addToAnimGroup(_toWiggle,textMap["aimInstruction2"]);
+    addToAnimGroup(_toWiggle,textMap["shootInstruction1"]);
+    addToAnimGroup(_toWiggle,textMap["shootInstruction2"]);
+    addToAnimGroup(_toWiggle,textMap["shieldInstruction1"]);
+    addToAnimGroup(_toWiggle,textMap["shieldInstruction2"]);
+
+    addToAnimGroup(_toLerpBlueRed,sprites["wasd"]);
+    addToAnimGroup(_toLerpBlueRed,sprites["arrowKeys"]);
+    addToAnimGroup(_toLerpBlueRed,sprites["spaceKey"]);
+    addToAnimGroup(_toLerpBlueRed,sprites["rshiftKey"]);
+    addToAnimGroup(_toLerpBlueRed,textMap["moveInstruction1"]);
+    addToAnimGroup(_toLerpBlueRed,textMap["moveInstruction2"]);
+    addToAnimGroup(_toLerpBlueRed,textMap["aimInstruction1"]);
+    addToAnimGroup(_toLerpBlueRed,textMap["aimInstruction2"]);
+    addToAnimGroup(_toLerpBlueRed,textMap["shootInstruction1"]);
+    addToAnimGroup(_toLerpBlueRed,textMap["shootInstruction2"]);
+    addToAnimGroup(_toLerpBlueRed,textMap["shieldInstruction1"]);
+    addToAnimGroup(_toLerpBlueRed,textMap["shieldInstruction2"]);
     return true;
 }
 
@@ -70,7 +93,9 @@ void SplashScreen::render()
 }
 
 void SplashScreen::update(sf::Time dt)
-{
+{   
+    for(auto iter : _toWiggle){ iter->wiggle(1.f,2.f,dt);};
+    for(auto iter : _toLerpBlueRed){ iter->colourLerp(sf::Color::Blue,sf::Color::Red,5.f,dt);};
     textMap["proceedInstruction1"]->colourLerp(sf::Color::Black,sf::Color(86,176,255),5.f,dt);
 }
 
@@ -82,7 +107,7 @@ void SplashScreen::drawObjects(std::map<std::string, T>& map)
     
 }
 
-void SplashScreen::addToAnimGroup(animationGroup group, animatablePtr target)
+void SplashScreen::addToAnimGroup(animationGroup& group, animatablePtr target)
 {
     group.push_back(target);
 }

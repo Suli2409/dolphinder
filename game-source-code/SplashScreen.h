@@ -25,7 +25,7 @@ private:
     typedef std::vector<animatablePtr> animationGroup;
     template <typename T>
     void drawObjects(std::map<std::string,T>& map);
-    void addToAnimGroup(animationGroup group, animatablePtr target);
+    void addToAnimGroup(animationGroup& group, animatablePtr target);
     sf::Font titleFont;
     TextMap textMap;
     TextureMap textures;
