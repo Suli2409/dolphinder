@@ -31,6 +31,7 @@ public:
     int getShieldCount();
     float getShieldRemaining();
     void activateShield();
+    void refillOxygen();
 
 private:
     sf::Vector2f handleMovement(sf::Time dt);
@@ -71,6 +72,10 @@ private:
     sf::Clock _cooldownTimer;
     const sf::Time _laserCooldown = sf::seconds(0.2f);
     const float _laserSpeed = 2000.f;
+
+    const float _fallingSpeed = 10.f;
+    const float _oxygenDepletion = 5.f;
+    float _oxygenLevel = 100.f;
 };
 
 #endif

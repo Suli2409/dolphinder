@@ -69,6 +69,13 @@ void EntityHandler::update(sf::Time dt)
         }
     }
 
+    for(auto oxyIter : _oxygens)
+    {
+        oxyIter->update(dt);
+        if(oxyIter->checkCollision(player->getHitbox()))
+            player->refillOxygen();
+    }
+
     spawnPirhana();
     spawnOxygen();
     removeDeadEntities();

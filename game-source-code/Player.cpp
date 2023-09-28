@@ -65,6 +65,12 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
 {
     _velocity *= movementDamping;
 
+    if(_oxygenLevel <= 0.f){
+        _velocity = sf::Vector2(0.f,10.f);
+        auto movement = _velocity * _fallingSpeed * dt.asSeconds();
+        return movement;
+    }
+
     auto moveFactor = 1.0f;
 
     if((movingUp || movingDown) && (movingRight || movingLeft)){
@@ -80,6 +86,9 @@ sf::Vector2f Player::handleMovement(sf::Time dt)
     if (movingLeft)
         _velocity.x -= moveFactor;
 
+    if(movingUp || movingDown || movingLeft || movingRight){
+        _oxygenLevel -= _oxygenDepletion * dt.asSeconds(); 
+    }
     alignPlayer();
 
     auto movement = _velocity * movementSpeed * dt.asSeconds();
@@ -224,4 +233,9 @@ float Player::getShieldRemaining()
         return timeRatio;
     }
     return 1.f;
+}
+
+void Player::refillOxygen()
+{
+    _oxygenLevel = 100.f;
 }
