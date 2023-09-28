@@ -43,7 +43,7 @@ private:
     bool _shieldActive = false;
     int _shieldCount = 3;
     sf::Clock _shieldTimer;
-    sf::Time _shieldLifespan = sf::seconds(500.f);
+    const sf::Time _shieldLifespan = sf::seconds(5.f);
 
     gameObjPtr player = std::make_shared<GameObject>(GameObject(GameObject::Type::Dolphin));
     gameObjPtr gun = std::make_shared<GameObject>(GameObject(GameObject::Type::Gun));
@@ -63,13 +63,13 @@ private:
     float movementDamping;
     float verticalSpeedRatio;
 
-    sf::Vector2f _hitboxSize{50.f,11.f};
-    sf::Vector2f _hitboxOffset{18.f,2.f};
-    sf::Vector2f _playerDimensions{64.f,25.f};
+    const sf::Vector2f _hitboxSize{50.f,11.f};
+    const sf::Vector2f _hitboxOffset{18.f,2.f};
+    const sf::Vector2f _playerDimensions{64.f,25.f};
 
     sf::Clock _cooldownTimer;
-    sf::Time _laserCooldown = sf::seconds(0.2f);
-    float _laserSpeed = 2000.f;
+    const sf::Time _laserCooldown = sf::seconds(0.2f);
+    const float _laserSpeed = 2000.f;
 };
 
 #endif

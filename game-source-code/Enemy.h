@@ -17,19 +17,19 @@ public:
     void setPlayerLocation(std::shared_ptr<sf::Vector2f> playerPos);
 private:
     gameObjPtr pirhana = std::make_shared<GameObject>(GameObject(GameObject::Type::Pirhana));
-    sf::Vector2f _dimensions{64.f,25.f};
+    const sf::Vector2f _dimensions{64.f,25.f};
     void checkBounds();
     sf::Vector2f directionToPlayer();
     void alignEnemy();
     void fireMissile();
 
+    const sf::Time _missileCooldown = sf::seconds(2.f);
+    const float _missileSpeed = 200.f;
+    const float _missileLifetime = 4.f;
+    const sf::Vector2f _missileDimensions{5.f,5.f};
     std::list<missilePtr> _missiles;
     std::vector<gameObjPtr> _gameObjectsMissiles;
     sf::Clock _cooldownTimer;
-    sf::Time _missileCooldown = sf::seconds(2.f);
-    float _missileSpeed = 200.f;
-    float _missileLifetime = 4.f;
-    sf::Vector2f _missileDimensions{5.f,5.f};
     std::shared_ptr<sf::Vector2f> _playerPos;
     bool _hasProjectiles = false;
 
