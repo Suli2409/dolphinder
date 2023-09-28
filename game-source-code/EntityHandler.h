@@ -25,7 +25,7 @@ public:
     std::list<entityPtr> getEntities();
     bool getAllEnemiesDead();
 private:
-    std::list<enemyPtr> enemies;
+    std::list<enemyPtr> _enemies;
     std::list<oxygenPtr> _oxygens;
     std::shared_ptr<sf::FloatRect> _bounds = nullptr;
     playerPtr player = nullptr;

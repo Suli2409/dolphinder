@@ -32,6 +32,7 @@ public:
     float getShieldRemaining();
     void activateShield();
     void refillOxygen();
+    float getOxygenRemaining();
 
 private:
     sf::Vector2f handleMovement(sf::Time dt);
@@ -75,7 +76,8 @@ private:
 
     const float _fallingSpeed = 10.f;
     const float _oxygenDepletion = 5.f;
-    float _oxygenLevel = 100.f;
+    const float _maxOxygenLevel = 100.f;
+    float _oxygenLevel = _maxOxygenLevel;
 };
 
 #endif

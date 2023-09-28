@@ -184,6 +184,9 @@ void Player::checkBounds(){
         move(sf::Vector2f(0.f,(_bounds->top + boundsOffset) - playerBounds.top));
     }
      else if(player->getPosition().y >= (_bounds->top + boundSize - boundsOffset)){
+        if(_oxygenLevel <= 0.f){
+            killEntity();
+        }
         _velocity = sf::Vector2f(_velocity.x,-_velocity.y);
         move(sf::Vector2f(0.f,((_bounds->top + boundSize - boundsOffset) - (playerBounds.top + boundsOffset))));
     }
@@ -237,5 +240,10 @@ float Player::getShieldRemaining()
 
 void Player::refillOxygen()
 {
-    _oxygenLevel = 100.f;
+    _oxygenLevel = _maxOxygenLevel;
+}
+
+float Player::getOxygenRemaining()
+{
+    return _oxygenLevel/_maxOxygenLevel;
 }

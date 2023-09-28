@@ -76,7 +76,9 @@ private:
     std::vector<AniSprite> _shieldIcons;
     sf::Font titleFont;
     sf::Texture _shieldTexture;
-
+    sf::RectangleShape _oxygenIndicator;
+    sf::RectangleShape _oxygenIndicatorBorder;
+    
     bool gameOver = false;
     const float _gameOverRotation = 30.f;
     const float _gameOverMaxZoom = 500.f;

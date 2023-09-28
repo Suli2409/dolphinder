@@ -7,9 +7,9 @@ EntityHandler::EntityHandler()
 
 bool EntityHandler::addEnemy(enemyPtr entity)
 {
-    enemies.push_back(std::move(entity));
-    enemies.back()->setBounds(*_bounds);
-    enemies.back()->setPlayerLocation(_playerPos);
+    _enemies.push_back(std::move(entity));
+    _enemies.back()->setBounds(*_bounds);
+    _enemies.back()->setPlayerLocation(_playerPos);
     return true;
 }
 
@@ -35,7 +35,7 @@ Player& EntityHandler::getPlayer()
 std::list<EntityHandler::entityPtr> EntityHandler::getEntities()
 {
     auto entityList = std::list<entityPtr>();
-    entityList.insert(entityList.end(), enemies.begin(), enemies.end());
+    entityList.insert(entityList.end(), _enemies.begin(), _enemies.end());
     entityList.insert(entityList.end(), _oxygens.begin(), _oxygens.end());
     return entityList;
 }
@@ -52,7 +52,7 @@ void EntityHandler::update(sf::Time dt)
     player->update(dt);
     _playerPos->x = player->getPos().x;
     _playerPos->y = player->getPos().y;
-    for (auto enemyIter : enemies)
+    for (auto enemyIter : _enemies)
     {
         enemyIter->update(dt);
         if(enemyIter->checkCollision(player->getHitbox()))
@@ -72,8 +72,10 @@ void EntityHandler::update(sf::Time dt)
     for(auto oxyIter : _oxygens)
     {
         oxyIter->update(dt);
-        if(oxyIter->checkCollision(player->getHitbox()))
+        if(oxyIter->checkCollision(player->getHitbox())){
             player->refillOxygen();
+            oxyIter->killEntity();
+        }
     }
 
     spawnPirhana();
@@ -83,7 +85,7 @@ void EntityHandler::update(sf::Time dt)
 
 void EntityHandler::removeDeadEntities()
 {
-    enemies.erase(std::remove_if(enemies.begin(),enemies.end(),
+    _enemies.erase(std::remove_if(_enemies.begin(),_enemies.end(),
         //check if Entity is dead
         [](enemyPtr ent)
         {
@@ -93,7 +95,19 @@ void EntityHandler::removeDeadEntities()
             }
             return dead; 
         }
-        ), enemies.end());
+        ), _enemies.end());
+
+    _oxygens.erase(std::remove_if(_oxygens.begin(),_oxygens.end(),
+        //check if Entity is dead
+        [](oxygenPtr ent)
+        {
+            auto dead = !(ent->getAlive());
+            if(dead){
+                ent.reset();
+            }
+            return dead; 
+        }
+        ), _oxygens.end());
 }
 
 void EntityHandler::spawnPirhana()

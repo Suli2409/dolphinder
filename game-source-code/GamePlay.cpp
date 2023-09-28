@@ -108,6 +108,9 @@ void GamePlay::renderHUD()
     for(auto shieldIcon = 0; shieldIcon < eh.getPlayer().getShieldCount();shieldIcon++){
         sm->context.window->draw(_shieldIcons[shieldIcon]);
     }
+    _oxygenIndicator.setScale(eh.getPlayer().getOxygenRemaining(),1.f);
+    sm->context.window->draw(_oxygenIndicator);
+    sm->context.window->draw(_oxygenIndicatorBorder);
 }
 
 void GamePlay::renderMiniMap()
@@ -220,10 +223,23 @@ void GamePlay::buildHud()
     hudBackground.setOutlineThickness(borderSize);
     hudBackground.setOutlineColor(sf::Color::Blue);
 
+    auto oxygenSize = 30.f;
+    _oxygenIndicator.setSize(sf::Vector2f((hudView.getSize().x / 4.f) - (borderSize * 4.f) ,oxygenSize));
+    _oxygenIndicator.setOrigin(0,_oxygenIndicator.getGlobalBounds().getSize().y/2);
+    _oxygenIndicator.setPosition(borderSize * 2.5f, hudView.getSize().y * (1.f - _gameViewRatio) * 0.2f);
+    _oxygenIndicator.setFillColor(sf::Color::Cyan);
+
+    _oxygenIndicatorBorder.setSize(sf::Vector2f((hudView.getSize().x / 4.f) - (borderSize * 4.f) ,oxygenSize));
+    _oxygenIndicatorBorder.setOrigin(0,_oxygenIndicatorBorder.getGlobalBounds().getSize().y/2);
+    _oxygenIndicatorBorder.setPosition(borderSize * 2.5f, hudView.getSize().y * (1.f - _gameViewRatio) * 0.2f);
+    _oxygenIndicatorBorder.setOutlineThickness(borderSize);
+    _oxygenIndicatorBorder.setOutlineColor(sf::Color::White);
+    _oxygenIndicatorBorder.setFillColor(sf::Color::Transparent);
+
     _shieldTexture.loadFromFile("resources/Bubble.png");
-    _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(110,hudView.getSize().y * (1.f - _gameViewRatio) / 2.f),sf::Color::White));
-    _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(200,hudView.getSize().y * (1.f - _gameViewRatio) / 2.f),sf::Color::White));
-    _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(290,hudView.getSize().y * (1.f - _gameViewRatio) / 2.f),sf::Color::White));
+    _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(110,hudView.getSize().y * (1.f - _gameViewRatio) * 5/8.f),sf::Color::White));
+    _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(200,hudView.getSize().y * (1.f - _gameViewRatio) * 5/8.f),sf::Color::White));
+    _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(290,hudView.getSize().y * (1.f - _gameViewRatio) * 5/8.f),sf::Color::White));
     titleFont.loadFromFile("resources/RobotInvaders.ttf");
     gameOverText = AniText("PRESS ENTER TO RETURN",titleFont,60,sf::Vector2i(800,hudView.getSize().y-100), sf::Color::White);
 }
