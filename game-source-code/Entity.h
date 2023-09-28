@@ -11,11 +11,10 @@ public:
     typedef std::shared_ptr<GameObject> gameObjPtr;
 
     virtual ~Entity(){};
-
     virtual void update(sf::Time dt) = 0;
     virtual sf::FloatRect getHitbox() const;
     virtual bool checkCollision(sf::FloatRect targetHitbox);
-    virtual std::vector<gameObjPtr>& getObjects() { return _gameObjects; }
+    virtual std::vector<gameObjPtr>& getObjects();
     virtual void killEntity();
 
     void setBounds(sf::FloatRect& currBounds);

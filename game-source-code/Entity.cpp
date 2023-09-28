@@ -10,6 +10,11 @@ bool Entity::checkCollision(sf::FloatRect targetHitbox)
     return targetHitbox.intersects(_hitbox.getGlobalBounds());
 }
 
+std::vector<Entity::gameObjPtr>& Entity::getObjects()
+{
+     return _gameObjects; 
+}
+
 void Entity::wrapAround()
 {
     if(_gameObjects.front()->getPosition().x > _bounds->width/2.f){
