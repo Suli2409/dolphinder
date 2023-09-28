@@ -1,5 +1,5 @@
 #include "EntityHandler.h"
-
+//TODO: Make a combined entityPtr list for generalised death handling/rendering
 EntityHandler::EntityHandler()
 {
     _randomNumGen = std::mt19937(_seed());

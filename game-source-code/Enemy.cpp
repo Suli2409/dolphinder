@@ -1,5 +1,5 @@
 #include "Enemy.h"
-
+//TODO: Separate class into different enemy types
 Enemy::Enemy(sf::Vector2f position)
 {
     _gameObjects.push_back(pirhana);

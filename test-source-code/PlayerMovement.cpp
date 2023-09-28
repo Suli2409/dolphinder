@@ -72,5 +72,3 @@ TEST_CASE("Player diagonal movement scales with speed")
     CHECK(doctest::Approx(player.getPos().x) == 10.f / sqrt(2));
     CHECK(doctest::Approx(player.getPos().y) == 10.f / sqrt(2));
 }
-
-//TODO: Boundary Collision testing

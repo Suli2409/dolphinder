@@ -173,7 +173,6 @@ sf::FloatRect Player::getHitbox() const
     return _hitbox.getGlobalBounds();
 }
 
-//TODO: World wrap-around for left and right boundaries
 void Player::checkBounds(){
     auto playerBounds = _hitbox.getGlobalBounds();
     auto boundsOffset = playerBounds.getSize().y/2;

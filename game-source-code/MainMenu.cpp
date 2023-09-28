@@ -2,7 +2,6 @@
 
 bool MainMenu::start()
 {
-    //TODO: Make coordinates relative to view, instead of absolute
     titleFont.loadFromFile("resources/RobotInvaders.ttf");
     textMap["title"] = AniText("DOLPHIN-DER",titleFont,180,sf::Vector2i(800,120),sf::Color::White);
     textMap["title"].setOutlineThickness(8.f);
