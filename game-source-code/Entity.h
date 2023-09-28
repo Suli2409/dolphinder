@@ -2,6 +2,7 @@
 #define ENTITY_H
 #include <SFML/Graphics.hpp>
 #include <vector>
+#include <float.h>
 #include <memory>
 #include "GameObject.h"
 
@@ -27,7 +28,7 @@ protected:
     std::vector<gameObjPtr> _gameObjects;
     sf::RectangleShape _hitbox;
     sf::Vector2f _velocity;
-    sf::FloatRect* _bounds = nullptr;
+    std::shared_ptr<sf::FloatRect> _bounds =  std::make_shared<sf::FloatRect>(sf::FloatRect{-FLT_MAX/2,-FLT_MAX/2,FLT_MAX,FLT_MAX});
     bool _isDying = false;
     
 private:

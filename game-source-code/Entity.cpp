@@ -43,5 +43,5 @@ bool Entity::getAlive()
 
 void Entity::setBounds(sf::FloatRect& currBounds)
 {
-     _bounds = &currBounds; 
+     _bounds = std::make_shared<sf::FloatRect>(sf::FloatRect(currBounds));
 }

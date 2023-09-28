@@ -1,5 +1,4 @@
 #include "Player.h"
-#include <math.h>
 
 Player::Player(float speed, float damping, float size, float verticalRatio, sf::Vector2f origin) : movementSpeed{speed}, movementDamping{damping}, verticalSpeedRatio{verticalRatio}
 {

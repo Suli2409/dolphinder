@@ -3,6 +3,7 @@
 #include <SFML/Graphics.hpp>
 #include <memory>
 #include <list>
+#include <math.h>
 #include "Entity.h"
 #include "Laser.h"
 
