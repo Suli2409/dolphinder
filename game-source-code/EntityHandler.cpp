@@ -32,9 +32,12 @@ Player& EntityHandler::getPlayer()
     return *player;
 }
 
-std::list<EntityHandler::enemyPtr>& EntityHandler::getEntities()
+std::list<EntityHandler::entityPtr> EntityHandler::getEntities()
 {
-    return enemies;
+    auto entityList = std::list<entityPtr>();
+    entityList.insert(entityList.end(), enemies.begin(), enemies.end());
+    entityList.insert(entityList.end(), _oxygens.begin(), _oxygens.end());
+    return entityList;
 }
 
 void EntityHandler::setBounds(sf::FloatRect currBounds)
@@ -67,6 +70,7 @@ void EntityHandler::update(sf::Time dt)
     }
 
     spawnPirhana();
+    spawnOxygen();
     removeDeadEntities();
 }
 

@@ -14,6 +14,7 @@ public:
     typedef std::shared_ptr<Enemy> enemyPtr;
     typedef std::shared_ptr<Player> playerPtr;
     typedef std::shared_ptr<Oxygen> oxygenPtr;
+    typedef std::shared_ptr<Entity> entityPtr;
     EntityHandler();
     bool addEnemy(enemyPtr entity);
     bool addPlayer(playerPtr currPlayer);
@@ -21,7 +22,7 @@ public:
     void update(sf::Time dt = sf::seconds(1.0f));
     void setBounds(sf::FloatRect currBounds);
     Player& getPlayer();
-    std::list<enemyPtr>& getEntities();
+    std::list<entityPtr> getEntities();
     bool getAllEnemiesDead();
 private:
     std::list<enemyPtr> enemies;
