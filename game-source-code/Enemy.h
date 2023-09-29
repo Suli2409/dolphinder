@@ -18,7 +18,6 @@ protected:
     gameObjPtr _enemy;
     std::list<entityPtr> _childrenEntities;
     std::vector<gameObjPtr> _allGameObjects;
-    sf::Vector2f _dimensions{64.f,25.f};
 
     sf::Vector2f directionToPlayer();
     void checkBounds();

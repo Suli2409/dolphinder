@@ -1,10 +1,10 @@
 #include "doctest.h"
-#include "Enemy.h"
+#include "Pirhana.h"
 
-TEST_CASE("Enemy moves toward player lcoation")
+TEST_CASE("Pirhana moves toward player lcoation")
 {
     auto dt = 0.1f;
-    auto enemy = Enemy{};
+    auto enemy = Pirhana{};
     auto mockPlayerLocation = std::make_shared<sf::Vector2f>(sf::Vector2f(100,100));
     enemy.setPlayerLocation(mockPlayerLocation);
     auto enemyInitialPos = enemy.getObjects()[0]->getPosition();
@@ -14,11 +14,11 @@ TEST_CASE("Enemy moves toward player lcoation")
     CHECK(abs(enemyFinalPos.y - mockPlayerLocation->y) < abs(enemyInitialPos.y - mockPlayerLocation->y));
 }
 
-TEST_CASE("Enemy wraps around")
+TEST_CASE("Pirhana wraps around")
 {
     auto dt = 0.1f;
     auto enemyStartPos = sf::Vector2f(99,50);
-    auto enemy = Enemy{};
+    auto enemy = Pirhana{};
     auto mockBounds = sf::FloatRect(0,0,100,100);
     enemy.setBounds(mockBounds);
     auto mockPlayerLocation = std::make_shared<sf::Vector2f>(sf::Vector2f(300,300));
@@ -29,11 +29,11 @@ TEST_CASE("Enemy wraps around")
     CHECK(enemyFinalPos.x - mockBounds.left < enemyFinalPos.x - mockBounds.left+mockBounds.width);
 }
 
-TEST_CASE("Enemy cannot go higher than top bounds")
+TEST_CASE("Pirhana cannot go higher than top bounds")
 {
     auto dt = 0.1f;
     auto enemyStartPos = sf::Vector2f(50,1);
-    auto enemy = Enemy{};
+    auto enemy = Pirhana{};
     auto mockBounds = sf::FloatRect(0,0,100,100);
     enemy.setBounds(mockBounds);
     auto mockPlayerLocation = std::make_shared<sf::Vector2f>(sf::Vector2f(50,-100));
@@ -43,11 +43,11 @@ TEST_CASE("Enemy cannot go higher than top bounds")
     CHECK(enemyFinalPos.y > mockBounds.top);
 }
 
-TEST_CASE("Enemy cannot go lower than bottom bounds")
+TEST_CASE("Pirhana cannot go lower than bottom bounds")
 {
     auto dt = 0.1f;
     auto enemyStartPos = sf::Vector2f(50,99);
-    auto enemy = Enemy{};
+    auto enemy = Pirhana{};
     auto mockBounds = sf::FloatRect(0,0,100,100);
     enemy.setBounds(mockBounds);
     auto mockPlayerLocation = std::make_shared<sf::Vector2f>(sf::Vector2f(50,200));
