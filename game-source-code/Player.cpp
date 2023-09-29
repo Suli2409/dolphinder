@@ -37,13 +37,15 @@ void Player::update(sf::Time dt)
         }
         ), lasers.end());
 
-    if(_bounds != nullptr)
+    if(_bounds != nullptr){
         checkBounds();
         wrapAround();
-    if(getAlive())
+    }
+    if(getAlive()){
         move(handleMovement(dt));
         handleAiming();
         spawnLaser();
+    }
     
     for(auto iter : lasers)
     {

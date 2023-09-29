@@ -25,6 +25,12 @@ void Enemy::move(const sf::Vector2f &movement)
 
 std::vector<Entity::gameObjPtr>& Enemy::getObjects()
 {
+    _allGameObjects = _gameObjects;
+    for(auto child : _childrenEntities){
+        for(auto objIter : child->getObjects()){
+            _allGameObjects.push_back(objIter);
+        }
+    }
     return _allGameObjects;
 }
 
