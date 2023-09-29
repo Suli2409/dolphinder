@@ -4,7 +4,7 @@
 #include <memory>
 #include <random>
 #include "Entity.h"
-#include "Enemy.h"
+#include "Pirhana.h"
 #include "Player.h"
 #include "Oxygen.h"
 

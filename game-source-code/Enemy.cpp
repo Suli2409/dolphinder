@@ -1,73 +1,13 @@
 #include "Enemy.h"
 //TODO: Separate class into different enemy types
-Enemy::Enemy(sf::Vector2f position)
-{
-    _gameObjects.push_back(pirhana);
-    pirhana->setScale(_dimensions);
-    pirhana->setOrigin(pirhana->getScale()/2.f);
-    pirhana->setPosition(position);
-    pirhana->setScale(-size,size);
-
-    _hitbox.setFillColor(sf::Color::Red);
-    _hitbox.setSize(_dimensions/2.f);
-    _hitbox.setOrigin(_hitbox.getSize().x/2,_hitbox.getSize().y/2);
-    _hitbox.setPosition(pirhana->getPosition());
-}
-
-sf::Vector2f Enemy::handleMovement(sf::Time dt)
-{   
-    //Move towards player
-    _velocity = directionToPlayer();
-
-    alignEnemy();
-    auto movement = _velocity * movementSpeed * dt.asSeconds();
-    return movement;
-}
-
-void Enemy::alignEnemy()
-{
-    pirhana->setRotation(atan2(_velocity.y,_velocity.x) * 180 / M_PI);
-    if(pirhana->getRotation() > 90 && pirhana->getRotation() < 270){
-        pirhana->setScale((pirhana->getScale().x),abs(pirhana->getScale().y)* -1);
-    }else{
-        pirhana->setScale((pirhana->getScale().x),abs(pirhana->getScale().y));
-    }
-}
-
-void Enemy::update(sf::Time dt)
-{
-    _missiles.erase(std::remove_if(_missiles.begin(),_missiles.end(),
-        [](missilePtr missile)
-        {
-            auto dead = !(missile->getAlive());
-            if(dead){
-                missile.reset();
-            }
-            return dead; 
-        }
-        ), _missiles.end());
-    if(!_isDying){
-        move(handleMovement(dt));
-        fireMissile();
-    }
-    checkBounds();
-    wrapAround();
-
-    for(auto iter : _missiles){
-        iter->update(dt);
-    }
-
-    if(_isDying && _missiles.size() == 0){
-        setDead();
-    }
-}
+Enemy::Enemy(){}
 
 void Enemy::checkBounds(){
     auto entityBounds = _hitbox.getGlobalBounds();
     auto boundsOffset = entityBounds.getSize().y*2.f;
     auto boundSize = _bounds->height;
     auto entityHeight = entityBounds.height;
-    if(pirhana->getPosition().y <= (_bounds->top + boundsOffset)){
+    if(_enemy->getPosition().y <= (_bounds->top + boundsOffset)){
         _velocity = sf::Vector2f(_velocity.x,-_velocity.y);
         move(sf::Vector2f(0.f,(_bounds->top + boundsOffset) - entityBounds.top));
     }
@@ -79,27 +19,13 @@ void Enemy::checkBounds(){
 
 void Enemy::move(const sf::Vector2f &movement)
 {
-    pirhana->move(movement);
+    _enemy->move(movement);
     _hitbox.move(movement);
 }
 
 std::vector<Entity::gameObjPtr>& Enemy::getObjects()
 {
-    _gameObjectsMissiles = _gameObjects;
-    for(auto missileIter : _missiles){
-        _gameObjectsMissiles.push_back(missileIter->getObjects().back());
-    }
-    return _gameObjectsMissiles;
-}
-
-void Enemy::fireMissile()
-{   
-    auto missileDirection = directionToPlayer();
-    if(_cooldownTimer.getElapsedTime() >= _missileCooldown){
-    _missiles.push_back(std::make_shared<Laser>(Laser(missileDirection * _missileSpeed, pirhana->getPosition(), GameObject::Type::Missile, _missileLifetime, _missileDimensions)));
-    _missiles.back()->setBounds(*_bounds);
-    _cooldownTimer.restart();
-    }
+    return _allGameObjects;
 }
 
 void Enemy::setPlayerLocation(std::shared_ptr<sf::Vector2f> playerPos)
@@ -107,15 +33,15 @@ void Enemy::setPlayerLocation(std::shared_ptr<sf::Vector2f> playerPos)
     _playerPos = playerPos;
 }
 
-std::list<Enemy::missilePtr> Enemy::getProjectiles()
+std::list<Enemy::entityPtr> Enemy::getChildren()
 {
-    return _missiles;
+    return _childrenEntities;
 }
 
 sf::Vector2f Enemy::directionToPlayer()
 {
     auto directionX = 0.f;
-    auto currPosition = pirhana->getPosition();
+    auto currPosition = _enemy->getPosition();
     if(currPosition.x - _playerPos->x > _bounds->width/2)
         directionX = _playerPos->x + _bounds->width - currPosition.x;
     else if(_playerPos->x - currPosition.x > _bounds->width /2)
@@ -136,7 +62,7 @@ void Enemy::killEntity()
     for(auto iter : _gameObjects){
         iter->scale(0.f,0.f);
     }
-    if(_missiles.size() == 0){
+    if(_childrenEntities.size() == 0){
         setDead();
     }
 }

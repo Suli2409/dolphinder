@@ -63,7 +63,7 @@ void EntityHandler::update(sf::Time dt)
                 _enemyCount--;
             }
         }
-        for(auto enemyProjectileIter : enemyIter->getProjectiles()){
+        for(auto enemyProjectileIter : enemyIter->getChildren()){
             if(enemyProjectileIter->checkCollision(player->getHitbox()))
                 player->killEntity();
         }
@@ -113,7 +113,7 @@ void EntityHandler::removeDeadEntities()
 void EntityHandler::spawnPirhana()
 {
     if(_enemyCount < _maxPirhanas && _cooldownTimer.getElapsedTime() > _spawnCooldown && _totalEnemiesSpawned < _totalEnemies){
-        addEnemy(std::make_unique<Enemy>(Enemy(getRandomPosition())));
+        addEnemy(std::make_unique<Pirhana>(Pirhana(getRandomPosition())));
         _enemyCount++;
         _totalEnemiesSpawned++;
         _cooldownTimer.restart();

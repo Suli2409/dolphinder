@@ -10,6 +10,7 @@ class Entity
 {
 public:
     typedef std::shared_ptr<GameObject> gameObjPtr;
+    typedef std::shared_ptr<Entity> entityPtr;
 
     virtual ~Entity(){};
     virtual void update(sf::Time dt) = 0;
