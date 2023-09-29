@@ -21,7 +21,6 @@ private:
     const float _missileLifetime = 4.f;
     const sf::Vector2f _missileDimensions{5.f,5.f};
     sf::Clock _cooldownTimer;
-    bool _hasProjectiles = false;
 
     virtual void move(const sf::Vector2f &movement) override;
     float size = 2.5f;
