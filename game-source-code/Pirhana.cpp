@@ -4,7 +4,6 @@ Pirhana::Pirhana(sf::Vector2f position)
 {   
     _enemy = std::make_shared<GameObject>(GameObject(GameObject::Type::Pirhana));
     _gameObjects.push_back(_enemy);
-    _allGameObjects.push_back(_enemy);
     _enemy->setScale(_dimensions);
     _enemy->setOrigin(_enemy->getScale()/2.f);
     _enemy->setPosition(position);
@@ -70,7 +69,6 @@ void Pirhana::fireMissile()
     if(_cooldownTimer.getElapsedTime() >= _missileCooldown){
     _childrenEntities.push_back(std::make_shared<Laser>(Laser(missileDirection * _missileSpeed, _enemy->getPosition(), GameObject::Type::Missile, _missileLifetime, _missileDimensions)));
     _childrenEntities.back()->setBounds(*_bounds);
-    _allGameObjects.push_back(_childrenEntities.back()->getObjects().back());
     _cooldownTimer.restart();
     }
 }
