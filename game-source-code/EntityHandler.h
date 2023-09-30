@@ -5,6 +5,7 @@
 #include <random>
 #include "Entity.h"
 #include "Pirhana.h"
+#include "Grouper.h"
 #include "Player.h"
 #include "Oxygen.h"
 

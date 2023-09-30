@@ -113,7 +113,7 @@ void EntityHandler::removeDeadEntities()
 void EntityHandler::spawnPirhana()
 {
     if(_enemyCount < _maxPirhanas && _cooldownTimer.getElapsedTime() > _spawnCooldown && _totalEnemiesSpawned < _totalEnemies){
-        addEnemy(std::make_unique<Pirhana>(Pirhana(getRandomPosition())));
+        addEnemy(std::make_unique<Grouper>(Grouper(getRandomPosition())));
         _enemyCount++;
         _totalEnemiesSpawned++;
         _cooldownTimer.restart();

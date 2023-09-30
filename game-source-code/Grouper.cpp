@@ -17,9 +17,8 @@ Grouper::Grouper(sf::Vector2f position)
 sf::Vector2f Grouper::handleMovement(sf::Time dt)
 {   
     //Move towards player
-    _velocity = sf::Vector2f(directionToPlayer().x,_enemy->getPosition().y);
+    _velocity = sf::Vector2f(directionToPlayer().x,0);
 
-    alignEnemy();
     auto movement = _velocity * movementSpeed * dt.asSeconds();
     return movement;
 }
@@ -38,7 +37,6 @@ void Grouper::update(sf::Time dt)
         ), _childrenEntities.end());
     if(!_isDying){
         move(handleMovement(dt));
-        fireMissile();
     }
     checkBounds();
     wrapAround();
@@ -56,4 +54,21 @@ void Grouper::move(const sf::Vector2f &movement)
 {
     _enemy->move(movement);
     _hitbox.move(movement);
+}
+
+void Grouper::spawnGuppies(int amount)
+{
+    for(auto i = 0; i < amount; i++){
+        _childrenEntities.push_back(std::make_shared<Guppy>(Guppy(_enemy->getPosition())));
+    }
+}
+
+void Grouper::killEntity()
+{
+    _isDying = true;
+    _hitbox.scale(0.f,0.f);
+    for(auto iter : _gameObjects){
+        iter->scale(0.f,0.f);
+    }
+    spawnGuppies(4);
 }
