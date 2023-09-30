@@ -38,6 +38,7 @@ private:
     std::mt19937 _randomNumGen;
     std::uniform_int_distribution<int> _distX;
     std::uniform_int_distribution<int> _distY;
+    std::uniform_int_distribution<int> _distEnem;
     sf::Vector2f getRandomPosition();
     bool spawnEnemyOfType(Enemy::EnemyType type);
     enemyPtr enemyFactory(Enemy::EnemyType type);

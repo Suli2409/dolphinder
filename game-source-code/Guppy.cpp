@@ -1,7 +1,8 @@
 #include "Guppy.h"
 
-Guppy::Guppy(sf::Vector2f position, std::shared_ptr<sf::Vector2f> playerLocation) : Enemy(EnemyType::Guppy)
+Guppy::Guppy(sf::Vector2f position, std::shared_ptr<sf::Vector2f> playerLocation, std::shared_ptr<sf::FloatRect> bounds) : Enemy(EnemyType::Guppy)
 {   
+    setBounds(*bounds);
     setPlayerLocation(playerLocation);
     _enemy = std::make_shared<GameObject>(GameObject(GameObject::Type::Guppy));
     _gameObjects.push_back(_enemy);

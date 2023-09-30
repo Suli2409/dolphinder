@@ -11,7 +11,7 @@ public:
     virtual void killEntity() override;
 private:
     const sf::Vector2f _dimensions{64.f,25.f};
-
+    const int _guppyOffset = 50;
     virtual void move(const sf::Vector2f &movement) override;
     void spawnGuppies(int amount);
     float size = 2.f;

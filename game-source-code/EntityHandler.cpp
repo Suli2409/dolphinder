@@ -3,6 +3,7 @@
 EntityHandler::EntityHandler()
 {
     _randomNumGen = std::mt19937(_seed());
+    _distEnem = std::uniform_int_distribution<int>(0, 100);
 }
 
 bool EntityHandler::addEnemy(enemyPtr entity)
@@ -121,7 +122,7 @@ void EntityHandler::removeDeadEntities()
 bool EntityHandler::spawnEnemyOfType(Enemy::EnemyType type)
 {
     if(_enemyCount[type] < _maxEnemyOfType.at(type) && _cooldownTimer.getElapsedTime() > _spawnCooldown && _totalEnemiesSpawned < _totalEnemies){
-        addEnemy(std::make_unique<Grouper>(Grouper(getRandomPosition())));
+        addEnemy(enemyFactory(type));
         _enemyCount[type]++;
         _totalEnemiesSpawned++;
         _cooldownTimer.restart();
@@ -167,17 +168,18 @@ bool EntityHandler::getAllEnemiesDead()
 
 EntityHandler::enemyPtr EntityHandler::enemyFactory(Enemy::EnemyType type)
 {
-    auto enemy = std::make_unique<Pirhana>(Pirhana(getRandomPosition()));
+    enemyPtr enemy;
     switch (type)
     {
     case Enemy::EnemyType::Pirhana:
-        std::make_unique<Pirhana>(Pirhana(getRandomPosition()));
+        enemy = std::make_unique<Pirhana>(Pirhana(getRandomPosition()));
         break;
     case Enemy::EnemyType::Grouper:
-        std::make_unique<Grouper>(Grouper(getRandomPosition()));
+        enemy = std::make_unique<Grouper>(Grouper(getRandomPosition()));
         break; 
     default:
         throw std::runtime_error("Invalid/Unspawnable Enemy Type ... Spawning Pirhana");;
+        enemy = std::make_unique<Pirhana>(Pirhana(getRandomPosition()));
         break;
     }
     return enemy;
@@ -185,5 +187,15 @@ EntityHandler::enemyPtr EntityHandler::enemyFactory(Enemy::EnemyType type)
 
 void EntityHandler::spawnCycle()
 {
-    
+    auto enemChance = _distEnem(_randomNumGen);
+    auto type = Enemy::EnemyType::Pirhana;
+
+    if(enemChance > 90)
+    {
+        type = Enemy::EnemyType::Grouper;
+    }
+
+    if(!spawnEnemyOfType(type)){
+        spawnEnemyOfType(Enemy::EnemyType::Pirhana);
+    }
 }

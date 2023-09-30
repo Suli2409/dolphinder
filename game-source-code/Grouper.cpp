@@ -59,7 +59,10 @@ void Grouper::move(const sf::Vector2f &movement)
 void Grouper::spawnGuppies(int amount)
 {
     for(auto i = 0; i < amount; i++){
-        _childrenEntities.push_back(std::make_shared<Guppy>(Guppy(_enemy->getPosition(),getPlayerLocation())));
+        auto offsetPosition = _enemy->getPosition();
+        offsetPosition.x += _guppyOffset - rand() % _guppyOffset * 2;
+        offsetPosition.y += _guppyOffset - rand() % _guppyOffset * 2;
+        _childrenEntities.push_back(std::make_shared<Guppy>(Guppy(offsetPosition,getPlayerLocation(),_bounds)));
     }
 }
 
