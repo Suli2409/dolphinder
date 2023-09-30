@@ -12,20 +12,26 @@ Bomber::Bomber(sf::Vector2f position, std::shared_ptr<Player> player) : Enemy(En
     _hitbox.setOrigin(_hitbox.getSize().x/2,_hitbox.getSize().y/2);
     _hitbox.setPosition(_enemy->getPosition());
     _hitbox.setScale(size,size);
+    
+    _velocity.x = 1.f;
+    _horizontalDirection = 1.f;
 }
 
 sf::Vector2f Bomber::handleMovement(sf::Time dt)
 {   
-    _velocity = directionToPlayer();
+    _velocity = sf::Vector2f(_horizontalDirection ,sin(_oscillatingTimer*_oscillatingFrequency) + (0 -_enemy->getPosition().y)  * _returnToCentreSpeed /_bounds->height);
+    _oscillatingTimer += dt.asSeconds();
     if(_player->getLasers().size() > 0){
-        auto _laserPos = _player->getLasers().back()->getHitbox().getPosition();
+        auto laserPos = _player->getLasers().back()->getHitbox().getPosition();
         auto currPosition = _enemy->getPosition();
         auto directionX = _velocity.x;
-        auto directionY = _laserPos.y - currPosition.y;
+        auto directionY = laserPos.y - currPosition.y;
         auto direction = sf::Vector2f(directionX,directionY);
-        _velocity = -direction/sqrt((direction.x*direction.x + direction.y*direction.y)) * 2.f;
+        if(abs(laserPos.x - currPosition.x) < _avoidanceDistance){
+            _velocity = -direction/sqrt((direction.x*direction.x + direction.y*direction.y)) * _avoidanceSpeed;
+            _horizontalDirection = -_horizontalDirection;
+        }
     }
-
     alignEnemy();
     auto movement = _velocity * movementSpeed * dt.asSeconds();
     return movement;

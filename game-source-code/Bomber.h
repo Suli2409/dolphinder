@@ -19,8 +19,14 @@ private:
     sf::Clock _cooldownTimer;
 
     virtual void move(const sf::Vector2f &movement) override;
-    float size = 3.5f;
-    float movementSpeed = 100.f;
+    const float _oscillatingFrequency = 5.f;
+    const float _avoidanceDistance = 600.f;
+    const float _avoidanceSpeed = 2.f;
+    const float _returnToCentreSpeed = 2.f;
+    float _horizontalDirection;
+    float _oscillatingTimer = 0.f;
+    const float size = 3.5f;
+    const float movementSpeed = 100.f;
     std::shared_ptr<Player> _player;
 };
 #endif

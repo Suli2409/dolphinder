@@ -1,6 +1,7 @@
 #ifndef OXYGEN_H
 #define OXYGEN_H
 #include <SFML/Graphics.hpp>
+#include <math.h>
 #include "Entity.h"
 #include "GameObject.h"
 
@@ -33,22 +34,14 @@ private:
     const float _floorOffset = 50.f;
     const float _size = 3.f;
     const sf::Vector2f _tankDimensions{16.f,32.f};
-    const float _movementSpeed = 5.f;
-    const float _hoverDamping = 0.9f;
-    bool _isFloating = false;
-    sf::Clock _hoverClock;
-    sf::Time _hoverTime = sf::seconds(0.5f);
+    const float _movementSpeed = 20.f;
+    const float _hoverFrequency = 5.f;
+    float _hoverTimer = 0;
 
     sf::Vector2f hover(sf::Time dt)
     {
-        if(_hoverClock.getElapsedTime() >= _hoverTime)
-        {
-            _isFloating = !_isFloating;
-            _velocity.y *= 0.f;
-            _hoverClock.restart();
-        }
-        _velocity *= _hoverDamping;
-        _velocity.y += (_isFloating ? 1.f : -1.f);
+        _velocity.y = sin(_hoverTimer*_hoverFrequency);
+        _hoverTimer += dt.asSeconds();
         auto movement = _velocity * _movementSpeed * dt.asSeconds();
         return movement;
     }

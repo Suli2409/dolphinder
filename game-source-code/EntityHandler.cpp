@@ -83,6 +83,7 @@ void EntityHandler::update(sf::Time dt)
         oxyIter->update(dt);
         if(oxyIter->checkCollision(player->getHitbox())){
             player->refillOxygen();
+            _oxygenCount--;
             oxyIter->killEntity();
         }
     }
@@ -193,14 +194,14 @@ void EntityHandler::spawnCycle()
     auto enemChance = _distEnem(_randomNumGen);
     auto type = Enemy::EnemyType::Pirhana;
 
-    if(enemChance < 20)
-    {
-        type = Enemy::EnemyType::Grouper;
-    }
-
     if(enemChance < 40)
     {
         type = Enemy::EnemyType::Bomber;
+    }
+
+    if(enemChance < 20)
+    {
+        type = Enemy::EnemyType::Grouper;
     }
 
     if(!spawnEnemyOfType(type)){
