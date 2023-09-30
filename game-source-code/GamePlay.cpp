@@ -5,6 +5,7 @@ GamePlay::GamePlay() {}
 bool GamePlay::start()
 {   
     gameplayView.setViewport(sf::FloatRect(0.f, 1 - _gameViewRatio, 1.f, _gameViewRatio));
+    decorView.setViewport(sf::FloatRect(0.f, 1 - _gameViewRatio, 1.f, _gameViewRatio));
     hudView.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
 
     rightScreen.create(rightView.getSize().x,verticalBoundSize,sf::ContextSettings{});
@@ -80,10 +81,8 @@ void GamePlay::render()
 
 void GamePlay::renderToWrap(sf::RenderTexture& target, sf::View& view)
 {
-    target.clear();
+    target.clear(sf::Color::Transparent);
     target.setView(view);
-    target.draw(surfaceWater);
-    target.draw(seaFloor);
     er.drawEntities(eh,target,false);
     target.display();
 }
@@ -164,8 +163,9 @@ void GamePlay::buildWorldDecor()
     seaFloorTexture.loadFromFile("resources/seaFloor.png");
     seaFloorTexture.setRepeated(true);
     seaFloor.setTexture(&seaFloorTexture, false);
-    seaFloor.setTextureRect(sf::IntRect(0,0,horizontalBoundSize ,seaFloorTexture.getSize().y));
-    seaFloor.setSize(sf::Vector2f(horizontalBoundSize + seaFloorTexture.getSize().x*2,seaFloorTexture.getSize().y));
+    //Allows for the texture to tile seamless at the boundary edges, such that wrapping is also seamless
+    seaFloor.setTextureRect(sf::IntRect(0,0,(div(horizontalBoundSize*2,seaFloorTexture.getSize().x).quot + 1)*seaFloorTexture.getSize().x,seaFloorTexture.getSize().y));
+    seaFloor.setSize(sf::Vector2f(horizontalBoundSize*2,seaFloorTexture.getSize().y));
     seaFloor.setOrigin(seaFloor.getSize()/2.f);
     seaFloor.setPosition(0 ,verticalBoundSize/2 - seaFloor.getSize().y/3);
     seaFloor.setFillColor(floorColour);
@@ -182,11 +182,11 @@ void GamePlay::buildWorldDecor()
 
     leftWrap.setSize(sf::Vector2f(leftScreen.getSize().x,leftScreen.getSize().y));
     leftWrap.setOrigin(leftWrap.getSize().x,leftWrap.getSize().y);
-    leftWrap.setPosition(-horizontalBoundSize/2,verticalBoundSize/2);
+    leftWrap.setPosition(-horizontalBoundSize/2 + _renderWrapTolerance,verticalBoundSize/2);
 
     rightWrap.setSize(sf::Vector2f(rightScreen.getSize().x,rightScreen.getSize().y));
     rightWrap.setOrigin(0,rightWrap.getSize().y);
-    rightWrap.setPosition(horizontalBoundSize/2,verticalBoundSize/2);
+    rightWrap.setPosition(horizontalBoundSize/2 - _renderWrapTolerance,verticalBoundSize/2);
 }
 
 void GamePlay::buildMinimap()

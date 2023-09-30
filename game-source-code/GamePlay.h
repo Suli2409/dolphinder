@@ -42,14 +42,17 @@ private:
     const float _gameViewRatio = 0.8f;
     const float verticalBoundSize = verticalScreenSize * _gameViewRatio;
     const float surfaceOffset = 60.f;
+    const float _renderWrapTolerance = 200.f;
     sf::FloatRect _bounds{-horizontalBoundSize/2,-verticalBoundSize/2,horizontalBoundSize,verticalBoundSize};
 
     sf::View gameplayView{sf::Vector2f(0,0),
-        sf::Vector2f(horizontalBoundSize/4.f, verticalBoundSize)};
-    sf::View rightView{sf::Vector2f(-horizontalBoundSize/2 + horizontalBoundSize/8,0),
-        sf::Vector2f(horizontalBoundSize/4.f, verticalBoundSize)};
-    sf::View leftView{sf::Vector2f(horizontalBoundSize/2 - horizontalBoundSize/8,0),
-        sf::Vector2f(horizontalBoundSize/4.f, verticalBoundSize)};
+        sf::Vector2f(horizontalScreenSize, verticalBoundSize)};
+    sf::View decorView{sf::Vector2f(0,0),
+        sf::Vector2f(horizontalScreenSize*2, verticalBoundSize)};
+    sf::View rightView{sf::Vector2f(-horizontalBoundSize/2 + horizontalScreenSize/2 - _renderWrapTolerance/2, 0),
+        sf::Vector2f(horizontalScreenSize + _renderWrapTolerance, verticalBoundSize)};
+    sf::View leftView{sf::Vector2f(horizontalBoundSize/2 - horizontalScreenSize/2 + _renderWrapTolerance/2, 0),
+        sf::Vector2f(horizontalScreenSize + _renderWrapTolerance, verticalBoundSize)};
     sf::View minimapView{sf::Vector2f(0,0),
         sf::Vector2f(horizontalBoundSize, verticalBoundSize)};
     sf::View hudView{sf::Vector2f(horizontalScreenSize/2,verticalScreenSize/2),
