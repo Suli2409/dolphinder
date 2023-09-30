@@ -39,23 +39,24 @@ private:
     std::uniform_int_distribution<int> _distX;
     std::uniform_int_distribution<int> _distY;
     sf::Vector2f getRandomPosition();
-    void spawnPirhana();
-    void spawnGrouper();
+    bool spawnEnemyOfType(Enemy::EnemyType type);
+    enemyPtr enemyFactory(Enemy::EnemyType type);
     void spawnOxygen();
+    void spawnCycle();
     sf::Clock _cooldownTimer;
     sf::Time _spawnCooldown = sf::seconds(1.0f);
     sf::Clock _oxygenSpawnTimer;
     sf::Time _oxygenSpawnCooldown = sf::seconds(5.0f);
     float _playerSafeRange = 500.f;
 
-    const std::map<Enemy::EnemyType,int> EntityHandler::_maxEnemyOfType = 
+    const std::map<Enemy::EnemyType,int> _maxEnemyOfType = 
     {
         {Enemy::EnemyType::Pirhana, 15},
         {Enemy::EnemyType::Grouper, 4},
         {Enemy::EnemyType::Guppy, 0}
     };
 
-    std::map<Enemy::EnemyType,int> EntityHandler::_enemyCount = 
+    std::map<Enemy::EnemyType,int> _enemyCount = 
     {
         {Enemy::EnemyType::Pirhana, 0},
         {Enemy::EnemyType::Grouper, 0},

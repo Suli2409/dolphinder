@@ -67,7 +67,7 @@ void EntityHandler::update(sf::Time dt)
         for(auto enemyChildIter : enemyIter->getChildren()){
             if(enemyChildIter->checkCollision(player->getHitbox()))
                 player->killEntity();
-            if(enemyIter->getEnemyType() == Enemy::EnemyType::){
+            if(enemyIter->getEnemyType() == Enemy::EnemyType::Grouper){
                 for(auto laserIter : player->getLasers()){
                     if(enemyChildIter->checkCollision(laserIter->getHitbox())){
                         enemyChildIter->killEntity();
@@ -86,8 +86,7 @@ void EntityHandler::update(sf::Time dt)
         }
     }
 
-    spawnPirhana();
-    spawnGrouper();
+    spawnCycle();
     spawnOxygen();
     removeDeadEntities();
 }
@@ -119,24 +118,16 @@ void EntityHandler::removeDeadEntities()
         ), _oxygens.end());
 }
 
-void EntityHandler::spawnPirhana()
+bool EntityHandler::spawnEnemyOfType(Enemy::EnemyType type)
 {
-    if(_enemyCount[Enemy::EnemyType::Pirhana] < _maxEnemyOfType.at(Enemy::EnemyType::Pirhana) && _cooldownTimer.getElapsedTime() > _spawnCooldown && _totalEnemiesSpawned < _totalEnemies){
+    if(_enemyCount[type] < _maxEnemyOfType.at(type) && _cooldownTimer.getElapsedTime() > _spawnCooldown && _totalEnemiesSpawned < _totalEnemies){
         addEnemy(std::make_unique<Grouper>(Grouper(getRandomPosition())));
-        _enemyCount[Enemy::EnemyType::Pirhana]++;
+        _enemyCount[type]++;
         _totalEnemiesSpawned++;
         _cooldownTimer.restart();
+        return true;
     }
-}
-
-void EntityHandler::spawnGrouper()
-{
-    if(_enemyCount[Enemy::EnemyType::Grouper] < _maxEnemyOfType.at(Enemy::EnemyType::Grouper) && _cooldownTimer.getElapsedTime() > _spawnCooldown && _totalEnemiesSpawned < _totalEnemies){
-        addEnemy(std::make_unique<Grouper>(Grouper(getRandomPosition())));
-        _enemyCount[Enemy::EnemyType::Grouper]++;
-        _totalEnemiesSpawned++;
-        _cooldownTimer.restart();
-    }
+    return false;
 }
 
 void EntityHandler::spawnOxygen()
@@ -160,5 +151,39 @@ sf::Vector2f EntityHandler::getRandomPosition()
 
 bool EntityHandler::getAllEnemiesDead()
 {
-    return (_totalEnemiesSpawned >= _totalEnemies && _enemyCount == 0);
+    auto allTypesDead = true;
+
+    for(auto iter : _enemyCount)
+    {
+        if(iter.second != 0)
+        {
+            allTypesDead = false;
+            break;
+        } else { continue; }
+    }
+
+    return (_totalEnemiesSpawned >= _totalEnemies && allTypesDead);
+}
+
+EntityHandler::enemyPtr EntityHandler::enemyFactory(Enemy::EnemyType type)
+{
+    auto enemy = std::make_unique<Pirhana>(Pirhana(getRandomPosition()));
+    switch (type)
+    {
+    case Enemy::EnemyType::Pirhana:
+        std::make_unique<Pirhana>(Pirhana(getRandomPosition()));
+        break;
+    case Enemy::EnemyType::Grouper:
+        std::make_unique<Grouper>(Grouper(getRandomPosition()));
+        break; 
+    default:
+        throw std::runtime_error("Invalid/Unspawnable Enemy Type ... Spawning Pirhana");;
+        break;
+    }
+    return enemy;
+}
+
+void EntityHandler::spawnCycle()
+{
+    
 }
