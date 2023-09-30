@@ -7,6 +7,7 @@
 #include "Entity.h"
 #include "Pirhana.h"
 #include "Grouper.h"
+#include "Bomber.h"
 #include "Player.h"
 #include "Oxygen.h"
 
@@ -54,6 +55,7 @@ private:
     {
         {Enemy::EnemyType::Pirhana, 15},
         {Enemy::EnemyType::Grouper, 4},
+        {Enemy::EnemyType::Bomber, 3},
         {Enemy::EnemyType::Guppy, 0}
     };
 
@@ -61,6 +63,7 @@ private:
     {
         {Enemy::EnemyType::Pirhana, 0},
         {Enemy::EnemyType::Grouper, 0},
+        {Enemy::EnemyType::Bomber, 0},
         {Enemy::EnemyType::Guppy, 0}
     };
     int _totalEnemies = 50;

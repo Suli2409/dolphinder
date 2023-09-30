@@ -177,6 +177,9 @@ EntityHandler::enemyPtr EntityHandler::enemyFactory(Enemy::EnemyType type)
     case Enemy::EnemyType::Grouper:
         enemy = std::make_unique<Grouper>(Grouper(getRandomPosition()));
         break; 
+    case Enemy::EnemyType::Bomber:
+        enemy = std::make_unique<Bomber>(Bomber(getRandomPosition()));
+        break; 
     default:
         throw std::runtime_error("Invalid/Unspawnable Enemy Type ... Spawning Pirhana");;
         enemy = std::make_unique<Pirhana>(Pirhana(getRandomPosition()));
@@ -190,9 +193,14 @@ void EntityHandler::spawnCycle()
     auto enemChance = _distEnem(_randomNumGen);
     auto type = Enemy::EnemyType::Pirhana;
 
-    if(enemChance > 90)
+    if(enemChance < 20)
     {
         type = Enemy::EnemyType::Grouper;
+    }
+
+    if(enemChance < 40)
+    {
+        type = Enemy::EnemyType::Bomber;
     }
 
     if(!spawnEnemyOfType(type)){

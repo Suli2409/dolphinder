@@ -11,7 +11,8 @@ public:
     {
         Pirhana,
         Grouper,
-        Guppy
+        Guppy,
+        Bomber
     };
     Enemy(EnemyType type);
     virtual void update(sf::Time dt) = 0;
