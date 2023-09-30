@@ -9,7 +9,6 @@ Pirhana::Pirhana(sf::Vector2f position)
     _enemy->setPosition(position);
     _enemy->setScale(-size,size);
 
-    _hitbox.setFillColor(sf::Color::Red);
     _hitbox.setSize(_dimensions/2.f);
     _hitbox.setOrigin(_hitbox.getSize().x/2,_hitbox.getSize().y/2);
     _hitbox.setPosition(_enemy->getPosition());

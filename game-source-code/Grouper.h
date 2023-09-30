@@ -1,7 +1,5 @@
 #ifndef GROUPER_H
 #define GROUPER_H
-#include <math.h>
-#include <list>
 #include "Enemy.h"
 
 class Grouper : public Enemy {
@@ -13,7 +11,7 @@ private:
     const sf::Vector2f _dimensions{64.f,25.f};
 
     virtual void move(const sf::Vector2f &movement) override;
-    float size = 2.5f;
-    float movementSpeed = 100.f;
+    float size = 4.f;
+    float movementSpeed = 40.f;
 };
 #endif
