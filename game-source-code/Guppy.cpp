@@ -1,0 +1,43 @@
+#include "Grouper.h"
+
+Grouper::Grouper(sf::Vector2f position)
+{   
+    _enemy = std::make_shared<GameObject>(GameObject(GameObject::Type::Pirhana));
+    _gameObjects.push_back(_enemy);
+    _enemy->setScale(_dimensions);
+    _enemy->setOrigin(_enemy->getScale()/2.f);
+    _enemy->setPosition(position);
+    _enemy->setScale(-size,size);
+
+    _hitbox.setSize(_dimensions/2.f);
+    _hitbox.setOrigin(_hitbox.getSize().x/2,_hitbox.getSize().y/2);
+    _hitbox.setPosition(_enemy->getPosition());
+}
+
+sf::Vector2f Grouper::handleMovement(sf::Time dt)
+{   
+    //Move towards player
+    _velocity = directionToPlayer();
+
+    auto movement = _velocity * movementSpeed * dt.asSeconds();
+    return movement;
+}
+
+void Grouper::update(sf::Time dt)
+{
+    if(!_isDying){
+        move(handleMovement(dt));
+    }
+    checkBounds();
+    wrapAround();
+
+    if(_isDying && _childrenEntities.size() == 0){
+        setDead();
+    }
+}
+
+void Grouper::move(const sf::Vector2f &movement)
+{
+    _enemy->move(movement);
+    _hitbox.move(movement);
+}
