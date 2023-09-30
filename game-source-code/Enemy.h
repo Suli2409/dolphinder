@@ -20,9 +20,10 @@ protected:
     std::vector<gameObjPtr> _allGameObjects;
 
     sf::Vector2f directionToPlayer();
+    std::shared_ptr<sf::Vector2f> getPlayerLocation();
     void checkBounds();
 private:
     virtual void move(const sf::Vector2f &movement) override;
-    std::shared_ptr<sf::Vector2f> _playerPos;
+    std::shared_ptr<sf::Vector2f> _playerPos = std::make_shared<sf::Vector2f>(sf::Vector2f(0,0));
 };
 #endif

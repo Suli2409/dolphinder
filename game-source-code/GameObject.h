@@ -14,6 +14,8 @@ public:
         Laser,
         Missile,
         Oxygen,
+        Grouper,
+        Guppy,
     };
     GameObject(GameObject::Type type) : _objectType(type) {}
     GameObject::Type getType() { return _objectType; }

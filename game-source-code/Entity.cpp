@@ -28,6 +28,7 @@ void Entity::wrapAround()
 void Entity::killEntity()
 {
     _isDying = true;
+    _hitbox.scale(0.f,0.f);
     _isAlive = false;
 }
 

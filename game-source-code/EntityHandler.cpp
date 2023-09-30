@@ -60,12 +60,20 @@ void EntityHandler::update(sf::Time dt)
         for(auto laserIter : player->getLasers()){
             if(enemyIter->checkCollision(laserIter->getHitbox())){
                 enemyIter->killEntity();
+                laserIter->killEntity();
                 _enemyCount--;
             }
         }
-        for(auto enemyProjectileIter : enemyIter->getChildren()){
-            if(enemyProjectileIter->checkCollision(player->getHitbox()))
+        for(auto enemyChildIter : enemyIter->getChildren()){
+            if(enemyChildIter->checkCollision(player->getHitbox()))
                 player->killEntity();
+            if(enemyIter->getObjects()[0]->getType() == GameObject::Type::Grouper){
+                for(auto laserIter : player->getLasers()){
+                    if(enemyChildIter->checkCollision(laserIter->getHitbox())){
+                        enemyChildIter->killEntity();
+                    }
+                }
+            }
         }
     }
 

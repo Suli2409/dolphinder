@@ -72,3 +72,8 @@ void Enemy::killEntity()
         setDead();
     }
 }
+
+std::shared_ptr<sf::Vector2f> Enemy::getPlayerLocation()
+{
+    return _playerPos;
+}

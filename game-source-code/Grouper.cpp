@@ -2,7 +2,7 @@
 
 Grouper::Grouper(sf::Vector2f position)
 {   
-    _enemy = std::make_shared<GameObject>(GameObject(GameObject::Type::Pirhana));
+    _enemy = std::make_shared<GameObject>(GameObject(GameObject::Type::Grouper));
     _gameObjects.push_back(_enemy);
     _enemy->setScale(_dimensions);
     _enemy->setOrigin(_enemy->getScale()/2.f);
@@ -59,7 +59,7 @@ void Grouper::move(const sf::Vector2f &movement)
 void Grouper::spawnGuppies(int amount)
 {
     for(auto i = 0; i < amount; i++){
-        _childrenEntities.push_back(std::make_shared<Guppy>(Guppy(_enemy->getPosition())));
+        _childrenEntities.push_back(std::make_shared<Guppy>(Guppy(_enemy->getPosition(),getPlayerLocation())));
     }
 }
 

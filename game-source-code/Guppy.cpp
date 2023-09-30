@@ -1,8 +1,9 @@
-#include "Grouper.h"
+#include "Guppy.h"
 
-Grouper::Grouper(sf::Vector2f position)
+Guppy::Guppy(sf::Vector2f position, std::shared_ptr<sf::Vector2f> playerLocation)
 {   
-    _enemy = std::make_shared<GameObject>(GameObject(GameObject::Type::Pirhana));
+    setPlayerLocation(playerLocation);
+    _enemy = std::make_shared<GameObject>(GameObject(GameObject::Type::Guppy));
     _gameObjects.push_back(_enemy);
     _enemy->setScale(_dimensions);
     _enemy->setOrigin(_enemy->getScale()/2.f);
@@ -14,7 +15,7 @@ Grouper::Grouper(sf::Vector2f position)
     _hitbox.setPosition(_enemy->getPosition());
 }
 
-sf::Vector2f Grouper::handleMovement(sf::Time dt)
+sf::Vector2f Guppy::handleMovement(sf::Time dt)
 {   
     //Move towards player
     _velocity = directionToPlayer();
@@ -23,7 +24,7 @@ sf::Vector2f Grouper::handleMovement(sf::Time dt)
     return movement;
 }
 
-void Grouper::update(sf::Time dt)
+void Guppy::update(sf::Time dt)
 {
     if(!_isDying){
         move(handleMovement(dt));
@@ -36,7 +37,7 @@ void Grouper::update(sf::Time dt)
     }
 }
 
-void Grouper::move(const sf::Vector2f &movement)
+void Guppy::move(const sf::Vector2f &movement)
 {
     _enemy->move(movement);
     _hitbox.move(movement);

@@ -87,4 +87,6 @@ void EntityRenderer::loadTextures()
     _textures[GameObject::Type::Missile].loadFromFile("resources/Missile.png");
     _textures[GameObject::Type::Shield].loadFromFile("resources/Bubble.png");
     _textures[GameObject::Type::Oxygen].loadFromFile("resources/Tank.png");
+    _textures[GameObject::Type::Grouper].loadFromFile("resources/Grouper.png");
+    _textures[GameObject::Type::Guppy].loadFromFile("resources/Guppy.png");
 }

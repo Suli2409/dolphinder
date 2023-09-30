@@ -4,14 +4,14 @@
 
 class Guppy : public Enemy {
 public:
-    Guppy(sf::Vector2f position = sf::Vector2f(0.f,0.f));
+    Guppy(sf::Vector2f position = sf::Vector2f(0.f,0.f), std::shared_ptr<sf::Vector2f> playerLocation = std::make_shared<sf::Vector2f>(sf::Vector2f(0,0)));
     virtual void update(sf::Time dt) override;
     sf::Vector2f handleMovement(sf::Time dt);
 private:
     const sf::Vector2f _dimensions{64.f,25.f};
 
     virtual void move(const sf::Vector2f &movement) override;
-    float size = 1.f;
+    float size = 2.5f;
     float movementSpeed = 300.f;
 };
 #endif
