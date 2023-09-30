@@ -39,6 +39,7 @@ private:
     std::uniform_int_distribution<int> _distY;
     sf::Vector2f getRandomPosition();
     void spawnPirhana();
+    void spawnGrouper();
     void spawnOxygen();
     sf::Clock _cooldownTimer;
     sf::Time _spawnCooldown = sf::seconds(1.0f);
@@ -46,8 +47,9 @@ private:
     sf::Time _oxygenSpawnCooldown = sf::seconds(5.0f);
     float _playerSafeRange = 500.f;
 
-    int _maxPirhanas = 18;
-    int _totalEnemies = 30;
+    const int _maxPirhanas = 15;
+    const int _maxGroupers = 3;
+    int _totalEnemies = 50;
     int _totalEnemiesSpawned = 0;
     int _enemyCount = 0;
     int _maxOxygen = 2;

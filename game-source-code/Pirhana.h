@@ -13,7 +13,6 @@ public:
     sf::Vector2f handleMovement(sf::Time dt);
 private:
     const sf::Vector2f _dimensions{64.f,25.f};
-    void alignEnemy();
     void fireMissile();
 
     const sf::Time _missileCooldown = sf::seconds(2.f);

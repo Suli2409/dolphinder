@@ -14,7 +14,7 @@ private:
 
     virtual void move(const sf::Vector2f &movement) override;
     void spawnGuppies(int amount);
-    float size = 1.f;
+    float size = 2.f;
     float movementSpeed = 40.f;
 };
 #endif

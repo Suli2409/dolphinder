@@ -1,6 +1,6 @@
 #include "Grouper.h"
 
-Grouper::Grouper(sf::Vector2f position)
+Grouper::Grouper(sf::Vector2f position) : Enemy(EnemyType::Grouper)
 {   
     _enemy = std::make_shared<GameObject>(GameObject(GameObject::Type::Grouper));
     _gameObjects.push_back(_enemy);
@@ -18,7 +18,7 @@ sf::Vector2f Grouper::handleMovement(sf::Time dt)
 {   
     //Move towards player
     _velocity = sf::Vector2f(directionToPlayer().x,0);
-
+    alignEnemy();
     auto movement = _velocity * movementSpeed * dt.asSeconds();
     return movement;
 }

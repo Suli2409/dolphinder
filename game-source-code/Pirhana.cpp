@@ -1,6 +1,6 @@
 #include "Pirhana.h"
 
-Pirhana::Pirhana(sf::Vector2f position)
+Pirhana::Pirhana(sf::Vector2f position) : Enemy(EnemyType::Pirhana)
 {   
     _enemy = std::make_shared<GameObject>(GameObject(GameObject::Type::Pirhana));
     _gameObjects.push_back(_enemy);
@@ -22,16 +22,6 @@ sf::Vector2f Pirhana::handleMovement(sf::Time dt)
     alignEnemy();
     auto movement = _velocity * movementSpeed * dt.asSeconds();
     return movement;
-}
-
-void Pirhana::alignEnemy()
-{
-    _enemy->setRotation(atan2(_velocity.y,_velocity.x) * 180 / M_PI);
-    if(_enemy->getRotation() > 90 && _enemy->getRotation() < 270){
-        _enemy->setScale((_enemy->getScale().x),abs(_enemy->getScale().y)* -1);
-    }else{
-        _enemy->setScale((_enemy->getScale().x),abs(_enemy->getScale().y));
-    }
 }
 
 void Pirhana::update(sf::Time dt)

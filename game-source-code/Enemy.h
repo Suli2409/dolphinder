@@ -7,13 +7,20 @@
 
 class Enemy : public Entity {
 public:
-    Enemy();
+    enum struct EnemyType
+    {
+        Pirhana,
+        Grouper,
+        Guppy
+    };
+    Enemy(EnemyType type);
     virtual void update(sf::Time dt) = 0;
     virtual std::vector<gameObjPtr>& getObjects() override;
     virtual void killEntity() override;
     virtual sf::Vector2f handleMovement(sf::Time dt) = 0;
     std::list<entityPtr> getChildren();
     void setPlayerLocation(std::shared_ptr<sf::Vector2f> playerPos);
+    EnemyType getEnemyType() const;
 protected:
     gameObjPtr _enemy;
     std::list<entityPtr> _childrenEntities;
@@ -22,8 +29,10 @@ protected:
     sf::Vector2f directionToPlayer();
     std::shared_ptr<sf::Vector2f> getPlayerLocation();
     void checkBounds();
+    void alignEnemy();
 private:
     virtual void move(const sf::Vector2f &movement) override;
     std::shared_ptr<sf::Vector2f> _playerPos = std::make_shared<sf::Vector2f>(sf::Vector2f(0,0));
+    EnemyType _enemyType = EnemyType::Pirhana;
 };
 #endif

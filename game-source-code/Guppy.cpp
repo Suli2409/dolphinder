@@ -1,6 +1,6 @@
 #include "Guppy.h"
 
-Guppy::Guppy(sf::Vector2f position, std::shared_ptr<sf::Vector2f> playerLocation)
+Guppy::Guppy(sf::Vector2f position, std::shared_ptr<sf::Vector2f> playerLocation) : Enemy(EnemyType::Guppy)
 {   
     setPlayerLocation(playerLocation);
     _enemy = std::make_shared<GameObject>(GameObject(GameObject::Type::Guppy));
@@ -19,7 +19,7 @@ sf::Vector2f Guppy::handleMovement(sf::Time dt)
 {   
     //Move towards player
     _velocity = directionToPlayer();
-
+    alignEnemy();
     auto movement = _velocity * movementSpeed * dt.asSeconds();
     return movement;
 }

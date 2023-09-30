@@ -67,7 +67,7 @@ void EntityHandler::update(sf::Time dt)
         for(auto enemyChildIter : enemyIter->getChildren()){
             if(enemyChildIter->checkCollision(player->getHitbox()))
                 player->killEntity();
-            if(enemyIter->getObjects()[0]->getType() == GameObject::Type::Grouper){
+            if(enemyIter->getEnemyType() == Enemy::EnemyType::Grouper){
                 for(auto laserIter : player->getLasers()){
                     if(enemyChildIter->checkCollision(laserIter->getHitbox())){
                         enemyChildIter->killEntity();
@@ -87,6 +87,7 @@ void EntityHandler::update(sf::Time dt)
     }
 
     spawnPirhana();
+    spawnGrouper();
     spawnOxygen();
     removeDeadEntities();
 }
@@ -121,6 +122,16 @@ void EntityHandler::removeDeadEntities()
 void EntityHandler::spawnPirhana()
 {
     if(_enemyCount < _maxPirhanas && _cooldownTimer.getElapsedTime() > _spawnCooldown && _totalEnemiesSpawned < _totalEnemies){
+        addEnemy(std::make_unique<Grouper>(Grouper(getRandomPosition())));
+        _enemyCount++;
+        _totalEnemiesSpawned++;
+        _cooldownTimer.restart();
+    }
+}
+
+void EntityHandler::spawnGrouper()
+{
+    if(_enemyCount < _maxGroupers && _cooldownTimer.getElapsedTime() > _spawnCooldown && _totalEnemiesSpawned < _totalEnemies){
         addEnemy(std::make_unique<Grouper>(Grouper(getRandomPosition())));
         _enemyCount++;
         _totalEnemiesSpawned++;

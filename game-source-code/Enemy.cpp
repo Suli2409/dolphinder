@@ -1,6 +1,9 @@
 #include "Enemy.h"
-//TODO: Separate class into different enemy types
-Enemy::Enemy(){}
+
+Enemy::Enemy(EnemyType enemy) : _enemyType(enemy)
+{
+
+}
 
 void Enemy::checkBounds(){
     auto entityBounds = _hitbox.getGlobalBounds();
@@ -61,6 +64,16 @@ sf::Vector2f Enemy::directionToPlayer()
     return direction;
 }
 
+void Enemy::alignEnemy()
+{
+    _enemy->setRotation(atan2(_velocity.y,_velocity.x) * 180 / M_PI);
+    if(_enemy->getRotation() > 90 && _enemy->getRotation() < 270){
+        _enemy->setScale((_enemy->getScale().x),abs(_enemy->getScale().y)* -1);
+    }else{
+        _enemy->setScale((_enemy->getScale().x),abs(_enemy->getScale().y));
+    }
+}
+
 void Enemy::killEntity()
 {
     _isDying = true;
@@ -76,4 +89,9 @@ void Enemy::killEntity()
 std::shared_ptr<sf::Vector2f> Enemy::getPlayerLocation()
 {
     return _playerPos;
+}
+
+Enemy::EnemyType Enemy::getEnemyType() const
+{
+    return _enemyType;
 }
