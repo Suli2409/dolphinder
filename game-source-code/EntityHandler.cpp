@@ -61,13 +61,13 @@ void EntityHandler::update(sf::Time dt)
             if(enemyIter->checkCollision(laserIter->getHitbox())){
                 enemyIter->killEntity();
                 laserIter->killEntity();
-                _enemyCount--;
+                _enemyCount[enemyIter->getEnemyType()]--;
             }
         }
         for(auto enemyChildIter : enemyIter->getChildren()){
             if(enemyChildIter->checkCollision(player->getHitbox()))
                 player->killEntity();
-            if(enemyIter->getEnemyType() == Enemy::EnemyType::Grouper){
+            if(enemyIter->getEnemyType() == Enemy::EnemyType::){
                 for(auto laserIter : player->getLasers()){
                     if(enemyChildIter->checkCollision(laserIter->getHitbox())){
                         enemyChildIter->killEntity();
@@ -121,9 +121,9 @@ void EntityHandler::removeDeadEntities()
 
 void EntityHandler::spawnPirhana()
 {
-    if(_enemyCount < _maxPirhanas && _cooldownTimer.getElapsedTime() > _spawnCooldown && _totalEnemiesSpawned < _totalEnemies){
+    if(_enemyCount[Enemy::EnemyType::Pirhana] < _maxEnemyOfType.at(Enemy::EnemyType::Pirhana) && _cooldownTimer.getElapsedTime() > _spawnCooldown && _totalEnemiesSpawned < _totalEnemies){
         addEnemy(std::make_unique<Grouper>(Grouper(getRandomPosition())));
-        _enemyCount++;
+        _enemyCount[Enemy::EnemyType::Pirhana]++;
         _totalEnemiesSpawned++;
         _cooldownTimer.restart();
     }
@@ -131,9 +131,9 @@ void EntityHandler::spawnPirhana()
 
 void EntityHandler::spawnGrouper()
 {
-    if(_enemyCount < _maxGroupers && _cooldownTimer.getElapsedTime() > _spawnCooldown && _totalEnemiesSpawned < _totalEnemies){
+    if(_enemyCount[Enemy::EnemyType::Grouper] < _maxEnemyOfType.at(Enemy::EnemyType::Grouper) && _cooldownTimer.getElapsedTime() > _spawnCooldown && _totalEnemiesSpawned < _totalEnemies){
         addEnemy(std::make_unique<Grouper>(Grouper(getRandomPosition())));
-        _enemyCount++;
+        _enemyCount[Enemy::EnemyType::Grouper]++;
         _totalEnemiesSpawned++;
         _cooldownTimer.restart();
     }

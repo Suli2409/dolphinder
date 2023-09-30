@@ -2,6 +2,7 @@
 #define ENTITYHANDLER_H
 #include <list>
 #include <memory>
+#include <map>
 #include <random>
 #include "Entity.h"
 #include "Pirhana.h"
@@ -47,11 +48,21 @@ private:
     sf::Time _oxygenSpawnCooldown = sf::seconds(5.0f);
     float _playerSafeRange = 500.f;
 
-    const int _maxPirhanas = 15;
-    const int _maxGroupers = 3;
+    const std::map<Enemy::EnemyType,int> EntityHandler::_maxEnemyOfType = 
+    {
+        {Enemy::EnemyType::Pirhana, 15},
+        {Enemy::EnemyType::Grouper, 4},
+        {Enemy::EnemyType::Guppy, 0}
+    };
+
+    std::map<Enemy::EnemyType,int> EntityHandler::_enemyCount = 
+    {
+        {Enemy::EnemyType::Pirhana, 0},
+        {Enemy::EnemyType::Grouper, 0},
+        {Enemy::EnemyType::Guppy, 0}
+    };
     int _totalEnemies = 50;
     int _totalEnemiesSpawned = 0;
-    int _enemyCount = 0;
     int _maxOxygen = 2;
     int _oxygenCount = 0;
 };
