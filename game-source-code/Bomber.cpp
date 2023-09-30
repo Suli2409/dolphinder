@@ -1,6 +1,6 @@
 #include "Bomber.h"
 
-Bomber::Bomber(sf::Vector2f position) : Enemy(EnemyType::Bomber)
+Bomber::Bomber(sf::Vector2f position, std::shared_ptr<Player> player) : Enemy(EnemyType::Bomber), _player(player)
 {   
     _enemy = std::make_shared<GameObject>(GameObject(GameObject::Type::Bomber));
     _gameObjects.push_back(_enemy);
@@ -16,8 +16,16 @@ Bomber::Bomber(sf::Vector2f position) : Enemy(EnemyType::Bomber)
 
 sf::Vector2f Bomber::handleMovement(sf::Time dt)
 {   
-    //Move towards player
-    _velocity = -directionToPlayer();
+    _velocity = directionToPlayer();
+    if(_player->getLasers().size() > 0){
+        auto _laserPos = _player->getLasers().back()->getHitbox().getPosition();
+        auto currPosition = _enemy->getPosition();
+        auto directionX = _velocity.x;
+        auto directionY = _laserPos.y - currPosition.y;
+        auto direction = sf::Vector2f(directionX,directionY);
+        _velocity = -direction/sqrt((direction.x*direction.x + direction.y*direction.y)) * 2.f;
+    }
+
     alignEnemy();
     auto movement = _velocity * movementSpeed * dt.asSeconds();
     return movement;
@@ -60,7 +68,7 @@ void Bomber::move(const sf::Vector2f &movement)
 void Bomber::dropBomb()
 {   
     if(_cooldownTimer.getElapsedTime() >= _bombCooldown){
-    _childrenEntities.push_back(std::make_shared<Laser>(Laser(sf::Vector2f{0.f,0.f}, _enemy->getPosition(), GameObject::Type::Bomb, _bombLifetime, _bombDimensions)));
+    _childrenEntities.push_back(std::make_shared<Laser>(Laser(sf::Vector2f{0.f,0.f}, _enemy->getPosition(), GameObject::Type::Bomb, _bombLifetime, _bombDimensions, _bombHitbox)));
     _childrenEntities.back()->setBounds(*_bounds);
     _cooldownTimer.restart();
     }

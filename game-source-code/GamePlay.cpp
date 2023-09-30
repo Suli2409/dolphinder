@@ -16,7 +16,7 @@ bool GamePlay::start()
     buildMinimap();
 
     eh.setBounds(_bounds);
-    eh.addPlayer(std::make_unique<Player>(Player(_playerSpeed, _playerDamping, _playerSize, _verticalSpeedRatio, sf::Vector2f(0,0))));
+    eh.addPlayer(std::make_shared<Player>(Player(_playerSpeed, _playerDamping, _playerSize, _verticalSpeedRatio, sf::Vector2f(0,0))));
     return true;
 }
 

@@ -56,7 +56,7 @@ void Pirhana::fireMissile()
 {   
     auto missileDirection = directionToPlayer();
     if(_cooldownTimer.getElapsedTime() >= _missileCooldown){
-    _childrenEntities.push_back(std::make_shared<Laser>(Laser(missileDirection * _missileSpeed, _enemy->getPosition(), GameObject::Type::Missile, _missileLifetime, _missileDimensions)));
+    _childrenEntities.push_back(std::make_shared<Laser>(Laser(missileDirection * _missileSpeed, _enemy->getPosition(), GameObject::Type::Missile, _missileLifetime, _missileDimensions, _missileHitbox)));
     _childrenEntities.back()->setBounds(*_bounds);
     _cooldownTimer.restart();
     }

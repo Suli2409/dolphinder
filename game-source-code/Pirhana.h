@@ -18,7 +18,8 @@ private:
     const sf::Time _missileCooldown = sf::seconds(2.f);
     const float _missileSpeed = 200.f;
     const float _missileLifetime = 4.f;
-    const sf::Vector2f _missileDimensions{5.f,5.f};
+    const sf::Vector2f _missileDimensions{1.f,1.f};
+    const sf::Vector2f _missileHitbox{5.f,5.f};
     sf::Clock _cooldownTimer;
 
     virtual void move(const sf::Vector2f &movement) override;

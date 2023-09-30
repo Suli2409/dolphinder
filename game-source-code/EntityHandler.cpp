@@ -172,17 +172,17 @@ EntityHandler::enemyPtr EntityHandler::enemyFactory(Enemy::EnemyType type)
     switch (type)
     {
     case Enemy::EnemyType::Pirhana:
-        enemy = std::make_unique<Pirhana>(Pirhana(getRandomPosition()));
+        enemy = std::make_shared<Pirhana>(Pirhana(getRandomPosition()));
         break;
     case Enemy::EnemyType::Grouper:
-        enemy = std::make_unique<Grouper>(Grouper(getRandomPosition()));
+        enemy = std::make_shared<Grouper>(Grouper(getRandomPosition()));
         break; 
     case Enemy::EnemyType::Bomber:
-        enemy = std::make_unique<Bomber>(Bomber(getRandomPosition()));
+        enemy = std::make_shared<Bomber>(Bomber(getRandomPosition(), player));
         break; 
     default:
         throw std::runtime_error("Invalid/Unspawnable Enemy Type ... Spawning Pirhana");;
-        enemy = std::make_unique<Pirhana>(Pirhana(getRandomPosition()));
+        enemy = std::make_shared<Pirhana>(Pirhana(getRandomPosition()));
         break;
     }
     return enemy;

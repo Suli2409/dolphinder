@@ -5,6 +5,7 @@ Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position)
     _laser = std::make_shared<GameObject>(GameObject(GameObject::Type::Laser));
     _laser->setOrigin(_laser->getScale()/2.f);
     _laser->setPosition(position);
+    _laser->setScale(_laserDimensions);
     _hitbox.setSize(_laserDimensions);
     _hitbox.setOrigin(_hitbox.getSize()/2.f);
     _hitbox.setPosition(position);
@@ -13,12 +14,13 @@ Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position)
     _gameObjects.push_back(_laser);
 }
 
-Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position, GameObject::Type type, float lifetime, sf::Vector2f dimensions)
+Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position, GameObject::Type type, float lifetime, sf::Vector2f dimensions, sf::Vector2f hitboxDimensions) : _laserDimensions(dimensions), _hitboxDimensions(hitboxDimensions)
 {
-    _laser = std::make_shared<GameObject>(GameObject(type));   
+    _laser = std::make_shared<GameObject>(GameObject(type));
+    _laser->setScale(_laserDimensions);
+    _laser->setOrigin(_laser->getScale()/2.f);
     _laser->setPosition(position);
-    _laserDimensions = dimensions;
-    _hitbox.setSize(_laserDimensions);
+    _hitbox.setSize(_hitboxDimensions);
     _hitbox.setOrigin(_hitbox.getScale()/2.f);
     _hitbox.setPosition(position);
     _velocity = initialVelocity;

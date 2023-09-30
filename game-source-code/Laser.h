@@ -10,7 +10,7 @@ class Laser : public Entity
 public:
     Laser(){}
     Laser(sf::Vector2f initialVelocity, sf::Vector2f position);
-    Laser(sf::Vector2f initialVelocity, sf::Vector2f position, GameObject::Type type, float lifetime, sf::Vector2f dimensions);
+    Laser(sf::Vector2f initialVelocity, sf::Vector2f position, GameObject::Type type, float lifetime, sf::Vector2f dimensions, sf::Vector2f hitboxDimensions = sf::Vector2f(5.f,5.f));
     virtual void update(sf::Time dt) override;
     ~Laser(){}
 private:
@@ -19,7 +19,8 @@ private:
     void alignLaser();
     sf::Clock _life;
     sf::Time _lifetime = sf::seconds(0.5f);
-    sf::Vector2f _laserDimensions = sf::Vector2f(50.f,50.f);
+    sf::Vector2f _laserDimensions = sf::Vector2f(1.f,1.f);
+    sf::Vector2f _hitboxDimensions = sf::Vector2f(50.f,50.f);
 };
 
 #endif
