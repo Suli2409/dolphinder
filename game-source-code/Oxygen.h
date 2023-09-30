@@ -12,11 +12,10 @@ public:
         setBounds(bounds);
         _tank = std::make_shared<GameObject>(GameObject(GameObject::Type::Oxygen));
         _tank->setPosition(xPos,_bounds->height/2-_floorOffset);
-        _tank->setScale(3.f,3.f);
+        _tank->setScale(_size,_size);
         _hitbox.setSize(_tankDimensions);
-        _hitbox.setScale(3.f,3.f);
-        _hitbox.setOrigin(_hitbox.getScale()/2.f);
-        _hitbox.setPosition(xPos,_bounds->height/2-_floorOffset);
+        _hitbox.setOrigin(_hitbox.getSize()/2.f);
+        _hitbox.setPosition(_tank->getPosition());
         _gameObjects.push_back(_tank);
     }
     virtual void update(sf::Time dt) override
@@ -32,7 +31,8 @@ private:
         _hitbox.move(movement);
     }
     const float _floorOffset = 50.f;
-    const sf::Vector2f _tankDimensions{32.f,16.f};
+    const float _size = 3.f;
+    const sf::Vector2f _tankDimensions{16.f,32.f};
     const float _movementSpeed = 5.f;
     const float _hoverDamping = 0.9f;
     bool _isFloating = false;

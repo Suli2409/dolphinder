@@ -3,9 +3,10 @@
 Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position)
 {
     _laser = std::make_shared<GameObject>(GameObject(GameObject::Type::Laser));
+    _laser->setOrigin(_laser->getScale()/2.f);
     _laser->setPosition(position);
     _hitbox.setSize(_laserDimensions);
-    _hitbox.setOrigin(_hitbox.getScale()/2.f);
+    _hitbox.setOrigin(_hitbox.getSize()/2.f);
     _hitbox.setPosition(position);
     _velocity = initialVelocity;
     alignLaser();

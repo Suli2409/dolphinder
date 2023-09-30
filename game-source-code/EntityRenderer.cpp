@@ -69,6 +69,13 @@ sf::RectangleShape EntityRenderer::miniIconFromObject(Entity::gameObjPtr& gameOb
         rect.setFillColor(sf::Color::Cyan);
         scale = 2.f;
         break;
+    case GameObject::Type::Grouper:
+        rect.setFillColor(sf::Color::Yellow);
+        scale = 2.f;
+        break;
+    case GameObject::Type::Guppy:
+        rect.setFillColor(sf::Color::Yellow);
+        break;
     default:
         rect.setFillColor(sf::Color::Red);
         break;

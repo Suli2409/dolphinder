@@ -12,7 +12,7 @@ public:
     virtual void update(sf::Time dt) override;
     sf::Vector2f handleMovement(sf::Time dt);
 private:
-    const sf::Vector2f _dimensions{64.f,25.f};
+    const sf::Vector2f _dimensions{8.f,6.f};
     void fireMissile();
 
     const sf::Time _missileCooldown = sf::seconds(2.f);

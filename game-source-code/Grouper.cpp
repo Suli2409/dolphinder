@@ -4,14 +4,14 @@ Grouper::Grouper(sf::Vector2f position) : Enemy(EnemyType::Grouper)
 {   
     _enemy = std::make_shared<GameObject>(GameObject(GameObject::Type::Grouper));
     _gameObjects.push_back(_enemy);
-    _enemy->setScale(_dimensions);
     _enemy->setOrigin(_enemy->getScale()/2.f);
     _enemy->setPosition(position);
     _enemy->setScale(-size,size);
 
-    _hitbox.setSize(_dimensions/2.f);
+    _hitbox.setSize(_dimensions);
     _hitbox.setOrigin(_hitbox.getSize().x/2,_hitbox.getSize().y/2);
     _hitbox.setPosition(_enemy->getPosition());
+    _hitbox.setScale(size,size);
 }
 
 sf::Vector2f Grouper::handleMovement(sf::Time dt)

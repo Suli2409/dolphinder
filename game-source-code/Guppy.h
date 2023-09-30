@@ -8,7 +8,7 @@ public:
     virtual void update(sf::Time dt) override;
     sf::Vector2f handleMovement(sf::Time dt);
 private:
-    const sf::Vector2f _dimensions{64.f,25.f};
+    const sf::Vector2f _dimensions{10.f,8.f};
 
     virtual void move(const sf::Vector2f &movement) override;
     float size = 2.5f;
