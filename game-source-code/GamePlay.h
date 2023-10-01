@@ -11,7 +11,7 @@
 #include "Entity.h"
 #include "Enemy.h"
 #include "State.h"
-#include "MainMenu.h"
+#include "GameOverScreen.h"
 #include "AniText.h"
 #include "AniSprite.h"
 
@@ -82,7 +82,8 @@ private:
     sf::RectangleShape _oxygenIndicator;
     sf::RectangleShape _oxygenIndicatorBorder;
     
-    bool gameOver = false;
+    bool _gameOver = false;
+    bool _isContinued = false;
     const float _gameOverRotation = 30.f;
     const float _gameOverMaxZoom = 500.f;
     const float _gameOverZoom = 0.99;

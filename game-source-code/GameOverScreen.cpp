@@ -7,7 +7,15 @@ GameOverScreen::GameOverScreen(int score, bool winGame) : _score(score), _isWinn
 
 bool GameOverScreen::start()
 {
-    
+    titleFont.loadFromFile("resources/RobotInvaders.ttf");
+    textMap["winText"] = std::make_shared<AniText>(_isWinner ? "You Win!" : "Game Over",titleFont,150,sf::Vector2i(horizontalScreenSize/2,200),sf::Color::White);
+    textMap["scoreText"] = std::make_shared<AniText>("Score: " + std::to_string(_score),titleFont,100,sf::Vector2i(horizontalScreenSize/2,500),sf::Color::White);
+    textMap["winText"]->setOutlineThickness(8.f);
+    textMap["winText"]->setOutlineColor(sf::Color(8, 140, 255));
+
+    textMap["proceedInstruction1"] = std::make_shared<AniText>("PRESS ANY BUTTON",titleFont,60,sf::Vector2i(horizontalScreenSize/2,750), sf::Color(86,176,255));
+
+
     return true;
 }
 

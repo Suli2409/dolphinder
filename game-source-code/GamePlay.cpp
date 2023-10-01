@@ -52,8 +52,8 @@ void GamePlay::handleInputs(sf::Keyboard::Key key, bool state)
     switch (key)
         {
         case sf::Keyboard::Key::Enter:
-            if(gameOver && !state)
-                sm->setNextState(new MainMenu);
+            if(_gameOver && !state)
+                _isContinued = true;
             break;
         case sf::Keyboard::Key::LShift:
             eh.getPlayer().activateShield();
@@ -76,7 +76,7 @@ void GamePlay::render()
 
     //GameOver Handling
     sm->context.window->setView(hudView);
-    if(gameOver)
+    if(_gameOver)
         sm->context.window->draw(gameOverText);
     sm->context.window->setView(sm->context.window->getDefaultView());
 }
@@ -141,9 +141,13 @@ void GamePlay::gameOverSequence(sf::Time dt)
     {   gameplayView.move((eh.getPlayer().getPos().x - gameplayView.getCenter().x) * dt.asSeconds(), (eh.getPlayer().getPos().y - gameplayView.getCenter().y) * dt.asSeconds());
         if (gameplayView.getRotation() < _gameOverRotation)
                 gameplayView.rotate(5.f * dt.asSeconds());
-        if (gameplayView.getSize().x > _gameOverMaxZoom)
+        if (gameplayView.getSize().x > _gameOverMaxZoom){
                 gameplayView.zoom(_gameOverZoom);
-        gameOver = true;
+        }
+        _gameOver = true;
+        if(_isContinued){
+            sm->setNextState(new GameOverScreen{0,false});
+        }
         gameOverText.colourLerp(sf::Color::Red, sf::Color::Blue, 5.f, dt);
     }
 
@@ -152,9 +156,12 @@ void GamePlay::gameOverSequence(sf::Time dt)
         if (gameplayView.getSize().x > _gameOverMaxZoom)
                 gameplayView.zoom(_gameOverZoom);
 
-        if(!gameOver)
+        if(!_gameOver)
             gameOverText = AniText("YOU WIN - Press ENTER to return",titleFont,80,sf::Vector2i(hudView.getSize().x/2.f,hudView.getSize().y/2), sf::Color::White);        
-        gameOver = true;
+        _gameOver = true;
+        if(_isContinued){
+            sm->setNextState(new GameOverScreen{1000,true});
+        }
         gameplayView.setCenter(eh.getPlayer().getPos());
         gameOverText.colourLerp(sf::Color::Green, sf::Color::Blue, 5.f, dt);
     }
