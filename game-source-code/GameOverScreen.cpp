@@ -8,13 +8,15 @@ GameOverScreen::GameOverScreen(int score, bool winGame) : _score(score), _isWinn
 bool GameOverScreen::start()
 {
     titleFont.loadFromFile("resources/RobotInvaders.ttf");
-    textMap["winText"] = std::make_shared<AniText>(_isWinner ? "You Win!" : "Game Over",titleFont,150,sf::Vector2i(horizontalScreenSize/2,200),sf::Color::White);
+    textMap["winText"] = std::make_shared<AniText>(_isWinner ? "You Win!" : "Game Over",titleFont,150,sf::Vector2i(horizontalScreenSize/2,150),sf::Color::White);
     textMap["winText"]->setOutlineThickness(8.f);
-    textMap["winText"]->setOutlineColor(sf::Color(8, 140, 255));
-    textMap["scoreText"] = std::make_shared<AniText>("Score: " + std::to_string(_score),titleFont,100,sf::Vector2i(horizontalScreenSize/2,300),sf::Color::White);
-    textMap["inputInstruction"] = std::make_shared<AniText>("Type Your Name:",titleFont,65,sf::Vector2i(horizontalScreenSize/2,500),sf::Color::White);
-    textMap["inputName"] = std::make_shared<AniText>("",titleFont,60,sf::Vector2i(horizontalScreenSize/2,600), sf::Color(86,176,255));
-    textMap["proceedInstruction1"] = std::make_shared<AniText>("PRESS ANY BUTTON",titleFont,60,sf::Vector2i(horizontalScreenSize/2,750), sf::Color(86,176,255));
+    textMap["winText"]->setOutlineColor(_borderColour);
+    textMap["scoreText"] = std::make_shared<AniText>("Score: " + std::to_string(_score),titleFont,100,sf::Vector2i(horizontalScreenSize/2,350),sf::Color::White);
+    textMap["inputInstruction"] = std::make_shared<AniText>("Type Your Name:",titleFont,65,sf::Vector2i(horizontalScreenSize/2,500),_borderColour);
+    textMap["inputName"] = std::make_shared<AniText>("",titleFont,60,sf::Vector2i(horizontalScreenSize/2,625), sf::Color::White);
+    textMap["inputName"]->setOutlineThickness(8.f);
+    textMap["inputName"]->setOutlineColor(_borderColour);
+    textMap["proceedInstruction1"] = std::make_shared<AniText>("PRESS ANY BUTTON",titleFont,60,sf::Vector2i(horizontalScreenSize/2,750), _borderColour);
     
     addToAnimGroup(_toWiggle,textMap["winText"]);
     return true;
@@ -25,7 +27,7 @@ void GameOverScreen::handleEvents(sf::Event& event)
     switch (event.type)
         {
         case (sf::Event::TextEntered):
-            if (event.text.unicode < 128 && textMap["inputName"]->getString().getSize() < _maxNameLength){
+            if (event.text.unicode > 31 && event.text.unicode < 128 && textMap["inputName"]->getString().getSize() < _maxNameLength){
                 textMap["inputName"]->setString(textMap["inputName"]->getString() + static_cast<char>(event.text.unicode));
                 textMap["inputName"]->setOrigin(textMap["inputName"]->getGlobalBounds().getSize()/2.f);
             }
@@ -68,8 +70,8 @@ void GameOverScreen::update(sf::Time dt)
     auto wiggleAmount = 1.f;
     auto wiggleRate = 2.f;
     for(auto iter : _toWiggle){ iter->wiggle(wiggleAmount,wiggleRate,dt);};
-    textMap["inputInstruction"]->colourLerp(sf::Color::Black,sf::Color(86,176,255),colorRate,dt);
-    textMap["proceedInstruction1"]->colourLerp(sf::Color::Black,sf::Color(86,176,255),colorRate,dt);
+    textMap["inputInstruction"]->colourLerp(sf::Color::Black,_instructionColour,colorRate,dt);
+    textMap["proceedInstruction1"]->colourLerp(sf::Color::Black,_instructionColour,colorRate,dt);
 }
 
 template <typename T>

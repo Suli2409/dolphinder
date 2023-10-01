@@ -40,6 +40,8 @@ private:
     sf::View baseView{sf::Vector2f(horizontalScreenSize/2,verticalScreenSize/2),
         sf::Vector2f(horizontalScreenSize, verticalScreenSize)};
     
+    sf::Color _instructionColour = sf::Color(86,176,255);
+    sf::Color _borderColour = sf::Color(8,140,255);
     animationGroup _toWiggle;
 
 };
