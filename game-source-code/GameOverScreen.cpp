@@ -51,6 +51,8 @@ void GameOverScreen::handleInputs(sf::Keyboard::Key key, bool state)
             }
             break;
         case sf::Keyboard::Key::Enter:
+            _currScore._playerName = textMap["inputName"]->getString();
+            persistScore();
             if (!state){sm->setNextState(new MainMenu);}
         default:
             break;
@@ -85,4 +87,33 @@ void GameOverScreen::drawObjects(std::map<std::string, T>& map)
 void GameOverScreen::addToAnimGroup(animationGroup& group, animatablePtr target)
 {
     group.push_back(target);
+}
+
+void GameOverScreen::persistScore()
+{
+    using namespace std;
+    ifstream scoreFile("resources/high_scores.txt");
+    auto line = ""s;
+    _highScores.clear();
+    for(auto i = 0; i < 5; i++){
+        getline(scoreFile,line);
+        stringstream s;
+        s << line;
+        auto scoreStr = ""s;
+        auto name = ""s;
+        getline(s,scoreStr,',');
+        getline(s,name);
+        auto score = stoi(scoreStr);
+        _highScores.push_back(Score{name,score});
+    }
+
+    std::sort(_highScores.begin(), _highScores.end());
+    std::reverse(_highScores.begin(), _highScores.end());
+
+    auto pos = std::find_if(_highScores.begin(), _highScores.end(), [](auto score) {
+    return score < _currScore;
+    });
+
+    _highScores.insert(pos, _currScore);
+    _highScores.pop_back();
 }

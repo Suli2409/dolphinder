@@ -2,7 +2,11 @@
 #define GAMEOVERSCREEN_H
 #include <SFML/Graphics.hpp>
 #include <map>
+#include <vector>
 #include <memory>
+#include <fstream>
+#include <sstream>
+#include <string>
 #include "StateManager.h"
 #include "State.h"
 #include "MainMenu.h"
@@ -10,6 +14,15 @@
 class GameOverScreen : public State
 {
 public:
+    struct Score
+    {
+        std::string _playerName;
+        int _playerScore;
+        bool operator<(const Score& rhs) const
+        {
+            return _playerScore < rhs._playerScore;
+        }  
+    }; 
     GameOverScreen(int score, bool winGame);
     bool exit(){return true;}
     virtual bool start() override;
@@ -26,6 +39,7 @@ private:
     template <typename T>
     void drawObjects(std::map<std::string,T>& map);
     void addToAnimGroup(animationGroup& group, animatablePtr target);
+    void persistScore();
     sf::Font titleFont;
     TextMap textMap;
     TextureMap textures;
@@ -34,7 +48,7 @@ private:
 
     const float horizontalScreenSize = 1600.f;
     const float verticalScreenSize = 900.f;
-    int _score;
+    Score _currScore;
     bool _isWinner;
     const int _maxNameLength = 10;
     sf::View baseView{sf::Vector2f(horizontalScreenSize/2,verticalScreenSize/2),
@@ -43,6 +57,7 @@ private:
     sf::Color _instructionColour = sf::Color(86,176,255);
     sf::Color _borderColour = sf::Color(8,140,255);
     animationGroup _toWiggle;
+    std::vector<Score> _highScores;
 
 };
 #endif
