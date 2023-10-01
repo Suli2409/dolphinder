@@ -36,8 +36,11 @@ private:
     const float verticalScreenSize = 900.f;
     int _score;
     bool _isWinner;
+    const int _maxNameLength = 10;
     sf::View baseView{sf::Vector2f(horizontalScreenSize/2,verticalScreenSize/2),
         sf::Vector2f(horizontalScreenSize, verticalScreenSize)};
+    
+    animationGroup _toWiggle;
 
 };
 #endif

@@ -136,6 +136,21 @@ void GamePlay::cameraFollow()
 
 void GamePlay::gameOverSequence(sf::Time dt)
 {
+    if(eh.getAllEnemiesDead()){
+        gameplayView.move((eh.getPlayer().getPos().x - gameplayView.getCenter().x) * dt.asSeconds(), (eh.getPlayer().getPos().y - gameplayView.getCenter().y) * dt.asSeconds());
+        if (gameplayView.getSize().x > _gameOverMaxZoom)
+                gameplayView.zoom(_gameOverZoom);
+
+        if(!_gameOver)
+            gameOverText = AniText("YOU WIN - Press ENTER to continue",titleFont,80,sf::Vector2i(hudView.getSize().x/2.f,hudView.getSize().y/2), sf::Color::White);        
+        _gameOver = true;
+        if(_isContinued){
+            sm->setNextState(new GameOverScreen{_maxScore/_scoreClock.getElapsedTime().asSeconds(),true});
+        }
+        gameplayView.setCenter(eh.getPlayer().getPos());
+        gameOverText.colourLerp(sf::Color::Green, sf::Color::Blue, 5.f, dt);
+        return;
+    }
     // GameOver Handling
     if (!eh.getPlayer().getAlive())
     {   gameplayView.move((eh.getPlayer().getPos().x - gameplayView.getCenter().x) * dt.asSeconds(), (eh.getPlayer().getPos().y - gameplayView.getCenter().y) * dt.asSeconds());
@@ -149,21 +164,6 @@ void GamePlay::gameOverSequence(sf::Time dt)
             sm->setNextState(new GameOverScreen{0,false});
         }
         gameOverText.colourLerp(sf::Color::Red, sf::Color::Blue, 5.f, dt);
-    }
-
-    if(eh.getAllEnemiesDead()){
-        gameplayView.move((eh.getPlayer().getPos().x - gameplayView.getCenter().x) * dt.asSeconds(), (eh.getPlayer().getPos().y - gameplayView.getCenter().y) * dt.asSeconds());
-        if (gameplayView.getSize().x > _gameOverMaxZoom)
-                gameplayView.zoom(_gameOverZoom);
-
-        if(!_gameOver)
-            gameOverText = AniText("YOU WIN - Press ENTER to return",titleFont,80,sf::Vector2i(hudView.getSize().x/2.f,hudView.getSize().y/2), sf::Color::White);        
-        _gameOver = true;
-        if(_isContinued){
-            sm->setNextState(new GameOverScreen{1000,true});
-        }
-        gameplayView.setCenter(eh.getPlayer().getPos());
-        gameOverText.colourLerp(sf::Color::Green, sf::Color::Blue, 5.f, dt);
     }
 }
 
@@ -250,5 +250,5 @@ void GamePlay::buildHud()
     _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(200,hudView.getSize().y * (1.f - _gameViewRatio) * 5/8.f),sf::Color::White));
     _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(290,hudView.getSize().y * (1.f - _gameViewRatio) * 5/8.f),sf::Color::White));
     titleFont.loadFromFile("resources/RobotInvaders.ttf");
-    gameOverText = AniText("PRESS ENTER TO RETURN",titleFont,60,sf::Vector2i(800,hudView.getSize().y-100), sf::Color::White);
+    gameOverText = AniText("Press ENTER to continue",titleFont,60,sf::Vector2i(800,hudView.getSize().y-100), sf::Color::White);
 }

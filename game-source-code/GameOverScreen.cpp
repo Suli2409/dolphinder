@@ -9,13 +9,14 @@ bool GameOverScreen::start()
 {
     titleFont.loadFromFile("resources/RobotInvaders.ttf");
     textMap["winText"] = std::make_shared<AniText>(_isWinner ? "You Win!" : "Game Over",titleFont,150,sf::Vector2i(horizontalScreenSize/2,200),sf::Color::White);
-    textMap["scoreText"] = std::make_shared<AniText>("Score: " + std::to_string(_score),titleFont,100,sf::Vector2i(horizontalScreenSize/2,500),sf::Color::White);
     textMap["winText"]->setOutlineThickness(8.f);
     textMap["winText"]->setOutlineColor(sf::Color(8, 140, 255));
-
+    textMap["scoreText"] = std::make_shared<AniText>("Score: " + std::to_string(_score),titleFont,100,sf::Vector2i(horizontalScreenSize/2,300),sf::Color::White);
+    textMap["inputInstruction"] = std::make_shared<AniText>("Type Your Name:",titleFont,65,sf::Vector2i(horizontalScreenSize/2,500),sf::Color::White);
+    textMap["inputName"] = std::make_shared<AniText>("",titleFont,60,sf::Vector2i(horizontalScreenSize/2,600), sf::Color(86,176,255));
     textMap["proceedInstruction1"] = std::make_shared<AniText>("PRESS ANY BUTTON",titleFont,60,sf::Vector2i(horizontalScreenSize/2,750), sf::Color(86,176,255));
-
-
+    
+    addToAnimGroup(_toWiggle,textMap["winText"]);
     return true;
 }
 
@@ -23,6 +24,12 @@ void GameOverScreen::handleEvents(sf::Event& event)
 {
     switch (event.type)
         {
+        case (sf::Event::TextEntered):
+            if (event.text.unicode < 128 && textMap["inputName"]->getString().getSize() < _maxNameLength){
+                textMap["inputName"]->setString(textMap["inputName"]->getString() + static_cast<char>(event.text.unicode));
+                textMap["inputName"]->setOrigin(textMap["inputName"]->getGlobalBounds().getSize()/2.f);
+            }
+            break;
         default:
             break;
         }
@@ -32,8 +39,18 @@ void GameOverScreen::handleInputs(sf::Keyboard::Key key, bool state)
 {
     switch (key)
         {
+        case sf::Keyboard::Key::BackSpace:
+            {auto erasedText = textMap["inputName"]->getString();
+            if(erasedText.getSize() > 0){
+                erasedText.erase(erasedText.getSize()-1);
+                textMap["inputName"]->setString(erasedText);
+                textMap["inputName"]->setOrigin(textMap["inputName"]->getGlobalBounds().getSize()/2.f);
+            }
+            }
+            break;
+        case sf::Keyboard::Key::Enter:
+            if (!state){sm->setNextState(new MainMenu);}
         default:
-        if (!state){sm->setNextState(new MainMenu);}
             break;
         }
 }
@@ -47,7 +64,12 @@ void GameOverScreen::render()
 
 void GameOverScreen::update(sf::Time dt)
 {   
-
+    auto colorRate = 5.f;
+    auto wiggleAmount = 1.f;
+    auto wiggleRate = 2.f;
+    for(auto iter : _toWiggle){ iter->wiggle(wiggleAmount,wiggleRate,dt);};
+    textMap["inputInstruction"]->colourLerp(sf::Color::Black,sf::Color(86,176,255),colorRate,dt);
+    textMap["proceedInstruction1"]->colourLerp(sf::Color::Black,sf::Color(86,176,255),colorRate,dt);
 }
 
 template <typename T>
