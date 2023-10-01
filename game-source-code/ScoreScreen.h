@@ -38,7 +38,7 @@ private:
     template <typename T>
     void drawObjects(std::map<std::string,T>& map);
     void addToAnimGroup(animationGroup& group, animatablePtr target);
-    void loadPreviousScores();
+    bool loadPreviousScores();
     sf::Font titleFont;
     TextMap textMap;
     TextureMap textures;
