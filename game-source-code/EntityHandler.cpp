@@ -106,7 +106,7 @@ void EntityHandler::removeDeadEntities()
             return dead; 
         }
         ), _enemies.end());
-
+;
     _oxygens.erase(std::remove_if(_oxygens.begin(),_oxygens.end(),
         //check if Entity is dead
         [](oxygenPtr ent)

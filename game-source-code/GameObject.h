@@ -18,6 +18,7 @@ public:
         Guppy,
         Bomber,
         Bomb,
+        Diver,
     };
     GameObject(GameObject::Type type) : _objectType(type) {}
     GameObject::Type getType() { return _objectType; }
