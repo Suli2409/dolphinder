@@ -3,6 +3,7 @@
 GameOverScreen::GameOverScreen(int score, bool winGame) : _isWinner(winGame)
 {
     _currScore._playerScore = score;
+    loadPreviousScores();
 }
 
 bool GameOverScreen::start()
@@ -108,13 +109,25 @@ void GameOverScreen::saveScoreList()
 
 bool GameOverScreen::insertCurrentScore()
 {
+    auto currScore = _currScore;
+    auto pos = std::find_if(_highScores.begin(), _highScores.end(), [currScore](auto score) {
+    return score < currScore;
+    });
+
+    _highScores.insert(pos, _currScore);
+    _highScores.pop_back();
+    return true;
+}
+
+void GameOverScreen::loadPreviousScores()
+{
     using namespace std;
     if (ifstream scoreFile{"resources/high_scores.txt"})
     {
+        try{
         auto line = ""s;
-        _highScores.clear();
-        for (auto i = 0; i < 5; i++)
-        {
+        for (auto i = 0; i < _maxSavedScores; i++)
+            {
                 getline(scoreFile, line);
                 stringstream s;
                 s << line;
@@ -124,19 +137,15 @@ bool GameOverScreen::insertCurrentScore()
                 getline(s, name);
                 auto score = stoi(scoreStr);
                 _highScores.push_back(Score{name, score});
+            }
         }
-    } else {
-        _highScores = std::vector<Score>(5);
-    }
+        catch(...)
+        {
+            cout << "HighScore Data Corrupted, flushing saved scores" << endl;
+            _highScores = std::vector<Score>(_maxSavedScores);
+        }
+    } else {_highScores = std::vector<Score>(_maxSavedScores);}
 
     std::sort(_highScores.begin(), _highScores.end());
     std::reverse(_highScores.begin(), _highScores.end());
-    auto currScore = _currScore;
-    auto pos = std::find_if(_highScores.begin(), _highScores.end(), [currScore](auto score) {
-    return score < currScore;
-    });
-
-    _highScores.insert(pos, _currScore);
-    _highScores.pop_back();
-    return true;
 }

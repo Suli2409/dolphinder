@@ -6,6 +6,7 @@
 #include <memory>
 #include <fstream>
 #include <sstream>
+#include <iostream>
 #include <string>
 #include "StateManager.h"
 #include "State.h"
@@ -40,6 +41,7 @@ private:
     void drawObjects(std::map<std::string,T>& map);
     void addToAnimGroup(animationGroup& group, animatablePtr target);
     void persistScore();
+    void loadPreviousScores();
     bool insertCurrentScore();
     void saveScoreList();
     sf::Font titleFont;
@@ -50,6 +52,7 @@ private:
 
     const float horizontalScreenSize = 1600.f;
     const float verticalScreenSize = 900.f;
+    const int _maxSavedScores = 10;
     Score _currScore;
     bool _isWinner;
     const int _maxNameLength = 10;
