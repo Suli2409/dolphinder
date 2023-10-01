@@ -1,5 +1,5 @@
-#ifndef SPLASHSCREEN_H
-#define SPLASHSCREEN_H
+#ifndef GAMEOVERSCREEN_H
+#define GAMEOVERSCREEN_H
 #include <SFML/Graphics.hpp>
 #include <map>
 #include <memory>
@@ -7,10 +7,10 @@
 #include "State.h"
 #include "MainMenu.h"
 
-class SplashScreen : public State
+class GameOverScreen : public State
 {
 public:
-    SplashScreen(){};
+    GameOverScreen(int score, bool winGame);
     bool exit(){return true;}
     virtual bool start() override;
     virtual void update(sf::Time dt) override;
@@ -34,10 +34,10 @@ private:
 
     const float horizontalScreenSize = 1600.f;
     const float verticalScreenSize = 900.f;
+    int _score;
+    bool _isWinner;
     sf::View baseView{sf::Vector2f(horizontalScreenSize/2,verticalScreenSize/2),
         sf::Vector2f(horizontalScreenSize, verticalScreenSize)};
-    
-    animationGroup _toWiggle;
-    animationGroup _toLerpBlueRed;
+
 };
 #endif
