@@ -1,5 +1,5 @@
-#ifndef GAMEOVERSCREEN_H
-#define GAMEOVERSCREEN_H
+#ifndef SCORESCREEN_H
+#define SCORESCREEN_H
 #include <SFML/Graphics.hpp>
 #include <map>
 #include <vector>
@@ -10,7 +10,7 @@
 #include "State.h"
 #include "MainMenu.h"
 
-class GameOverScreen : public State
+class ScoreScreen : public State
 {
 public:
     struct Score
@@ -22,7 +22,7 @@ public:
             return _playerScore < rhs._playerScore;
         }  
     }; 
-    GameOverScreen(int score, bool winGame);
+    ScoreScreen();
     bool exit(){return true;}
     virtual bool start() override;
     virtual void update(sf::Time dt) override;
