@@ -1,8 +1,8 @@
 #include "GameOverScreen.h"
 
-GameOverScreen::GameOverScreen(int score, bool winGame) : _score(score), _isWinner(winGame)
+GameOverScreen::GameOverScreen(int score, bool winGame) : _isWinner(winGame)
 {
-
+    _currScore._playerScore = score;
 }
 
 bool GameOverScreen::start()
@@ -11,7 +11,7 @@ bool GameOverScreen::start()
     textMap["winText"] = std::make_shared<AniText>(_isWinner ? "You Win!" : "Game Over",titleFont,150,sf::Vector2i(horizontalScreenSize/2,150),sf::Color::White);
     textMap["winText"]->setOutlineThickness(8.f);
     textMap["winText"]->setOutlineColor(_borderColour);
-    textMap["scoreText"] = std::make_shared<AniText>("Score: " + std::to_string(_score),titleFont,100,sf::Vector2i(horizontalScreenSize/2,350),sf::Color::White);
+    textMap["scoreText"] = std::make_shared<AniText>("Score: " + std::to_string(_currScore._playerScore),titleFont,100,sf::Vector2i(horizontalScreenSize/2,350),sf::Color::White);
     textMap["inputInstruction"] = std::make_shared<AniText>("Type Your Name:",titleFont,65,sf::Vector2i(horizontalScreenSize/2,500),_borderColour);
     textMap["inputName"] = std::make_shared<AniText>("",titleFont,60,sf::Vector2i(horizontalScreenSize/2,625), sf::Color::White);
     textMap["inputName"]->setOutlineThickness(8.f);
@@ -51,9 +51,10 @@ void GameOverScreen::handleInputs(sf::Keyboard::Key key, bool state)
             }
             break;
         case sf::Keyboard::Key::Enter:
+            if(!state){
             _currScore._playerName = textMap["inputName"]->getString();
             persistScore();
-            if (!state){sm->setNextState(new MainMenu);}
+            sm->setNextState(new MainMenu);}
         default:
             break;
         }
@@ -91,29 +92,51 @@ void GameOverScreen::addToAnimGroup(animationGroup& group, animatablePtr target)
 
 void GameOverScreen::persistScore()
 {
+    insertCurrentScore();
+    saveScoreList();
+}
+
+void GameOverScreen::saveScoreList()
+{
     using namespace std;
-    ifstream scoreFile("resources/high_scores.txt");
-    auto line = ""s;
-    _highScores.clear();
-    for(auto i = 0; i < 5; i++){
-        getline(scoreFile,line);
-        stringstream s;
-        s << line;
-        auto scoreStr = ""s;
-        auto name = ""s;
-        getline(s,scoreStr,',');
-        getline(s,name);
-        auto score = stoi(scoreStr);
-        _highScores.push_back(Score{name,score});
+    ofstream scoreFile;
+    scoreFile.open("resources/high_scores.txt", std::ofstream::out | std::ofstream::trunc);
+    for(auto iter : _highScores){
+        scoreFile << to_string(iter._playerScore) + "," + iter._playerName + "\n";
+    }
+}
+
+bool GameOverScreen::insertCurrentScore()
+{
+    using namespace std;
+    if (ifstream scoreFile{"resources/high_scores.txt"})
+    {
+        auto line = ""s;
+        _highScores.clear();
+        for (auto i = 0; i < 5; i++)
+        {
+                getline(scoreFile, line);
+                stringstream s;
+                s << line;
+                auto scoreStr = ""s;
+                auto name = ""s;
+                getline(s, scoreStr, ',');
+                getline(s, name);
+                auto score = stoi(scoreStr);
+                _highScores.push_back(Score{name, score});
+        }
+    } else {
+        _highScores = std::vector<Score>(5);
     }
 
     std::sort(_highScores.begin(), _highScores.end());
     std::reverse(_highScores.begin(), _highScores.end());
-
-    auto pos = std::find_if(_highScores.begin(), _highScores.end(), [](auto score) {
-    return score < _currScore;
+    auto currScore = _currScore;
+    auto pos = std::find_if(_highScores.begin(), _highScores.end(), [currScore](auto score) {
+    return score < currScore;
     });
 
     _highScores.insert(pos, _currScore);
     _highScores.pop_back();
+    return true;
 }

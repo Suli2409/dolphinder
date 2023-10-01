@@ -16,8 +16,8 @@ class GameOverScreen : public State
 public:
     struct Score
     {
-        std::string _playerName;
-        int _playerScore;
+        std::string _playerName = "EMPTY";
+        int _playerScore = 0;
         bool operator<(const Score& rhs) const
         {
             return _playerScore < rhs._playerScore;
@@ -40,6 +40,8 @@ private:
     void drawObjects(std::map<std::string,T>& map);
     void addToAnimGroup(animationGroup& group, animatablePtr target);
     void persistScore();
+    bool insertCurrentScore();
+    void saveScoreList();
     sf::Font titleFont;
     TextMap textMap;
     TextureMap textures;
