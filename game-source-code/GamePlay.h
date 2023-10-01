@@ -87,6 +87,9 @@ private:
     const float _gameOverMaxZoom = 500.f;
     const float _gameOverZoom = 0.99;
 
+    const int _maxScore = 6000000;
+    sf::Clock _scoreClock;
+
     void cameraFollow();
     void gameOverSequence(sf::Time dt);
     void renderToWrap(sf::RenderTexture& target, sf::View& view);

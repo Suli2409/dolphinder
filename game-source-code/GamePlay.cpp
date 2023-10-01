@@ -11,6 +11,8 @@ bool GamePlay::start()
     rightScreen.create(rightView.getSize().x,verticalBoundSize,sf::ContextSettings{});
     leftScreen.create(leftView.getSize().x,verticalBoundSize,sf::ContextSettings{});
     
+    _scoreClock.restart();
+
     buildHud();
     buildWorldDecor();
     buildMinimap();
