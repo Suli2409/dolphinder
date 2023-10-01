@@ -30,31 +30,28 @@ public:
     virtual void handleInputs(sf::Keyboard::Key key, bool state) override;
     virtual void render() override;
 private:
-    typedef std::map<std::string, std::shared_ptr<AniText>> TextMap;
-    typedef std::map<std::string, sf::Texture> TextureMap;
-    typedef std::map<std::string, std::shared_ptr<AniSprite>> SpriteMap;
-    typedef std::shared_ptr<Animatable> animatablePtr;
-    typedef std::vector<animatablePtr> animationGroup;
-    template <typename T>
-    void drawObjects(std::map<std::string,T>& map);
-    void addToAnimGroup(animationGroup& group, animatablePtr target);
     bool loadPreviousScores();
-    sf::Font titleFont;
-    TextMap textMap;
-    TextureMap textures;
-    SpriteMap sprites;
+    sf::Font _titleFont;
+    sf::Font _scoreFont;
     StateManager* sm = StateManager::get();
 
     const float horizontalScreenSize = 1600.f;
     const float verticalScreenSize = 900.f;
     const int _maxSavedScores = 10;
+    const float _scoreSpacing = 100.f;
+    const float _scrollSpeed = 10.f;
     sf::View baseView{sf::Vector2f(horizontalScreenSize/2,verticalScreenSize/2),
         sf::Vector2f(horizontalScreenSize, verticalScreenSize)};
+    sf::View scrollingView{sf::Vector2f(0,0),
+            sf::Vector2f(horizontalScreenSize, verticalScreenSize)};
     
     sf::Color _instructionColour = sf::Color(86,176,255);
     sf::Color _borderColour = sf::Color(8,140,255);
-    animationGroup _toWiggle;
+    sf::RectangleShape _headerBackground;
     std::vector<Score> _highScores;
+    std::vector<std::shared_ptr<AniText>> _scoreTexts;
+    std::shared_ptr<AniText> _titleText;
+    std::shared_ptr<AniText> _scrollInstructions;
 
 };
 #endif

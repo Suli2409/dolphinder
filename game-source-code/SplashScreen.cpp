@@ -14,6 +14,8 @@ bool SplashScreen::start()
     textMap["title"]->setOutlineThickness(8.f);
     textMap["title"]->setOutlineColor(sf::Color(8, 140, 255));
     textMap["proceedInstruction1"] = std::make_shared<AniText>("PRESS ANY BUTTON",titleFont,60,sf::Vector2i(horizontalScreenSize/2,750), sf::Color(86,176,255));
+    textMap["proceedInstruction1"]->setOutlineThickness(8.f);
+    textMap["proceedInstruction1"]->setOutlineColor(sf::Color(8, 140, 255));
     textMap["moveInstruction1"] = std::make_shared<AniText>("Use the",titleFont,40,sf::Vector2i(moveInstPos,topInstruction));
     textMap["moveInstruction2"] = std::make_shared<AniText>("keys to move",titleFont,40,sf::Vector2i(moveInstPos,bottomInstruction));
     textMap["aimInstruction1"] = std::make_shared<AniText>("Use the arrow",titleFont,40,sf::Vector2i(aimInstPos,topInstruction));

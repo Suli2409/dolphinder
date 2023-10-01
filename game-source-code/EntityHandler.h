@@ -66,7 +66,7 @@ private:
         {Enemy::EnemyType::Bomber, 0},
         {Enemy::EnemyType::Guppy, 0}
     };
-    int _totalEnemies = 5;
+    int _totalEnemies = 50;
     int _totalEnemiesSpawned = 0;
     int _maxOxygen = 2;
     int _oxygenCount = 0;

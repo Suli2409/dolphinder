@@ -8,17 +8,19 @@ bool MainMenu::start()
     textMap["title"].setOutlineColor(sf::Color(86,176,255));
     textMap["Use the"] = AniText("Use",titleFont,60,sf::Vector2i(500,380), sf::Color(86,176,255));
     textMap["keys to select"] = AniText("to make a selection",titleFont,50,sf::Vector2i(500,630), sf::Color(86,176,255));
-    textMap["winCondition"] = AniText("Defeat 30 Enemies to Win!",titleFont,30,sf::Vector2i(800,850), sf::Color::Green);
+    textMap["winCondition"] = AniText("Defeat 50 Enemies to Win!",titleFont,30,sf::Vector2i(800,850), sf::Color::Green);
     textMap["Press"] = AniText("Press the \"ENTER\" key to proceed",titleFont,50,sf::Vector2i(800,800));
+    textMap["Press"].setOutlineThickness(4.f);
+    textMap["Press"].setOutlineColor(sf::Color(8, 140, 255));
     textMap["START"] = AniText("START",titleFont,60,sf::Vector2i(1300,400), sf::Color::White, AniText::Align::Right);
-    textMap["SCORES"] = AniText("SCORES (WIP)",titleFont,60,sf::Vector2i(1300,500), sf::Color(100,100,100), AniText::Align::Right);
-    textMap["EXIT"] = AniText("EXIT",titleFont,60,sf::Vector2i(1300,600), sf::Color::White, AniText::Align::Right);
+    textMap["SCORES"] = AniText("SCORES",titleFont,60,sf::Vector2i(1300,500), sf::Color::White, AniText::Align::Right);
+    textMap["BACK"] = AniText("BACK",titleFont,60,sf::Vector2i(1300,600), sf::Color::White, AniText::Align::Right);
     textures["wasd"].loadFromFile("resources/WASD.png");
     sprites["wasd"] = AniSprite(textures["wasd"],sf::Vector2f(1,1),sf::Vector2f(500,530),sf::Color(86,176,255));
 
     menuItems.push_back(&textMap["START"]);
-    //menuItems.push_back(&textMap["SCORES"]); //WIP
-    menuItems.push_back(&textMap["EXIT"]);
+    menuItems.push_back(&textMap["SCORES"]);
+    menuItems.push_back(&textMap["BACK"]);
     return true;
 }
 
@@ -49,6 +51,7 @@ void MainMenu::handleInputs(sf::Keyboard::Key key, bool state)
         break;
     case (sf::Keyboard::Enter):
         if (!state && currentMenuItem == 0){sm->setNextState(new GamePlay());}
+        if (!state && currentMenuItem == 1){sm->setNextState(new ScoreScreen());}
         if (!state && currentMenuItem == menuItems.size()-1){sm->setNextState(new SplashScreen());}
         break;
     default:
@@ -65,9 +68,13 @@ void MainMenu::render()
 
 void MainMenu::update(sf::Time dt)
 {
-    for(auto iter : menuItems)
+    for(auto iter : menuItems){
         (*iter).setFillColor(sf::Color::White);
+        (*iter).setOutlineThickness(0.f);
+    }
     menuItems[currentMenuItem]->setFillColor(sf::Color(86,176,255));
+    menuItems[currentMenuItem]->setOutlineThickness(4.f);
+    menuItems[currentMenuItem]->setOutlineColor(sf::Color::White);
     textMap["title"].wiggle(1.f,2.f,dt);
     textMap["Use the"].wiggle(1.f,2.f,dt);
     textMap["keys to select"].wiggle(1.f,2.f,dt);
@@ -76,7 +83,7 @@ void MainMenu::update(sf::Time dt)
     auto fadeOut = 0.5f;
     textMap["Use the"].colourLerp(sf::Color::Black,sf::Color(86,176,255),fadeOut,dt);
     textMap["keys to select"].colourLerp(sf::Color::Black,sf::Color(86,176,255),fadeOut,dt);
-    textMap["Press"].colourLerp(sf::Color::Black,sf::Color::Blue,5.f,dt);
+    textMap["Press"].colourLerp(sf::Color::Black,sf::Color::White,5.f,dt);
     textMap["winCondition"].colourLerp(sf::Color::Black,sf::Color::Green,5.f,dt);
     sprites["wasd"].colourLerp(sf::Color::Black,sf::Color(86,176,255),fadeOut,dt);
 }

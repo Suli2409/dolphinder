@@ -6,6 +6,7 @@
 #include "State.h"
 #include "GamePlay.h"
 #include "SplashScreen.h"
+#include "ScoreScreen.h"
 
 class MainMenu : public State
 {
