@@ -74,7 +74,7 @@ private:
     const sf::Time _laserCooldown = sf::seconds(0.2f);
     const float _laserSpeed = 2000.f;
     const sf::Vector2f _laserDimensions{1.f,1.f};
-    const sf::Vector2f _laserHitbox{50.f,50.f};
+    const sf::Vector2f _laserHitbox{50.f,30.f};
     sf::Time _laserLifetime = sf::seconds(0.5f);
 
     const float _fallingSpeed = 10.f;

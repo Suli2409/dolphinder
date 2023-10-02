@@ -15,7 +15,7 @@ private:
     const sf::Time _bombCooldown = sf::seconds(10.f);
     const float _bombLifetime = 100.f;
     const sf::Vector2f _bombDimensions{2.f,2.f};
-    const sf::Vector2f _bombHitbox{50.f,50.f};
+    const sf::Vector2f _bombHitbox{40.f,40.f};
     sf::Clock _cooldownTimer;
 
     virtual void move(const sf::Vector2f &movement) override;
