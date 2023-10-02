@@ -10,20 +10,21 @@ public:
     enum struct Status{
         Neutral,
         Captured,
-        Falling
+        Falling,
+        Saved,
     };
     Diver(sf::Vector2f position = sf::Vector2f(0.f,0.f));
     virtual void update(sf::Time dt) override;
     sf::Vector2f handleMovement(sf::Time dt);
     Status _status = Status::Neutral;
-    std::shared_ptr<Pirhana> _captor;
-    std::shared_ptr<Player> _savior;
+    sf::Vector2f _captor;
+    std::shared_ptr<sf::Vector2f> _savior;
 private:
     const sf::Vector2f _dimensions{10.f,8.f};
     gameObjPtr _diver;
     const float _bottomOffset = 50.f;
     virtual void move(const sf::Vector2f &movement) override;
     float size = 2.5f;
-    float movementSpeed = 400.f;
+    float movementSpeed = 50.f;
 };
 #endif

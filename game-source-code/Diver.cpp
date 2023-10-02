@@ -16,7 +16,12 @@ Diver::Diver(sf::Vector2f position)
 
 sf::Vector2f Diver::handleMovement(sf::Time dt)
 {   
-    _velocity.x = 0.f;
+    if(_status == Status::Captured){
+        _velocity = _captor - _diver->getPosition();
+    } else {
+        _velocity.x = 1.f;
+        _velocity.y = 0.f;
+    }
     auto movement = _velocity * movementSpeed * dt.asSeconds();
     return movement;
 }

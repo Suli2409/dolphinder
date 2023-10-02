@@ -12,7 +12,7 @@ public:
     virtual void update(sf::Time dt) override;
     sf::Vector2f handleMovement(sf::Time dt);
     //Returns true if target reached
-    bool moveToTarget(sf::Vector2f& target);
+    bool captureTarget(std::shared_ptr<sf::Vector2f> target);
 private:
     const sf::Vector2f _dimensions{8.f,6.f};
     void fireMissile();
@@ -24,8 +24,11 @@ private:
     const sf::Vector2f _missileHitbox{5.f,5.f};
     sf::Clock _cooldownTimer;
     bool _movingToTarget = false;
+    bool _isCapturing = false;
     virtual void move(const sf::Vector2f &movement) override;
     float size = 2.5f;
     float movementSpeed = 100.f;
+    const float _targetingSpeed = 500.f;
+    const float _captureSpeed = 20.f;
 };
 #endif

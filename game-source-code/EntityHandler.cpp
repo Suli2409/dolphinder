@@ -97,9 +97,15 @@ void EntityHandler::update(sf::Time dt)
         }
     }
 
+    for(auto humanoidIter : _humanoids)
+    {
+        humanoidIter->update(dt);
+    }
+
     runSpawnCycle();
     spawnOxygen();
     spawnHumanoid();
+    runAbductionCycle();
     removeDeadEntities();
 }
 
@@ -116,7 +122,19 @@ void EntityHandler::removeDeadEntities()
             return dead; 
         }
         ), _enemies.end());
-;
+
+    _pirhanaList.erase(std::remove_if(_pirhanaList.begin(),_pirhanaList.end(),
+        //check if Entity is dead
+        [](enemyPtr ent)
+        {
+            auto dead = !(ent->getAlive());
+            if(dead){
+                ent.reset();
+            }
+            return dead; 
+        }
+    ), _pirhanaList.end());
+
     _oxygens.erase(std::remove_if(_oxygens.begin(),_oxygens.end(),
         //check if Entity is dead
         [](oxygenPtr ent)
@@ -191,8 +209,12 @@ EntityHandler::enemyPtr EntityHandler::enemyFactory(Enemy::EnemyType type)
     switch (type)
     {
     case Enemy::EnemyType::Pirhana:
-        enemy = std::make_shared<Pirhana>(Pirhana(getRandomPosition()));
+        {
+        auto pirhana = std::make_shared<Pirhana>(Pirhana(getRandomPosition()));
+        enemy = pirhana;
+        _pirhanaList.push_back(pirhana);
         break;
+        }
     case Enemy::EnemyType::Grouper:
         enemy = std::make_shared<Grouper>(Grouper(getRandomPosition()));
         break; 
@@ -200,9 +222,13 @@ EntityHandler::enemyPtr EntityHandler::enemyFactory(Enemy::EnemyType type)
         enemy = std::make_shared<Bomber>(Bomber(getRandomPosition(), player));
         break; 
     default:
+        {
         throw std::runtime_error("Invalid/Unspawnable Enemy Type ... Spawning Pirhana");;
-        enemy = std::make_shared<Pirhana>(Pirhana(getRandomPosition()));
+        auto pirhana = std::make_shared<Pirhana>(Pirhana(getRandomPosition()));
+        enemy = pirhana;
+        _pirhanaList.push_back(pirhana);
         break;
+        }
     }
     return enemy;
 }
@@ -224,5 +250,14 @@ void EntityHandler::runSpawnCycle()
 
     if(!spawnEnemyOfType(type)){
         spawnEnemyOfType(Enemy::EnemyType::Pirhana);
+    }
+}
+
+void EntityHandler::runAbductionCycle()
+{
+    //TODO: Random human selection: auto selectedHumanoid = rand() % _humanoids.size();
+    if(_pirhanaList.size() > 0 && _pirhanaList.front()->captureTarget(std::make_shared<sf::Vector2f>(_humanoids.back()->getHitbox().getPosition()))){
+        _humanoids.back()->_status = Diver::Status::Captured;
+        _humanoids.back()->_captor = _pirhanaList.front()->getHitbox().getPosition();
     }
 }

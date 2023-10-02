@@ -50,6 +50,7 @@ private:
     void spawnOxygen();
     void spawnHumanoid();
     void runSpawnCycle();
+    void runAbductionCycle();
     sf::Clock _cooldownTimer;
     sf::Time _spawnCooldown = sf::seconds(1.0f);
     sf::Clock _oxygenSpawnTimer;
@@ -58,9 +59,9 @@ private:
 
     const std::map<Enemy::EnemyType,int> _maxEnemyOfType = 
     {
-        {Enemy::EnemyType::Pirhana, 15},
-        {Enemy::EnemyType::Grouper, 4},
-        {Enemy::EnemyType::Bomber, 3},
+        {Enemy::EnemyType::Pirhana, 3},
+        {Enemy::EnemyType::Grouper, 0},
+        {Enemy::EnemyType::Bomber, 0},
         {Enemy::EnemyType::Guppy, 0}
     };
 
@@ -76,7 +77,11 @@ private:
 
     int _maxOxygen = 2;
     int _oxygenCount = 0;
+
     int _maxHumanoids = 4;
     int _humanoidCount = 0;
+    std::vector<std::shared_ptr<Pirhana>> _pirhanaList;
+    sf::Clock _humanoidAbductionTimer;
+    sf::Time _humanoidAbductionCooldown = sf::seconds(10.0f);
 };
 #endif

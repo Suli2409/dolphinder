@@ -17,8 +17,9 @@ Pirhana::Pirhana(sf::Vector2f position) : Enemy(EnemyType::Pirhana)
 sf::Vector2f Pirhana::handleMovement(sf::Time dt)
 {   
     //Move towards player
-    _velocity = directionToPlayer();
-
+    if(!_movingToTarget && !_isCapturing){
+        _velocity = directionToPlayer();
+    }
     alignEnemy();
     auto movement = _velocity * movementSpeed * dt.asSeconds();
     return movement;
@@ -68,16 +69,21 @@ void Pirhana::move(const sf::Vector2f &movement)
     _hitbox.move(movement);
 }
 
-bool Pirhana::moveToTarget(sf::Vector2f& target)
+bool Pirhana::captureTarget(std::shared_ptr<sf::Vector2f> target)
 {
-    auto direction = target - _enemy->getPosition();
+    auto direction = *target - _enemy->getPosition();
     auto distance = sqrt((direction.x*direction.x + direction.y*direction.y));
-    if(distance > 0){
+    if(distance > 5.f && !_isCapturing){
         _movingToTarget = true;
-        move(direction/distance);
+        movementSpeed = _targetingSpeed;
+        _velocity = direction/distance;
         return false;
     } else {
         _movingToTarget = false;
+        _isCapturing = true;
+        movementSpeed = _captureSpeed;
+        _velocity.x = 0.f;
+        _velocity.y = -1.f;
         return true;
     }
 }
