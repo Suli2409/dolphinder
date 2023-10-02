@@ -13,25 +13,27 @@ public:
         setString(text);
         setFont(font);
         setCharacterSize(size);
+        realign(align);
+        setPosition(sf::Vector2f(position));
+        setFillColor(color);
+    }
+    void realign(AniText::Align align)
+    {
+        auto textBounds = getLocalBounds();
         switch (align)
         {
         case AniText::Align::Centre:
-            {
-            auto textBounds = getLocalBounds();
             setOrigin(textBounds.left + textBounds.width/2.f, textBounds.top  + textBounds.height/2.f);
             break;
-            }
         case AniText::Align::Left:
-            setOrigin(0, getLocalBounds().getSize().y / 2);
+            setOrigin(textBounds.left, textBounds.top + textBounds.height/2.f);
             break;
         case AniText::Align::Right:
-            setOrigin(getLocalBounds().getSize().x, getLocalBounds().getSize().y / 2);
+            setOrigin(textBounds.left + textBounds.width, textBounds.top + textBounds.height/2.f);
             break;
         default:
             break;
         }
-        setPosition(sf::Vector2f(position));
-        setFillColor(color);
     }
     virtual void wiggle(float wiggleAmount, float speed, sf::Time dt) override
     {

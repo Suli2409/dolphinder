@@ -25,6 +25,7 @@ bool GamePlay::start()
 void GamePlay::update(sf::Time dt)
 {
     eh.update(dt);
+    scoreUpdate(dt);
     cameraFollow();
     gameOverSequence(dt);
     _shieldIcons[eh.getPlayer().getShieldCount()-1].setScale(eh.getPlayer().getShieldRemaining(),eh.getPlayer().getShieldRemaining());
@@ -254,7 +255,24 @@ void GamePlay::buildHud()
     _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(290,hudView.getSize().y * (1.f - _gameViewRatio) * 5/8.f),sf::Color::White));
     titleFont.loadFromFile("resources/RobotInvaders.ttf");
     gameOverText = AniText("Press ENTER to continue",titleFont,60,sf::Vector2i(800,hudView.getSize().y-100), sf::Color::White);
-    _scoreText = AniText("0",titleFont,60,sf::Vector2i(1200 + (borderSize * 2.5f), hudView.getSize().y * (1.f - _gameViewRatio)/2), sf::Color::White);
-    _scoreText.setPosition(1400,180);
-    _scoreAdderText = AniText("",titleFont,60,sf::Vector2i(borderSize * 2.5f, hudView.getSize().y * (1.f - _gameViewRatio) * 0.2f), sf::Color::White);
+    _scoreText = AniText("0",titleFont,60,sf::Vector2i(1400,hudView.getSize().y * (1.f - _gameViewRatio) * 0.5f), sf::Color::White);
+    _scoreAdderText = AniText("",titleFont,60,sf::Vector2i(1400,hudView.getSize().y * (1.f - _gameViewRatio) * 0.3f), sf::Color::White);
+}
+
+void GamePlay::scoreUpdate(sf::Time dt)
+{
+    auto currentScore = eh.getScore();
+    if(currentScore > _pastScore){
+        _scoreText.setString(std::to_string(currentScore));
+        _scoreAdderText.setString("+" + std::to_string(currentScore - _pastScore));
+        _scoreAdderText.setFillColor(sf::Color::Green);
+    }
+    if(currentScore < _pastScore){
+        _scoreText.setString(std::to_string(currentScore));
+        _scoreAdderText.setString("-" + std::to_string(_pastScore - currentScore));
+        _scoreAdderText.setFillColor(sf::Color::Red);
+    }
+    _pastScore = currentScore;
+    _scoreText.realign(AniText::Align::Centre);
+    _scoreAdderText.colourLerp(sf::Color::Transparent,sf::Color::Transparent,1.f,dt);
 }

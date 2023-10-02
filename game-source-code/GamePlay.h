@@ -95,6 +95,7 @@ private:
     int _pastScore = 0;
 
     void cameraFollow();
+    void scoreUpdate(sf::Time dt);
     void gameOverSequence(sf::Time dt);
     void renderToWrap(sf::RenderTexture& target, sf::View& view);
     void renderGameView();
