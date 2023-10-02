@@ -59,9 +59,9 @@ private:
 
     const std::map<Enemy::EnemyType,int> _maxEnemyOfType = 
     {
-        {Enemy::EnemyType::Pirhana, 3},
-        {Enemy::EnemyType::Grouper, 0},
-        {Enemy::EnemyType::Bomber, 0},
+        {Enemy::EnemyType::Pirhana, 4},
+        {Enemy::EnemyType::Grouper, 1},
+        {Enemy::EnemyType::Bomber, 2},
         {Enemy::EnemyType::Guppy, 0}
     };
 

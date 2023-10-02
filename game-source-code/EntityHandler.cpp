@@ -146,6 +146,18 @@ void EntityHandler::removeDeadEntities()
             return dead; 
         }
         ), _oxygens.end());
+
+    _humanoids.erase(std::remove_if(_humanoids.begin(),_humanoids.end(),
+        //check if Entity is dead
+        [](humanoidPtr ent)
+        {
+            auto dead = !(ent->getAlive());
+            if(dead){
+                ent.reset();
+            }
+            return dead; 
+        }
+        ), _humanoids.end());
 }
 
 bool EntityHandler::spawnEnemyOfType(Enemy::EnemyType type)
@@ -259,5 +271,6 @@ void EntityHandler::runAbductionCycle()
     if(_pirhanaList.size() > 0 && _pirhanaList.front()->captureTarget(std::make_shared<sf::Vector2f>(_humanoids.back()->getHitbox().getPosition()))){
         _humanoids.back()->_status = Diver::Status::Captured;
         _humanoids.back()->_captor = _pirhanaList.front();
+        _humanoids.back()->_savior = player;
     }
 }

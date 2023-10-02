@@ -17,7 +17,7 @@ public:
     sf::Vector2f handleMovement(sf::Time dt);
     Status _status = Status::Neutral;
     std::shared_ptr<Pirhana> _captor;
-    std::shared_ptr<Entity> _savior;
+    std::shared_ptr<Player> _savior;
 private:
     const sf::Vector2f _dimensions{10.f,8.f};
     gameObjPtr _diver;

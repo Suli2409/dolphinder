@@ -31,6 +31,6 @@ private:
     float size = 2.5f;
     float movementSpeed = 100.f;
     const float _targetingSpeed = 500.f;
-    const float _captureSpeed = 20.f;
+    const float _captureSpeed = 75.f;
 };
 #endif

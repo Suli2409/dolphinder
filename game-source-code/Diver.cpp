@@ -35,8 +35,17 @@ sf::Vector2f Diver::handleMovement(sf::Time dt)
         {
             killEntity();
         }
+        if(_savior->checkCollision(getHitbox()))
+        {
+            _status = Status::Saved;
+        }
         _velocity.x = 0.f;
         _velocity.y = 1.f;
+        break;
+    case Status::Saved:
+        if(_savior != nullptr){
+            _velocity = _savior->getHitbox().getPosition() - _diver->getPosition();
+        }
         break;
     default:
         _velocity.x = 1.f;
