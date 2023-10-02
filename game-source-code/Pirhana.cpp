@@ -17,7 +17,7 @@ Pirhana::Pirhana(sf::Vector2f position) : Enemy(EnemyType::Pirhana)
 sf::Vector2f Pirhana::handleMovement(sf::Time dt)
 {   
     //Move towards player
-    if(!_movingToTarget && !_isCapturing){
+    if(_status == Status::Neutral || _status == Status::Mutated){
         _velocity = directionToPlayer();
     }
     alignEnemy();
@@ -39,7 +39,9 @@ void Pirhana::update(sf::Time dt)
         ), _childrenEntities.end());
     if(!_isDying){
         move(handleMovement(dt));
-        fireMissile();
+        if(_status == Status::Neutral || _status == Status::Mutated){
+            fireMissile();
+        }
     }
     checkBounds();
     wrapAround();
@@ -83,24 +85,30 @@ bool Pirhana::captureTarget(std::shared_ptr<sf::Vector2f> target)
     auto directionY = target->y - currPosition.y;
     auto direction = sf::Vector2f(directionX,directionY);
     auto distance = sqrt((direction.x*direction.x + direction.y*direction.y));
-    if(distance > 5.f && !_isCapturing){
-        _movingToTarget = true;
+    if(distance > 5.f && _status != Status::Capturing){
+        _status = Status::Targeting;
         movementSpeed = _targetingSpeed;
         _velocity = direction/distance;
         return false;
-    } else {
-        _movingToTarget = false;
-        _isCapturing = true;
+    } else if(_status != Status::Mutated){
+        _status = Status::Capturing;
         movementSpeed = _captureSpeed;
         _velocity.x = 0.f;
         _velocity.y = -1.f;
-        return true;
+        if(_enemy->getPosition().y <= -_bounds->height/2.f + 100){
+            _status = Status::Mutated;
+            movementSpeed = _mutatedSpeed;
+            _enemy->scale(2.5f,2.5f);
+            _missileCooldown = sf::seconds(0.3f);
+            _missileSpeed = 800.f;
+        }
     }
+    return true;
 }
 
-bool Pirhana::isCapturing()
+Pirhana::Status Pirhana::getStatus() const
 {
-    return _isCapturing;
+    return _status;
 }
 
 void Pirhana::killEntity()
@@ -113,5 +121,5 @@ void Pirhana::killEntity()
     if(_childrenEntities.size() == 0){
         setDead();
     }
-    _isCapturing = false;
+    _status = Status::Neutral;
 }

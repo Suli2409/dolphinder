@@ -24,10 +24,14 @@ sf::Vector2f Diver::handleMovement(sf::Time dt)
     switch (_status)
     {
     case Status::Captured:
-        if(_captor == nullptr || !_captor->isCapturing()){
+        if(_captor == nullptr || _captor->getStatus() != Pirhana::Status::Capturing){
             _status = Status::Falling;
         } else {
             _velocity = _captor->getHitbox().getPosition() - _diver->getPosition();
+        }
+
+        if(_captor != nullptr && _captor->getStatus() == Pirhana::Status::Mutated){
+            killEntity();
         }
         break;
     case Status::Falling:
@@ -45,6 +49,10 @@ sf::Vector2f Diver::handleMovement(sf::Time dt)
     case Status::Saved:
         if(_savior != nullptr){
             _velocity = _savior->getHitbox().getPosition() - _diver->getPosition();
+        }
+        if(_diver->getPosition().y > _bounds->height/2.f - _bottomOffset)
+        {
+            _status = Status::Neutral;
         }
         break;
     default:
