@@ -4,9 +4,9 @@ Diver::Diver(sf::Vector2f position)
 { 
     _diver = std::make_shared<GameObject>(GameObject(GameObject::Type::Diver));
     _gameObjects.push_back(_diver);
+    _diver->setScale(-size,size);
     _diver->setOrigin(_diver->getScale()/2.f);
     _diver->setPosition(position.x,position.y - _bottomOffset);
-    _diver->setScale(-size,size);
 
     _hitbox.setSize(_dimensions);
     _hitbox.setOrigin(_hitbox.getSize().x/2,_hitbox.getSize().y/2);
@@ -27,7 +27,7 @@ sf::Vector2f Diver::handleMovement(sf::Time dt)
         if(_captor == nullptr || _captor->getStatus() != Pirhana::Status::Capturing){
             _status = Status::Falling;
         } else {
-            _velocity = _captor->getHitbox().getPosition() - _diver->getPosition();
+            _velocity = (_captor->getHitbox().getPosition() + _capturedPosition) - _diver->getPosition();
         }
 
         if(_captor != nullptr && _captor->getStatus() == Pirhana::Status::Mutated){
@@ -48,7 +48,7 @@ sf::Vector2f Diver::handleMovement(sf::Time dt)
         break;
     case Status::Saved:
         if(_savior != nullptr){
-            _velocity = _savior->getHitbox().getPosition() - _diver->getPosition();
+            _velocity = (_savior->getObjects()[0]->getPosition() + _capturedPosition) - _diver->getPosition();
         }
         if(_diver->getPosition().y > _bounds->height/2.f - _bottomOffset)
         {

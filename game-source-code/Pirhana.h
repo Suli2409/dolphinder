@@ -19,6 +19,7 @@ public:
     virtual void update(sf::Time dt) override;
     sf::Vector2f handleMovement(sf::Time dt);
     Status getStatus() const;
+    void setStatusNeutral();
     virtual void killEntity() override;
     //Returns true if target reached
     bool captureTarget(std::shared_ptr<sf::Vector2f> target);

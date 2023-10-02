@@ -100,6 +100,16 @@ void EntityHandler::update(sf::Time dt)
     for(auto humanoidIter : _humanoids)
     {
         humanoidIter->update(dt);
+        for(auto laserIter : player->getLasers()){
+        if(humanoidIter->checkCollision(laserIter->getHitbox())){
+            if(humanoidIter->_status == Diver::Status::Captured)
+            {
+                humanoidIter->_captor->setStatusNeutral();
+            }
+            humanoidIter->killEntity();
+            _humanoidCount--;
+        }
+    }
     }
 
     runSpawnCycle();
@@ -276,10 +286,15 @@ void EntityHandler::runAbductionCycle()
             return;
             }
         }
-        if(_pirhanaList.front()->captureTarget(std::make_shared<sf::Vector2f>(_humanoids.back()->getHitbox().getPosition()))){
-            _humanoids.back()->_status = Diver::Status::Captured;
-            _humanoids.back()->_captor = _pirhanaList.front();
-            _humanoids.back()->_savior = player;
+
+        if(_humanoids.size() <= 0){
+        return;
+        }
+
+        if(_pirhanaList.front()->captureTarget(std::make_shared<sf::Vector2f>(_humanoids.front()->getHitbox().getPosition()))){
+            _humanoids.front()->_status = Diver::Status::Captured;
+            _humanoids.front()->_captor = _pirhanaList.front();
+            _humanoids.front()->_savior = player;
         }
     }
 }

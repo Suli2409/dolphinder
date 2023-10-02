@@ -97,8 +97,10 @@ bool Pirhana::captureTarget(std::shared_ptr<sf::Vector2f> target)
         _velocity.y = -1.f;
         if(_enemy->getPosition().y <= -_bounds->height/2.f + 100){
             _status = Status::Mutated;
+            //TODO: make const float for each states
             movementSpeed = _mutatedSpeed;
             _enemy->scale(2.5f,2.5f);
+            _hitbox.scale(2.5f,2.5f);
             _missileCooldown = sf::seconds(0.3f);
             _missileSpeed = 800.f;
         }
@@ -121,5 +123,10 @@ void Pirhana::killEntity()
     if(_childrenEntities.size() == 0){
         setDead();
     }
+    _status = Status::Neutral;
+}
+
+void Pirhana::setStatusNeutral()
+{
     _status = Status::Neutral;
 }
