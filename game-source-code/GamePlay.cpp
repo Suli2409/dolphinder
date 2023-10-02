@@ -11,6 +11,8 @@ bool GamePlay::start()
     rightScreen.create(rightView.getSize().x,verticalBoundSize,sf::ContextSettings{});
     leftScreen.create(leftView.getSize().x,verticalBoundSize,sf::ContextSettings{});
     
+    _scoreClock.restart();
+
     buildHud();
     buildWorldDecor();
     buildMinimap();
@@ -50,8 +52,8 @@ void GamePlay::handleInputs(sf::Keyboard::Key key, bool state)
     switch (key)
         {
         case sf::Keyboard::Key::Enter:
-            if(gameOver && !state)
-                sm->setNextState(new MainMenu);
+            if(_gameOver && !state)
+                _isContinued = true;
             break;
         case sf::Keyboard::Key::LShift:
             eh.getPlayer().activateShield();
@@ -74,7 +76,7 @@ void GamePlay::render()
 
     //GameOver Handling
     sm->context.window->setView(hudView);
-    if(gameOver)
+    if(_gameOver)
         sm->context.window->draw(gameOverText);
     sm->context.window->setView(sm->context.window->getDefaultView());
 }
@@ -108,6 +110,7 @@ void GamePlay::renderHUD()
         sm->context.window->draw(_shieldIcons[shieldIcon]);
     }
     _oxygenIndicator.setScale(eh.getPlayer().getOxygenRemaining(),1.f);
+    
     sm->context.window->draw(_oxygenIndicator);
     sm->context.window->draw(_oxygenIndicatorBorder);
 }
@@ -134,27 +137,34 @@ void GamePlay::cameraFollow()
 
 void GamePlay::gameOverSequence(sf::Time dt)
 {
-    // GameOver Handling
-    if (!eh.getPlayer().getAlive())
-    {   gameplayView.move((eh.getPlayer().getPos().x - gameplayView.getCenter().x) * dt.asSeconds(), (eh.getPlayer().getPos().y - gameplayView.getCenter().y) * dt.asSeconds());
-        if (gameplayView.getRotation() < _gameOverRotation)
-                gameplayView.rotate(5.f * dt.asSeconds());
-        if (gameplayView.getSize().x > _gameOverMaxZoom)
-                gameplayView.zoom(_gameOverZoom);
-        gameOver = true;
-        gameOverText.colourLerp(sf::Color::Red, sf::Color::Blue, 5.f, dt);
-    }
-
     if(eh.getAllEnemiesDead()){
         gameplayView.move((eh.getPlayer().getPos().x - gameplayView.getCenter().x) * dt.asSeconds(), (eh.getPlayer().getPos().y - gameplayView.getCenter().y) * dt.asSeconds());
         if (gameplayView.getSize().x > _gameOverMaxZoom)
                 gameplayView.zoom(_gameOverZoom);
 
-        if(!gameOver)
-            gameOverText = AniText("YOU WIN - Press ENTER to return",titleFont,80,sf::Vector2i(hudView.getSize().x/2.f,hudView.getSize().y/2), sf::Color::White);        
-        gameOver = true;
+        if(!_gameOver)
+            gameOverText = AniText("YOU WIN - Press ENTER to continue",titleFont,80,sf::Vector2i(hudView.getSize().x/2.f,hudView.getSize().y/2), sf::Color::White);        
+        _gameOver = true;
+        if(_isContinued){
+            sm->setNextState(new GameOverScreen{static_cast<int>(_maxScore/_scoreClock.getElapsedTime().asSeconds()),true});
+        }
         gameplayView.setCenter(eh.getPlayer().getPos());
         gameOverText.colourLerp(sf::Color::Green, sf::Color::Blue, 5.f, dt);
+        return;
+    }
+    // GameOver Handling
+    if (!eh.getPlayer().getAlive())
+    {   gameplayView.move((eh.getPlayer().getPos().x - gameplayView.getCenter().x) * dt.asSeconds(), (eh.getPlayer().getPos().y - gameplayView.getCenter().y) * dt.asSeconds());
+        if (gameplayView.getRotation() < _gameOverRotation)
+                gameplayView.rotate(5.f * dt.asSeconds());
+        if (gameplayView.getSize().x > _gameOverMaxZoom){
+                gameplayView.zoom(_gameOverZoom);
+        }
+        _gameOver = true;
+        if(_isContinued){
+            sm->setNextState(new GameOverScreen{0,false});
+        }
+        gameOverText.colourLerp(sf::Color::Red, sf::Color::Blue, 5.f, dt);
     }
 }
 
@@ -241,5 +251,5 @@ void GamePlay::buildHud()
     _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(200,hudView.getSize().y * (1.f - _gameViewRatio) * 5/8.f),sf::Color::White));
     _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(290,hudView.getSize().y * (1.f - _gameViewRatio) * 5/8.f),sf::Color::White));
     titleFont.loadFromFile("resources/RobotInvaders.ttf");
-    gameOverText = AniText("PRESS ENTER TO RETURN",titleFont,60,sf::Vector2i(800,hudView.getSize().y-100), sf::Color::White);
+    gameOverText = AniText("Press ENTER to continue",titleFont,60,sf::Vector2i(800,hudView.getSize().y-100), sf::Color::White);
 }
