@@ -4,6 +4,7 @@ EntityHandler::EntityHandler()
 {
     _randomNumGen = std::mt19937(_seed());
     _distEnem = std::uniform_int_distribution<int>(0, 100);
+    srand(_seed());
 }
 
 bool EntityHandler::addEnemy(enemyPtr entity)
@@ -116,7 +117,9 @@ void EntityHandler::update(sf::Time dt)
     runSpawnCycle();
     spawnOxygen();
     spawnHumanoid();
-    runAbductionCycle();
+    if(_humanoidAbductionTimer.getElapsedTime() >= _humanoidAbductionCooldown){
+        runAbductionCycle();
+    }
     removeDeadEntities();
 }
 
@@ -278,18 +281,23 @@ void EntityHandler::runSpawnCycle()
 
 void EntityHandler::runAbductionCycle()
 {
-    //TODO: Random human selection: auto selectedHumanoid = rand() % _humanoids.size();
+    if(_humanoids.size() <= 0){
+            return;
+    }
+
+    if(_humanoids.front()->confirmLanded()){
+            _humanoidAbductionTimer.restart();
+            _pirhanaList.front()->setStatusNeutral();
+            return;
+    }
+
     if(_pirhanaList.size() > 0)
     {
         if(_pirhanaList.front()->getStatus() == Pirhana::Status::Mutated){
             std::swap(_pirhanaList.back(),_pirhanaList.front());
             if(_pirhanaList.front()->getStatus() == Pirhana::Status::Mutated){
-            return;
+                return;
             }
-        }
-
-        if(_humanoids.size() <= 0){
-        return;
         }
 
         if(_pirhanaList.front()->captureTarget(std::make_shared<sf::Vector2f>(_humanoids.front()->getHitbox().getPosition()))){

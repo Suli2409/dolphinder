@@ -11,11 +11,13 @@ public:
         Captured,
         Falling,
         Saved,
+        Landed,
     };
     Diver(sf::Vector2f position = sf::Vector2f(0.f,0.f));
     virtual void update(sf::Time dt) override;
     sf::Vector2f handleMovement(sf::Time dt);
     Status _status = Status::Neutral;
+    bool confirmLanded();
     std::shared_ptr<Pirhana> _captor;
     std::shared_ptr<Player> _savior;
 private:

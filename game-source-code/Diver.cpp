@@ -52,7 +52,7 @@ sf::Vector2f Diver::handleMovement(sf::Time dt)
         }
         if(_diver->getPosition().y > _bounds->height/2.f - _bottomOffset)
         {
-            _status = Status::Neutral;
+            _status = Status::Landed;
         }
         break;
     default:
@@ -76,4 +76,13 @@ void Diver::move(const sf::Vector2f &movement)
 {
     _diver->move(movement);
     _hitbox.move(movement);
+}
+
+bool Diver::confirmLanded()
+{
+    if(_status == Status::Landed){
+        _status = Status::Neutral;
+        return true;
+    }
+    return false;
 }
