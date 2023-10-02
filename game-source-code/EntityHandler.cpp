@@ -1,5 +1,5 @@
 #include "EntityHandler.h"
-//TODO: Make a combined entityPtr list for generalised death handling/rendering
+//TODO: return catching for addEntites, generalised method for adding any entity
 EntityHandler::EntityHandler()
 {
     _randomNumGen = std::mt19937(_seed());
@@ -28,6 +28,13 @@ bool EntityHandler::addOxygen(oxygenPtr oxygen)
     return true;
 }
 
+bool EntityHandler::addHumanoid(humanoidPtr humanoid)
+{
+    _humanoids.push_back(std::move(humanoid));
+    _humanoids.back()->setBounds(*_bounds);
+    return true;
+}
+
 Player& EntityHandler::getPlayer()
 {   
     return *player;
@@ -38,6 +45,7 @@ std::list<EntityHandler::entityPtr> EntityHandler::getEntities()
     auto entityList = std::list<entityPtr>();
     entityList.insert(entityList.end(), _enemies.begin(), _enemies.end());
     entityList.insert(entityList.end(), _oxygens.begin(), _oxygens.end());
+    entityList.insert(entityList.end(), _humanoids.begin(), _humanoids.end());
     return entityList;
 }
 
@@ -50,6 +58,7 @@ void EntityHandler::setBounds(sf::FloatRect currBounds)
 
 void EntityHandler::update(sf::Time dt)
 {
+    //TODO: Split into discernable separate methods
     player->update(dt);
     _playerPos->x = player->getPos().x;
     _playerPos->y = player->getPos().y;
@@ -88,8 +97,9 @@ void EntityHandler::update(sf::Time dt)
         }
     }
 
-    spawnCycle();
+    runSpawnCycle();
     spawnOxygen();
+    spawnHumanoid();
     removeDeadEntities();
 }
 
@@ -134,10 +144,18 @@ bool EntityHandler::spawnEnemyOfType(Enemy::EnemyType type)
 
 void EntityHandler::spawnOxygen()
 {
-        if(_oxygenCount < _maxOxygen && _oxygenSpawnTimer.getElapsedTime() > _oxygenSpawnCooldown){
+    if(_oxygenCount < _maxOxygen && _oxygenSpawnTimer.getElapsedTime() > _oxygenSpawnCooldown){
         addOxygen(std::make_unique<Oxygen>(Oxygen(getRandomPosition().x, *_bounds)));
         _oxygenCount++;
         _oxygenSpawnTimer.restart();
+    }
+}
+
+void EntityHandler::spawnHumanoid()
+{
+    if(_humanoidCount < _maxHumanoids){
+        addHumanoid(std::make_unique<Diver>(Diver(sf::Vector2f(getRandomPosition().x, _bounds->height/2.f))));
+        _humanoidCount++;
     }
 }
 
@@ -189,7 +207,7 @@ EntityHandler::enemyPtr EntityHandler::enemyFactory(Enemy::EnemyType type)
     return enemy;
 }
 
-void EntityHandler::spawnCycle()
+void EntityHandler::runSpawnCycle()
 {
     auto enemChance = _distEnem(_randomNumGen);
     auto type = Enemy::EnemyType::Pirhana;

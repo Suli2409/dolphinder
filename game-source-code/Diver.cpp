@@ -5,7 +5,7 @@ Diver::Diver(sf::Vector2f position)
     _diver = std::make_shared<GameObject>(GameObject(GameObject::Type::Diver));
     _gameObjects.push_back(_diver);
     _diver->setOrigin(_diver->getScale()/2.f);
-    _diver->setPosition(position);
+    _diver->setPosition(position.x,position.y - _bottomOffset);
     _diver->setScale(-size,size);
 
     _hitbox.setSize(_dimensions);
@@ -16,8 +16,7 @@ Diver::Diver(sf::Vector2f position)
 
 sf::Vector2f Diver::handleMovement(sf::Time dt)
 {   
-    //Move towards player
-    _velocity.x = 1.f;
+    _velocity.x = 0.f;
     auto movement = _velocity * movementSpeed * dt.asSeconds();
     return movement;
 }

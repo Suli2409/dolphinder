@@ -10,6 +10,7 @@
 #include "Bomber.h"
 #include "Player.h"
 #include "Oxygen.h"
+#include "Diver.h"
 
 class EntityHandler
 { 
@@ -17,11 +18,13 @@ public:
     typedef std::shared_ptr<Enemy> enemyPtr;
     typedef std::shared_ptr<Player> playerPtr;
     typedef std::shared_ptr<Oxygen> oxygenPtr;
+    typedef std::shared_ptr<Diver> humanoidPtr;
     typedef std::shared_ptr<Entity> entityPtr;
     EntityHandler();
     bool addEnemy(enemyPtr entity);
     bool addPlayer(playerPtr currPlayer);
     bool addOxygen(oxygenPtr oxygen);
+    bool addHumanoid(humanoidPtr humanoid);
     void update(sf::Time dt = sf::seconds(1.0f));
     void setBounds(sf::FloatRect currBounds);
     Player& getPlayer();
@@ -30,6 +33,7 @@ public:
 private:
     std::list<enemyPtr> _enemies;
     std::list<oxygenPtr> _oxygens;
+    std::list<humanoidPtr> _humanoids;
     std::shared_ptr<sf::FloatRect> _bounds = nullptr;
     playerPtr player = nullptr;
     std::shared_ptr<sf::Vector2f> _playerPos = std::make_shared<sf::Vector2f>(sf::Vector2f(0.f,0.f));
@@ -44,7 +48,8 @@ private:
     bool spawnEnemyOfType(Enemy::EnemyType type);
     enemyPtr enemyFactory(Enemy::EnemyType type);
     void spawnOxygen();
-    void spawnCycle();
+    void spawnHumanoid();
+    void runSpawnCycle();
     sf::Clock _cooldownTimer;
     sf::Time _spawnCooldown = sf::seconds(1.0f);
     sf::Clock _oxygenSpawnTimer;
@@ -68,7 +73,10 @@ private:
     };
     int _totalEnemies = 50;
     int _totalEnemiesSpawned = 0;
+
     int _maxOxygen = 2;
     int _oxygenCount = 0;
+    int _maxHumanoids = 4;
+    int _humanoidCount = 0;
 };
 #endif

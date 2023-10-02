@@ -12,7 +12,7 @@ bool Entity::checkCollision(sf::FloatRect targetHitbox)
 
 std::vector<Entity::gameObjPtr>& Entity::getObjects()
 {
-     return _gameObjects; 
+     return _gameObjects;
 }
 
 void Entity::wrapAround()

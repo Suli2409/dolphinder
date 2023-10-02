@@ -21,6 +21,7 @@ public:
 private:
     const sf::Vector2f _dimensions{10.f,8.f};
     gameObjPtr _diver;
+    const float _bottomOffset = 50.f;
     virtual void move(const sf::Vector2f &movement) override;
     float size = 2.5f;
     float movementSpeed = 400.f;
