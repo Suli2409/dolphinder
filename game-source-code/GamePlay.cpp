@@ -110,6 +110,7 @@ void GamePlay::renderHUD()
         sm->context.window->draw(_shieldIcons[shieldIcon]);
     }
     _oxygenIndicator.setScale(eh.getPlayer().getOxygenRemaining(),1.f);
+    
     sm->context.window->draw(_oxygenIndicator);
     sm->context.window->draw(_oxygenIndicatorBorder);
 }
@@ -145,7 +146,7 @@ void GamePlay::gameOverSequence(sf::Time dt)
             gameOverText = AniText("YOU WIN - Press ENTER to continue",titleFont,80,sf::Vector2i(hudView.getSize().x/2.f,hudView.getSize().y/2), sf::Color::White);        
         _gameOver = true;
         if(_isContinued){
-            sm->setNextState(new GameOverScreen{_maxScore/_scoreClock.getElapsedTime().asSeconds(),true});
+            sm->setNextState(new GameOverScreen{static_cast<int>(_maxScore/_scoreClock.getElapsedTime().asSeconds()),true});
         }
         gameplayView.setCenter(eh.getPlayer().getPos());
         gameOverText.colourLerp(sf::Color::Green, sf::Color::Blue, 5.f, dt);
