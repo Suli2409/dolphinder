@@ -67,3 +67,17 @@ void Pirhana::move(const sf::Vector2f &movement)
     _enemy->move(movement);
     _hitbox.move(movement);
 }
+
+bool Pirhana::moveToTarget(sf::Vector2f& target)
+{
+    auto direction = target - _enemy->getPosition();
+    auto distance = sqrt((direction.x*direction.x + direction.y*direction.y));
+    if(distance > 0){
+        _movingToTarget = true;
+        move(direction/distance);
+        return false;
+    } else {
+        _movingToTarget = false;
+        return true;
+    }
+}
