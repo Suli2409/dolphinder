@@ -110,6 +110,7 @@ void EntityHandler::update(sf::Time dt)
             }
             humanoidIter->killEntity();
             laserIter->killEntity();
+            _score += _humanoidKillScore;
             _humanoidCount--;
         }
     }
@@ -289,6 +290,7 @@ void EntityHandler::runAbductionCycle()
     if(_humanoids.front()->confirmLanded()){
             _humanoidAbductionTimer.restart();
             _pirhanaList.front()->setStatusNeutral();
+            _score += _humanoidSaveScore;
             return;
     }
 

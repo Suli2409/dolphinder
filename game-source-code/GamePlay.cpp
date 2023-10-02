@@ -149,7 +149,7 @@ void GamePlay::gameOverSequence(sf::Time dt)
             gameOverText = AniText("YOU WIN - Press ENTER to continue",titleFont,80,sf::Vector2i(hudView.getSize().x/2.f,hudView.getSize().y/2), sf::Color::White);        
         _gameOver = true;
         if(_isContinued){
-            sm->setNextState(new GameOverScreen{static_cast<int>(_maxScore/_scoreClock.getElapsedTime().asSeconds()),true});
+            sm->setNextState(new GameOverScreen{static_cast<int>(_maxScore/_scoreClock.getElapsedTime().asSeconds()) + eh.getScore(),true});
         }
         gameplayView.setCenter(eh.getPlayer().getPos());
         gameOverText.colourLerp(sf::Color::Green, sf::Color::Blue, 5.f, dt);
@@ -165,7 +165,7 @@ void GamePlay::gameOverSequence(sf::Time dt)
         }
         _gameOver = true;
         if(_isContinued){
-            sm->setNextState(new GameOverScreen{0,false});
+            sm->setNextState(new GameOverScreen{eh.getScore()/100,false});
         }
         gameOverText.colourLerp(sf::Color::Red, sf::Color::Blue, 5.f, dt);
     }
@@ -256,7 +256,7 @@ void GamePlay::buildHud()
     titleFont.loadFromFile("resources/RobotInvaders.ttf");
     gameOverText = AniText("Press ENTER to continue",titleFont,60,sf::Vector2i(800,hudView.getSize().y-100), sf::Color::White);
     _scoreText = AniText("0",titleFont,60,sf::Vector2i(1400,hudView.getSize().y * (1.f - _gameViewRatio) * 0.5f), sf::Color::White);
-    _scoreAdderText = AniText("",titleFont,60,sf::Vector2i(1400,hudView.getSize().y * (1.f - _gameViewRatio) * 0.3f), sf::Color::White);
+    _scoreAdderText = AniText("",titleFont,40,sf::Vector2i(1450,hudView.getSize().y * (1.f - _gameViewRatio) * 0.2f), sf::Color::White);
 }
 
 void GamePlay::scoreUpdate(sf::Time dt)

@@ -91,6 +91,8 @@ private:
 
     int _maxHumanoids = 4;
     int _humanoidCount = 0;
+    const int _humanoidSaveScore = 500;
+    const int _humanoidKillScore = -250;
     std::vector<std::shared_ptr<Pirhana>> _pirhanaList;
     sf::Clock _humanoidAbductionTimer;
     sf::Time _humanoidAbductionCooldown = sf::seconds(10.0f);

@@ -30,7 +30,7 @@ void GameOverScreen::handleEvents(sf::Event& event)
         case (sf::Event::TextEntered):
             if (event.text.unicode > 31 && event.text.unicode < 128 && textMap["inputName"]->getString().getSize() < _maxNameLength){
                 textMap["inputName"]->setString(textMap["inputName"]->getString() + static_cast<char>(event.text.unicode));
-                textMap["inputName"]->setOrigin(textMap["inputName"]->getGlobalBounds().getSize()/2.f);
+                textMap["inputName"]->realign(AniText::Align::Centre);
             }
             break;
         default:
@@ -44,10 +44,10 @@ void GameOverScreen::handleInputs(sf::Keyboard::Key key, bool state)
         {
         case sf::Keyboard::Key::BackSpace:
             {auto erasedText = textMap["inputName"]->getString();
-            if(erasedText.getSize() > 0){
+            if(erasedText.getSize() > 0 && !state){
                 erasedText.erase(erasedText.getSize()-1);
                 textMap["inputName"]->setString(erasedText);
-                textMap["inputName"]->setOrigin(textMap["inputName"]->getGlobalBounds().getSize()/2.f);
+                textMap["inputName"]->realign(AniText::Align::Centre);
             }
             }
             break;

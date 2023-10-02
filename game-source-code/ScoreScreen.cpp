@@ -14,7 +14,7 @@ bool ScoreScreen::start()
     scrollingView.setCenter(0,_scoreSpacing);
     _titleFont.loadFromFile("resources/RobotInvaders.ttf");
     _scoreFont.loadFromFile("resources/RobotInvaders.ttf");
-    _titleText = std::make_shared<AniText>("Scores:",_titleFont,160,sf::Vector2i(horizontalScreenSize/2,50),sf::Color::White);
+    _titleText = std::make_shared<AniText>("Scores:",_titleFont,160,sf::Vector2i(horizontalScreenSize/2,75),sf::Color::White);
     _titleText->setOutlineThickness(8.f);
     _titleText->setOutlineColor(_borderColour);
     _scrollInstructions = std::make_shared<AniText>("(Scroll using 'W' and 'S', Press Enter to return)",_titleFont,30,sf::Vector2i(horizontalScreenSize/2,200),sf::Color(150,150,150));
