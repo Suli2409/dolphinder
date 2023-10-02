@@ -113,6 +113,8 @@ void GamePlay::renderHUD()
     
     sm->context.window->draw(_oxygenIndicator);
     sm->context.window->draw(_oxygenIndicatorBorder);
+    sm->context.window->draw(_scoreText);
+    sm->context.window->draw(_scoreAdderText);
 }
 
 void GamePlay::renderMiniMap()
@@ -252,4 +254,7 @@ void GamePlay::buildHud()
     _shieldIcons.push_back(AniSprite(_shieldTexture,sf::Vector2f(1,1),sf::Vector2f(290,hudView.getSize().y * (1.f - _gameViewRatio) * 5/8.f),sf::Color::White));
     titleFont.loadFromFile("resources/RobotInvaders.ttf");
     gameOverText = AniText("Press ENTER to continue",titleFont,60,sf::Vector2i(800,hudView.getSize().y-100), sf::Color::White);
+    _scoreText = AniText("0",titleFont,60,sf::Vector2i(1200 + (borderSize * 2.5f), hudView.getSize().y * (1.f - _gameViewRatio)/2), sf::Color::White);
+    _scoreText.setPosition(1400,180);
+    _scoreAdderText = AniText("",titleFont,60,sf::Vector2i(borderSize * 2.5f, hudView.getSize().y * (1.f - _gameViewRatio) * 0.2f), sf::Color::White);
 }

@@ -76,6 +76,8 @@ private:
     sf::RenderTexture rightScreen;
 
     AniText gameOverText;
+    AniText _scoreText;
+    AniText _scoreAdderText;
     std::vector<AniSprite> _shieldIcons;
     sf::Font titleFont;
     sf::Texture _shieldTexture;
@@ -88,8 +90,9 @@ private:
     const float _gameOverMaxZoom = 500.f;
     const float _gameOverZoom = 0.99;
 
-    const int _maxScore = 6000000;
+    const int _maxScore = 1000;
     sf::Clock _scoreClock;
+    int _pastScore = 0;
 
     void cameraFollow();
     void gameOverSequence(sf::Time dt);

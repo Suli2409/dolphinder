@@ -16,8 +16,11 @@ public:
         switch (align)
         {
         case AniText::Align::Centre:
-            setOrigin(getLocalBounds().getSize().x / 2, getLocalBounds().getSize().y / 2);
+            {
+            auto textBounds = getLocalBounds();
+            setOrigin(textBounds.left + textBounds.width/2.f, textBounds.top  + textBounds.height/2.f);
             break;
+            }
         case AniText::Align::Left:
             setOrigin(0, getLocalBounds().getSize().y / 2);
             break;

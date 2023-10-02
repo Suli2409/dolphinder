@@ -16,7 +16,7 @@ bool MainMenu::start()
     textMap["SCORES"] = AniText("SCORES",titleFont,60,sf::Vector2i(1300,500), sf::Color::White, AniText::Align::Right);
     textMap["BACK"] = AniText("BACK",titleFont,60,sf::Vector2i(1300,600), sf::Color::White, AniText::Align::Right);
     textures["wasd"].loadFromFile("resources/WASD.png");
-    sprites["wasd"] = AniSprite(textures["wasd"],sf::Vector2f(1,1),sf::Vector2f(500,530),sf::Color(86,176,255));
+    sprites["wasd"] = AniSprite(textures["wasd"],sf::Vector2f(1,1),sf::Vector2f(500,textMap["Use the"].getPosition().y+(textMap["keys to select"].getPosition().y-textMap["Use the"].getPosition().y)/2),sf::Color(86,176,255));
 
     menuItems.push_back(&textMap["START"]);
     menuItems.push_back(&textMap["SCORES"]);

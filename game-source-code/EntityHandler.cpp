@@ -72,6 +72,7 @@ void EntityHandler::update(sf::Time dt)
                 enemyIter->killEntity();
                 laserIter->killEntity();
                 _enemyCount[enemyIter->getEnemyType()]--;
+                _score += _enemyScore.at(enemyIter->getEnemyType());
             }
         }
         for(auto enemyChildIter : enemyIter->getChildren()){
@@ -297,4 +298,9 @@ void EntityHandler::runAbductionCycle()
             _humanoids.front()->_savior = player;
         }
     }
+}
+
+int EntityHandler::getScore() const
+{
+    return _score;
 }

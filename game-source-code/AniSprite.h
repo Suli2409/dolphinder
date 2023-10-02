@@ -11,7 +11,7 @@ public:
     {
         setTexture(texture);
         setScale(scale);
-        setOrigin(this->getLocalBounds().getSize().x / 2, this->getLocalBounds().getSize().y / 2);
+        setOrigin(getLocalBounds().getSize()/2.f);
         setPosition(position);
         setColor(color);
     }

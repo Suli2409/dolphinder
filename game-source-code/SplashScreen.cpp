@@ -8,9 +8,10 @@ bool SplashScreen::start()
     auto shieldInstPos = 1330;
     auto topInstruction = 450;
     auto bottomInstruction = 625;
+    auto pictureInstruction = 537;
 
     titleFont.loadFromFile("resources/RobotInvaders.ttf");
-    textMap["title"] = std::make_shared<AniText>("DOLPHIN-DER",titleFont,180,sf::Vector2i(horizontalScreenSize/2,200),sf::Color::White);
+    textMap["title"] = std::make_shared<AniText>("DOLPHIN-DER",titleFont,180,sf::Vector2i(horizontalScreenSize/2,250),sf::Color::White);
     textMap["title"]->setOutlineThickness(8.f);
     textMap["title"]->setOutlineColor(sf::Color(8, 140, 255));
     textMap["proceedInstruction1"] = std::make_shared<AniText>("PRESS ANY BUTTON",titleFont,60,sf::Vector2i(horizontalScreenSize/2,750), sf::Color(86,176,255));
@@ -33,10 +34,10 @@ bool SplashScreen::start()
     textures["spaceKey"].loadFromFile("resources/SpaceKey.png");
     textures["lshiftKey"].loadFromFile("resources/LShiftKey.png");
 
-    sprites["wasd"] = std::make_shared<AniSprite>(textures["wasd"],sf::Vector2f(0.75f,0.75f),sf::Vector2f(moveInstPos,550),sf::Color::White);
-    sprites["arrowKeys"] = std::make_shared<AniSprite>(textures["arrowKeys"],sf::Vector2f(1,1),sf::Vector2f(aimInstPos,550),sf::Color::White);
-    sprites["spaceKey"] = std::make_shared<AniSprite>(textures["spaceKey"],sf::Vector2f(1,1),sf::Vector2f(shootInstPos,550),sf::Color::White);
-    sprites["lshiftKey"] = std::make_shared<AniSprite>(textures["lshiftKey"],sf::Vector2f(1,1),sf::Vector2f(shieldInstPos,550),sf::Color::White);
+    sprites["wasd"] = std::make_shared<AniSprite>(textures["wasd"],sf::Vector2f(0.75f,0.75f),sf::Vector2f(moveInstPos,pictureInstruction),sf::Color::White);
+    sprites["arrowKeys"] = std::make_shared<AniSprite>(textures["arrowKeys"],sf::Vector2f(1,1),sf::Vector2f(aimInstPos,pictureInstruction),sf::Color::White);
+    sprites["spaceKey"] = std::make_shared<AniSprite>(textures["spaceKey"],sf::Vector2f(1,1),sf::Vector2f(shootInstPos,pictureInstruction),sf::Color::White);
+    sprites["lshiftKey"] = std::make_shared<AniSprite>(textures["lshiftKey"],sf::Vector2f(1,1),sf::Vector2f(shieldInstPos,pictureInstruction),sf::Color::White);
     sprites["dolphin"] = std::make_shared<AniSprite>(textures["dolphin"],sf::Vector2f(11,11),sf::Vector2f(horizontalScreenSize/2 - 75,100),sf::Color::White);
 
     addToAnimGroup(_toWiggle,sprites["wasd"]);

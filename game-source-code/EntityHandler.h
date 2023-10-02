@@ -31,6 +31,7 @@ public:
     Player& getPlayer();
     std::list<entityPtr> getEntities();
     bool getAllEnemiesDead();
+    int getScore() const;
 private:
     std::list<enemyPtr> _enemies;
     std::list<oxygenPtr> _oxygens;
@@ -47,6 +48,7 @@ private:
     std::uniform_int_distribution<int> _distEnem;
     sf::Vector2f getRandomPosition();
     bool spawnEnemyOfType(Enemy::EnemyType type);
+    int enemyScore(Enemy::EnemyType type);
     enemyPtr enemyFactory(Enemy::EnemyType type);
     void spawnOxygen();
     void spawnHumanoid();
@@ -73,6 +75,14 @@ private:
         {Enemy::EnemyType::Bomber, 0},
         {Enemy::EnemyType::Guppy, 0}
     };
+
+    const std::map<Enemy::EnemyType,int> _enemyScore = 
+    {
+        {Enemy::EnemyType::Pirhana, 100},
+        {Enemy::EnemyType::Grouper, 500},
+        {Enemy::EnemyType::Bomber, 300},
+        {Enemy::EnemyType::Guppy, 0}
+    };
     int _totalEnemies = 5;
     int _totalEnemiesSpawned = 0;
 
@@ -84,5 +94,7 @@ private:
     std::vector<std::shared_ptr<Pirhana>> _pirhanaList;
     sf::Clock _humanoidAbductionTimer;
     sf::Time _humanoidAbductionCooldown = sf::seconds(10.0f);
+
+    int _score = 0;
 };
 #endif
