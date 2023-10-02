@@ -258,6 +258,6 @@ void EntityHandler::runAbductionCycle()
     //TODO: Random human selection: auto selectedHumanoid = rand() % _humanoids.size();
     if(_pirhanaList.size() > 0 && _pirhanaList.front()->captureTarget(std::make_shared<sf::Vector2f>(_humanoids.back()->getHitbox().getPosition()))){
         _humanoids.back()->_status = Diver::Status::Captured;
-        _humanoids.back()->_captor = _pirhanaList.front()->getHitbox().getPosition();
+        _humanoids.back()->_captor = _pirhanaList.front();
     }
 }

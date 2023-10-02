@@ -1,6 +1,5 @@
 #ifndef DIVER_H
 #define DIVER_H
-#include "Entity.h"
 #include "Pirhana.h"
 #include "Player.h"
 #include <memory>
@@ -17,8 +16,8 @@ public:
     virtual void update(sf::Time dt) override;
     sf::Vector2f handleMovement(sf::Time dt);
     Status _status = Status::Neutral;
-    sf::Vector2f _captor;
-    std::shared_ptr<sf::Vector2f> _savior;
+    std::shared_ptr<Pirhana> _captor;
+    std::shared_ptr<Entity> _savior;
 private:
     const sf::Vector2f _dimensions{10.f,8.f};
     gameObjPtr _diver;

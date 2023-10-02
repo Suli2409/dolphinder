@@ -71,7 +71,17 @@ void Pirhana::move(const sf::Vector2f &movement)
 
 bool Pirhana::captureTarget(std::shared_ptr<sf::Vector2f> target)
 {
-    auto direction = *target - _enemy->getPosition();
+    auto directionX = 0.f;
+    auto currPosition = _enemy->getPosition();
+    if(currPosition.x - target->x > _bounds->width/2)
+        directionX = target->x + _bounds->width - currPosition.x;
+    else if(target->x - currPosition.x > _bounds->width /2)
+        directionX = target->x - _bounds->width - currPosition.x;
+    else
+        directionX = target->x - currPosition.x;
+    
+    auto directionY = target->y - currPosition.y;
+    auto direction = sf::Vector2f(directionX,directionY);
     auto distance = sqrt((direction.x*direction.x + direction.y*direction.y));
     if(distance > 5.f && !_isCapturing){
         _movingToTarget = true;
@@ -86,4 +96,22 @@ bool Pirhana::captureTarget(std::shared_ptr<sf::Vector2f> target)
         _velocity.y = -1.f;
         return true;
     }
+}
+
+bool Pirhana::isCapturing()
+{
+    return _isCapturing;
+}
+
+void Pirhana::killEntity()
+{
+    _isDying = true;
+    _hitbox.scale(0.f,0.f);
+    for(auto iter : _gameObjects){
+        iter->scale(0.f,0.f);
+    }
+    if(_childrenEntities.size() == 0){
+        setDead();
+    }
+    _isCapturing = false;
 }

@@ -11,6 +11,8 @@ public:
     Pirhana(sf::Vector2f position = sf::Vector2f(0.f,0.f));
     virtual void update(sf::Time dt) override;
     sf::Vector2f handleMovement(sf::Time dt);
+    bool isCapturing();
+    virtual void killEntity() override;
     //Returns true if target reached
     bool captureTarget(std::shared_ptr<sf::Vector2f> target);
 private:

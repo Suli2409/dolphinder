@@ -16,11 +16,32 @@ Diver::Diver(sf::Vector2f position)
 
 sf::Vector2f Diver::handleMovement(sf::Time dt)
 {   
-    if(_status == Status::Captured){
-        _velocity = _captor - _diver->getPosition();
+    if(_status == Status::Captured && _captor != nullptr){
+        _velocity = _captor->getHitbox().getPosition() - _diver->getPosition();
     } else {
+    }
+
+    switch (_status)
+    {
+    case Status::Captured:
+        if(_captor == nullptr || !_captor->isCapturing()){
+            _status = Status::Falling;
+        } else {
+            _velocity = _captor->getHitbox().getPosition() - _diver->getPosition();
+        }
+        break;
+    case Status::Falling:
+        if(_diver->getPosition().y > _bounds->height/2.f - _bottomOffset)
+        {
+            killEntity();
+        }
+        _velocity.x = 0.f;
+        _velocity.y = 1.f;
+        break;
+    default:
         _velocity.x = 1.f;
         _velocity.y = 0.f;
+        break;
     }
     auto movement = _velocity * movementSpeed * dt.asSeconds();
     return movement;
