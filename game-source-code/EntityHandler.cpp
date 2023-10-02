@@ -107,6 +107,7 @@ void EntityHandler::update(sf::Time dt)
                 humanoidIter->_captor->setStatusNeutral();
             }
             humanoidIter->killEntity();
+            laserIter->killEntity();
             _humanoidCount--;
         }
     }
