@@ -3,9 +3,8 @@
 #define WINDOW_SIZE_Y 720
 #define FULLSCREEN_SIZE_X 1600
 #define FULLSCREEN_SIZE_Y 900
-#define PLAYER_SPEED 10.f
 
-Game::Game() : window(sf::VideoMode(WINDOW_SIZE_X, WINDOW_SIZE_Y), "Defender", sf::Style::Titlebar | sf::Style::Close | sf::Style::Resize)
+Game::Game() : window(sf::VideoMode(WINDOW_SIZE_X, WINDOW_SIZE_Y), "Dolphinder", sf::Style::Titlebar | sf::Style::Close | sf::Style::Resize)
 {
     window.setVerticalSyncEnabled(true);
     sf::Vector2u currWindowSize(window.getSize());
@@ -111,7 +110,7 @@ void Game::handleInputs(sf::Keyboard::Key key, bool state)
 
 void Game::toggleFullscreen()
 {
-    window.create(isFullscreen ? sf::VideoMode(WINDOW_SIZE_X,WINDOW_SIZE_Y) : sf::VideoMode(FULLSCREEN_SIZE_X,FULLSCREEN_SIZE_Y), isFullscreen ? "Defender" : "DefenderFS", isFullscreen ? (sf::Style::Titlebar | sf::Style::Close |sf::Style::Resize) : sf::Style::Fullscreen);
+    window.create(isFullscreen ? sf::VideoMode(WINDOW_SIZE_X,WINDOW_SIZE_Y) : sf::VideoMode(FULLSCREEN_SIZE_X,FULLSCREEN_SIZE_Y), isFullscreen ? "Dolphinder" : "DolphinderFS", isFullscreen ? (sf::Style::Titlebar | sf::Style::Close |sf::Style::Resize) : sf::Style::Fullscreen);
     isFullscreen = !isFullscreen;
 }
 
