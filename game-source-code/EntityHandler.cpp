@@ -48,6 +48,7 @@ Player& EntityHandler::getPlayer()
 std::list<EntityHandler::entityPtr> EntityHandler::getEntities()
 {
     auto entityList = std::list<entityPtr>();
+    entityList.push_back(player);
     entityList.insert(entityList.end(), _enemies.begin(), _enemies.end());
     entityList.insert(entityList.end(), _oxygens.begin(), _oxygens.end());
     entityList.insert(entityList.end(), _humanoids.begin(), _humanoids.end());

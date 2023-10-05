@@ -5,24 +5,24 @@ EntityRenderer::EntityRenderer()
     loadTextures();
 }
 
-void EntityRenderer::drawEntities(EntityHandler& entityHandler, sf::RenderTarget& window, bool isMinimap)
+void EntityRenderer::drawEntities(EntityHandler& entityHandler, sf::RenderTarget& window)
 {
     for(auto iter : entityHandler.getEntities())
     {
         for(auto iter2 : iter->getObjects())
         {
-            if(!isMinimap){
                 window.draw(spriteFromObject(iter2));
-            } else {
-                window.draw(miniIconFromObject(iter2));
-            }
         }
     }
-    for(auto iter : entityHandler.getPlayer().getObjects()){
-        if(!isMinimap){
-            window.draw(spriteFromObject(iter));
-        } else {
-            window.draw(miniIconFromObject(iter));
+}
+
+void EntityRenderer::drawMiniEntities(EntityHandler& entityHandler, sf::RenderTarget& window)
+{
+    for(auto iter : entityHandler.getEntities())
+    {
+        for(auto iter2 : iter->getObjects())
+        {
+                window.draw(miniIconFromObject(iter2));
         }
     }
 }

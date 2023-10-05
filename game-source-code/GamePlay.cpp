@@ -77,7 +77,7 @@ void GamePlay::renderEntities()
 {
     _gameRenderTexture.clear(sf::Color::Transparent);
     _gameRenderTexture.setView(_worldView);
-    er.drawEntities(eh,_gameRenderTexture,false);
+    er.drawEntities(eh,_gameRenderTexture);
     _gameRenderTexture.display();
 }
 
@@ -114,7 +114,7 @@ void GamePlay::renderMiniMap()
     sm->context.window->setView(minimapView);
     sm->context.window->draw(minimapFloor);
     sm->context.window->draw(surfaceWater);
-    er.drawEntities(eh,*(sm->context.window),true);
+    er.drawMiniEntities(eh,*(sm->context.window));
     sm->context.window->draw(minimapActiveBorder);
 }
 
