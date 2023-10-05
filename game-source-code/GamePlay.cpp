@@ -5,20 +5,16 @@ GamePlay::GamePlay() {}
 bool GamePlay::start()
 {   
     gameplayView.setViewport(sf::FloatRect(0.f, 1 - _gameViewRatio, 1.f, _gameViewRatio));
-    decorView.setViewport(sf::FloatRect(0.f, 1 - _gameViewRatio, 1.f, _gameViewRatio));
+    _worldView.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
     hudView.setViewport(sf::FloatRect(0.f,0.f,1.f,1.f));
 
-    rightScreen.create(rightView.getSize().x,verticalBoundSize,sf::ContextSettings{});
-    leftScreen.create(leftView.getSize().x,verticalBoundSize,sf::ContextSettings{});
-    
+    _gameRenderTexture.create(_worldView.getSize().x,verticalBoundSize);
+
     _scoreClock.restart();
 
     buildHud();
     buildWorldDecor();
     buildMinimap();
-
-    eh.setBounds(_bounds);
-    eh.addPlayer(std::make_shared<Player>(Player(_playerSpeed, _playerDamping, _playerSize, _verticalSpeedRatio, sf::Vector2f(0,0))));
     return true;
 }
 
@@ -66,15 +62,10 @@ void GamePlay::handleInputs(sf::Keyboard::Key key, bool state)
 
 void GamePlay::render()
 {
-    renderToWrap(leftScreen, leftView);
-    renderToWrap(rightScreen, rightView);
-    rightWrap.setTexture(&rightScreen.getTexture());
-    leftWrap.setTexture(&leftScreen.getTexture());
-
-    renderGameView();    
+    renderEntities();
+    renderGameView();
     renderMiniMap();
     renderHUD();
-
     //GameOver Handling
     sm->context.window->setView(hudView);
     if(_gameOver)
@@ -82,12 +73,12 @@ void GamePlay::render()
     sm->context.window->setView(sm->context.window->getDefaultView());
 }
 
-void GamePlay::renderToWrap(sf::RenderTexture& target, sf::View& view)
+void GamePlay::renderEntities()
 {
-    target.clear(sf::Color::Transparent);
-    target.setView(view);
-    er.drawEntities(eh,target,false);
-    target.display();
+    _gameRenderTexture.clear(sf::Color::Transparent);
+    _gameRenderTexture.setView(_worldView);
+    er.drawEntities(eh,_gameRenderTexture,false);
+    _gameRenderTexture.display();
 }
 
 void GamePlay::renderGameView()
@@ -96,9 +87,9 @@ void GamePlay::renderGameView()
     sm->context.window->setView(gameplayView);
     sm->context.window->draw(surfaceWater);
     sm->context.window->draw(seaFloor);
+    sm->context.window->draw(_gameView);
     sm->context.window->draw(rightWrap);
     sm->context.window->draw(leftWrap);
-    er.drawEntities(eh,*(sm->context.window),false);
     sm->context.window->draw(waterFilm);
 }
 
@@ -193,13 +184,25 @@ void GamePlay::buildWorldDecor()
     surfaceWater.setOrigin(sf::Vector2f(surfaceWater.getSize().x/2.f,surfaceWater.getSize().y));
     surfaceWater.setPosition(0,-verticalBoundSize/2 + surfaceOffset);
 
-    leftWrap.setSize(sf::Vector2f(leftScreen.getSize().x,leftScreen.getSize().y));
-    leftWrap.setOrigin(leftWrap.getSize().x,leftWrap.getSize().y);
-    leftWrap.setPosition(-horizontalBoundSize/2 + _renderWrapTolerance,verticalBoundSize/2);
+    _gameView.setSize(sf::Vector2f(horizontalBoundSize + (_renderWrapTolerance * 2.f),verticalBoundSize));
+    _gameView.setOrigin(_gameView.getSize()/2.f);
+    _gameView.setPosition(0,0);
 
-    rightWrap.setSize(sf::Vector2f(rightScreen.getSize().x,rightScreen.getSize().y));
-    rightWrap.setOrigin(0,rightWrap.getSize().y);
-    rightWrap.setPosition(horizontalBoundSize/2 - _renderWrapTolerance,verticalBoundSize/2);
+    leftWrap.setSize(sf::Vector2f(horizontalScreenSize,verticalBoundSize));
+    leftWrap.setOrigin(leftWrap.getSize().x,leftWrap.getSize().y/2.f);
+    leftWrap.setPosition(-horizontalBoundSize/2 + _renderWrapTolerance,0);
+
+    rightWrap.setSize(sf::Vector2f(horizontalScreenSize,verticalBoundSize));
+    rightWrap.setOrigin(0,rightWrap.getSize().y/2);
+    rightWrap.setPosition(horizontalBoundSize/2 - _renderWrapTolerance,0);
+
+    _gameView.setTexture(&_gameRenderTexture.getTexture());
+    _gameRenderTexture.setRepeated(true);
+    _gameView.setTextureRect(sf::IntRect(0,0,horizontalBoundSize + _renderWrapTolerance * 2, verticalBoundSize));
+    rightWrap.setTexture(&_gameRenderTexture.getTexture());
+    rightWrap.setTextureRect(sf::IntRect(0,0,horizontalScreenSize, verticalBoundSize));
+    leftWrap.setTexture(&_gameRenderTexture.getTexture());
+    leftWrap.setTextureRect(sf::IntRect(_gameRenderTexture.getTexture().getSize().x - horizontalScreenSize,0,horizontalScreenSize, verticalBoundSize));
 }
 
 void GamePlay::buildMinimap()

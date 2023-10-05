@@ -30,11 +30,7 @@ private:
     StateManager* sm = StateManager::get();
     EntityHandler eh;
     EntityRenderer er;
-
-    const float _playerSpeed = 100.f;
-    const float _playerDamping = 0.9f;
-    const float _verticalSpeedRatio = 0.5f;
-    const float _playerSize = 2.f;
+    
     //This gives a 0,0 centred coordinate system with bounds on either side
     const float horizontalScreenSize = 1600.f;
     const float verticalScreenSize = 900.f;
@@ -43,18 +39,13 @@ private:
     const float verticalBoundSize = verticalScreenSize * _gameViewRatio;
     const float surfaceOffset = 60.f;
     const float _renderWrapTolerance = 200.f;
-    sf::FloatRect _bounds{-horizontalBoundSize/2,-verticalBoundSize/2,horizontalBoundSize,verticalBoundSize};
 
     sf::View gameplayView{sf::Vector2f(0,0),
         sf::Vector2f(horizontalScreenSize, verticalBoundSize)};
-    sf::View decorView{sf::Vector2f(0,0),
-        sf::Vector2f(horizontalScreenSize*2, verticalBoundSize)};
-    sf::View rightView{sf::Vector2f(-horizontalBoundSize/2 + horizontalScreenSize/2 - _renderWrapTolerance/2, 0),
-        sf::Vector2f(horizontalScreenSize + _renderWrapTolerance, verticalBoundSize)};
-    sf::View leftView{sf::Vector2f(horizontalBoundSize/2 - horizontalScreenSize/2 + _renderWrapTolerance/2, 0),
-        sf::Vector2f(horizontalScreenSize + _renderWrapTolerance, verticalBoundSize)};
     sf::View minimapView{sf::Vector2f(0,0),
         sf::Vector2f(horizontalBoundSize, verticalBoundSize)};
+    sf::View _worldView{sf::Vector2f(0,0),
+        sf::Vector2f(horizontalBoundSize + _renderWrapTolerance*2, verticalBoundSize)};
     sf::View hudView{sf::Vector2f(horizontalScreenSize/2,verticalScreenSize/2),
         sf::Vector2f(horizontalScreenSize, verticalScreenSize)};
     sf::RectangleShape hudBackground;
@@ -72,8 +63,8 @@ private:
 
     sf::RectangleShape leftWrap;
     sf::RectangleShape rightWrap;
-    sf::RenderTexture leftScreen;
-    sf::RenderTexture rightScreen;
+    sf::RectangleShape _gameView;
+    sf::RenderTexture _gameRenderTexture;
 
     AniText gameOverText;
     AniText _scoreText;
@@ -97,7 +88,8 @@ private:
     void cameraFollow();
     void scoreUpdate(sf::Time dt);
     void gameOverSequence(sf::Time dt);
-    void renderToWrap(sf::RenderTexture& target, sf::View& view);
+
+    void renderEntities();
     void renderGameView();
     void renderHUD();
     void renderMiniMap();

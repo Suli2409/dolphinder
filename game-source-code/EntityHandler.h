@@ -36,8 +36,19 @@ private:
     std::list<enemyPtr> _enemies;
     std::list<oxygenPtr> _oxygens;
     std::list<humanoidPtr> _humanoids;
-    std::shared_ptr<sf::FloatRect> _bounds = nullptr;
+
+    const float horizontalScreenSize = 1600.f;
+    const float verticalScreenSize = 900.f;
+    const float horizontalBoundSize = 6400.f;
+    const float _gameViewRatio = 0.8f;
+    const float verticalBoundSize = verticalScreenSize * _gameViewRatio;
+    std::shared_ptr<sf::FloatRect> _bounds = std::make_shared<sf::FloatRect>(sf::FloatRect{-horizontalBoundSize/2,-verticalBoundSize/2,horizontalBoundSize,verticalBoundSize});
+    const float _playerSpeed = 100.f;
+    const float _playerDamping = 0.9f;
+    const float _verticalSpeedRatio = 0.5f;
+    const float _playerSize = 2.f;
     playerPtr player = nullptr;
+    
     std::shared_ptr<sf::Vector2f> _playerPos = std::make_shared<sf::Vector2f>(sf::Vector2f(0.f,0.f));
     void removeDeadEntities();
 

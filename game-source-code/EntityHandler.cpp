@@ -4,7 +4,11 @@ EntityHandler::EntityHandler()
 {
     _randomNumGen = std::mt19937(_seed());
     _distEnem = std::uniform_int_distribution<int>(0, 100);
+    _distX = std::uniform_int_distribution<int>(_bounds->left,_bounds->left+_bounds->width);
+    _distY = std::uniform_int_distribution<int>(_bounds->top,_bounds->top+_bounds->height);
     srand(_seed());
+    addPlayer(std::make_shared<Player>(Player(_playerSpeed, _playerDamping, _playerSize, _verticalSpeedRatio, sf::Vector2f(0,0))));
+   
 }
 
 bool EntityHandler::addEnemy(enemyPtr entity)
@@ -53,8 +57,6 @@ std::list<EntityHandler::entityPtr> EntityHandler::getEntities()
 void EntityHandler::setBounds(sf::FloatRect currBounds)
 {
     _bounds = std::make_shared<sf::FloatRect>(currBounds);
-    _distX = std::uniform_int_distribution<int>(_bounds->left,_bounds->left+_bounds->width);
-    _distY = std::uniform_int_distribution<int>(_bounds->top,_bounds->top+_bounds->height);
 }
 
 void EntityHandler::update(sf::Time dt)
