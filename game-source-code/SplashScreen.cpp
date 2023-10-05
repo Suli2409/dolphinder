@@ -85,7 +85,7 @@ void SplashScreen::handleInputs(sf::Keyboard::Key key, bool state)
     switch (key)
         {
         default:
-        if (!state){sm->setNextState(new MainMenu);}
+        if (!state){sm->setNextState(std::make_shared<MainMenu>());}
             break;
         }
 }

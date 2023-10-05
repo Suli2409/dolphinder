@@ -55,7 +55,7 @@ void GameOverScreen::handleInputs(sf::Keyboard::Key key, bool state)
             if(!state){
             _currScore._playerName = textMap["inputName"]->getString();
             persistScore();
-            sm->setNextState(new MainMenu);}
+            sm->setNextState(std::make_shared<MainMenu>());}
             break;
         default:
             break;

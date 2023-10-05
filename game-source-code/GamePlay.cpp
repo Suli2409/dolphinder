@@ -140,7 +140,7 @@ void GamePlay::gameOverSequence(sf::Time dt)
             gameOverText = AniText("YOU WIN - Press ENTER to continue",titleFont,80,sf::Vector2i(hudView.getSize().x/2.f,hudView.getSize().y/2), sf::Color::White);        
         _gameOver = true;
         if(_isContinued){
-            sm->setNextState(new GameOverScreen{static_cast<int>(_maxScore/_scoreClock.getElapsedTime().asSeconds()) + eh.getScore(),true});
+            sm->setNextState(std::make_shared<GameOverScreen>(GameOverScreen{static_cast<int>(_maxScore/_scoreClock.getElapsedTime().asSeconds()) + eh.getScore(),true}));
         }
         gameplayView.setCenter(eh.getPlayer().getPos());
         gameOverText.colourLerp(sf::Color::Green, sf::Color::Blue, 5.f, dt);
@@ -156,7 +156,7 @@ void GamePlay::gameOverSequence(sf::Time dt)
         }
         _gameOver = true;
         if(_isContinued){
-            sm->setNextState(new GameOverScreen{eh.getScore()/100,false});
+            sm->setNextState(std::make_shared<GameOverScreen>(GameOverScreen{eh.getScore()/100,false}));
         }
         gameOverText.colourLerp(sf::Color::Red, sf::Color::Blue, 5.f, dt);
     }

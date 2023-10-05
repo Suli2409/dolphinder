@@ -15,7 +15,7 @@ void Game::loop()
     sm->context.setWindowContext(window);
     sf::Clock clock;
     sf::Time timeSinceLastUpdate = sf::Time::Zero;
-    sm->currentState = new SplashScreen();
+    sm->currentState = std::make_shared<SplashScreen>();
     sm->currentState->start();
     while (window.isOpen())
     {

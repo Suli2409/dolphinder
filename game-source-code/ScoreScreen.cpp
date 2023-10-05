@@ -40,7 +40,7 @@ void ScoreScreen::handleInputs(sf::Keyboard::Key key, bool state)
     switch (key)
         {
         case sf::Keyboard::Key::Enter:
-            if(!state){sm->setNextState(new MainMenu);}
+            if(!state){sm->setNextState(std::make_shared<MainMenu>());}
             break;
         default:
             break;

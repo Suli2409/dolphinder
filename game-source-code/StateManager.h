@@ -1,10 +1,12 @@
 #ifndef STATEMANAGER_H
 #define STATEMANAGER_H
 #include "State.h"
+#include <memory>
 
 class StateManager
 {
 public:
+    typedef std::shared_ptr<State> statePtr;
     struct Context
         {
             void setWindowContext(sf::RenderWindow& windowContext);
@@ -13,10 +15,10 @@ public:
         
     Context context;
     static StateManager *get() { return &stateManager;};
-    static void setNextState(State *newState);
+    static void setNextState(statePtr newState);
     static void changeState();
-    static State *currentState;
-    static State *nextState;
+    static statePtr currentState;
+    static statePtr nextState;
 private:
     static StateManager stateManager;
     StateManager();

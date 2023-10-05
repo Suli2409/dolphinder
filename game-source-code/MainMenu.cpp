@@ -50,9 +50,9 @@ void MainMenu::handleInputs(sf::Keyboard::Key key, bool state)
         if(currentMenuItem > 0 && !state) {currentMenuItem--;}
         break;
     case (sf::Keyboard::Enter):
-        if (!state && currentMenuItem == 0){sm->setNextState(new GamePlay());}
-        if (!state && currentMenuItem == 1){sm->setNextState(new ScoreScreen());}
-        if (!state && currentMenuItem == menuItems.size()-1){sm->setNextState(new SplashScreen());}
+        if (!state && currentMenuItem == 0){sm->setNextState(std::make_shared<GamePlay>());}
+        if (!state && currentMenuItem == 1){sm->setNextState(std::make_shared<ScoreScreen>());}
+        if (!state && currentMenuItem == menuItems.size()-1){sm->setNextState(std::make_shared<SplashScreen>());}
         break;
     default:
         break;
