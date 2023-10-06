@@ -55,6 +55,20 @@ target_include_directories(${TESTS_EXE_NAME} PRIVATE "${doctest_SOURCE_DIR}/doct
 target_compile_features(${TESTS_EXE_NAME} PRIVATE cxx_std_17) # enable C++17 features for the target
 target_link_libraries(${TESTS_EXE_NAME} PRIVATE sfml-audio sfml-graphics) # link privately to hide SFML internal headers
 
+# Extract Doxygen documentation from the source code
+# Documentation is placed in a folder called "html" in the build directory
+# NB: Doxygen is not a dependency of the project, it is assumed that it is installed on the system
+find_package(Doxygen REQUIRED doxygen)
+
+# Doxygen options: see https://www.doxygen.nl/manual/config.html
+set(DOXYGEN_GENERATE_TREEVIEW YES)
+
+doxygen_add_docs(doxygen_docs
+    "${SRC_PATH}",
+    "${CMAKE_SOURCE_DIR}/test-source-code",
+    ALL
+    COMMENT "Generate HTML documentation")
+
 # ====================== Post-Build  ======================
 
 # ----- platform/compiler-specific post-build commands -------
