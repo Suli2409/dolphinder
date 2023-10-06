@@ -6,7 +6,7 @@
 class Animatable
 {
 public:
-    /// @brief 
+    /// @brief Rotate the Animatable side-to-side
     /// @param wiggleAmount The angle in degrees to rotate to either side
     /// @param speed A speed modifier to rotate at
     /// @param dt Current update time-delta for fixed time-step movement
@@ -29,10 +29,11 @@ protected:
 
 #endif
 
-////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @brief Base class for Animatable objects with predefined animations and corresponding animation flags
 /// @class Animatable
 ///
 /// Animatable is a simple base class that allows drawable derived objects such
 /// as AniSprite and AniText to be combined into Animation groups and animated all-at-once.
 /// Clearing up the clutter of holding animation flags and implementing animations for each object manually.
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////

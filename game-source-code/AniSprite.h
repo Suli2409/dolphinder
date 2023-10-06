@@ -7,6 +7,12 @@ class AniSprite : public sf::Sprite, public Animatable
 {
 public:
     AniSprite(){}
+    /// @brief Single line initialisation - the origin is set to the centre of the Sprite
+    ///        The texture object lifetime is assumed to match/exceed the sprites lifetime
+    /// @param texture Reference to sf::Texture
+    /// @param scale Vector scale factor for x and y scale
+    /// @param position 
+    /// @param color Sprite Fill-color
     AniSprite(const sf::Texture &texture,const sf::Vector2f& scale, const sf::Vector2f& position, const sf::Color& color)
     {
         setTexture(texture);
@@ -28,7 +34,6 @@ public:
 
         rotate(speed * dt.asSeconds());
     }
-
     virtual void colourLerp(sf::Color colour1, sf::Color colour2, float speed, sf::Time dt) override
     {
         colourTarget = isColour ? colour1 : colour2;
@@ -48,3 +53,13 @@ public:
 };
 
 #endif
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/// @brief Animatable Sprite object
+/// @class AniSprite
+///
+/// An Animatable sf::Sprite object which provides means for single line initialisations (Transforming, aligning, and texturing)
+/// reducing clutter.
+/// sf::Sprite methods are callable on this object.
+/// This object is sf::Drawable.
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////

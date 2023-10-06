@@ -6,8 +6,18 @@
 class AniText : public sf::Text, public Animatable
 {
 public:
+    /// @brief Settings for horizontal alignment of text
+    /// @enum Align
     enum class Align { Centre, Left, Right };
     AniText(){}
+    /// @brief Single line initialisation
+    ///        The font object lifetime is assumed to match/exceed the text lifetime
+    /// @param text String for text to display
+    /// @param font Reference to sf::Font
+    /// @param size 
+    /// @param position 
+    /// @param color Fill-Color
+    /// @param align Horizontal alignment
     AniText(const std::string& text, sf::Font &font, int size, const sf::Vector2i& position, const sf::Color& color = sf::Color::White, AniText::Align align = AniText::Align::Centre )
     {
         setString(text);
@@ -17,6 +27,10 @@ public:
         setPosition(sf::Vector2f(position));
         setFillColor(color);
     }
+
+    /// @brief Re-align the object horizontally
+    /// Useful for realiging text after the string has been altered, to maintain the object's relative position
+    /// @param align Horizontal alignment
     void realign(AniText::Align align)
     {
         auto textBounds = getLocalBounds();
@@ -67,3 +81,13 @@ public:
 };
 
 #endif
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/// @brief Animatable Text object
+/// @class AniText
+///
+/// An Animatable sf::Text object which provides means for single line initialisations (Transforming, aligning, and texturing)
+/// reducing clutter.
+/// sf::Text methods are callable on this object.
+/// This object is sf::Drawable.
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////
