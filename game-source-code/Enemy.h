@@ -7,6 +7,7 @@
 
 class Enemy : public Entity {
 public:
+    /// @enum EnemyType
     enum struct EnemyType
     {
         Pirhana,
@@ -18,9 +19,13 @@ public:
     virtual void update(sf::Time dt) = 0;
     virtual std::vector<gameObjPtr>& getObjects() override;
     virtual void killEntity() override;
-    virtual sf::Vector2f handleMovement(sf::Time dt) = 0;
+    /// @brief Returns a list of pointers to all child Entity objects of the enemy
     std::list<entityPtr> getChildren();
+    /// @brief Provide Player location data for AI behaviour
+    /// @param playerPos 
     void setPlayerLocation(std::shared_ptr<sf::Vector2f> playerPos);
+    /// @brief Get the type of enemy
+    /// @return The specific EnemyType 
     EnemyType getEnemyType() const;
 protected:
     gameObjPtr _enemy;
@@ -33,6 +38,7 @@ protected:
     void alignEnemy();
 private:
     virtual void move(const sf::Vector2f &movement) override;
+    virtual sf::Vector2f handleMovement(sf::Time dt) = 0;
     std::shared_ptr<sf::Vector2f> _playerPos = std::make_shared<sf::Vector2f>(sf::Vector2f(0,0));
     EnemyType _enemyType = EnemyType::Pirhana;
 };

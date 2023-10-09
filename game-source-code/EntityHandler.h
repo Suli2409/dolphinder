@@ -22,20 +22,30 @@ public:
     typedef std::shared_ptr<Diver> humanoidPtr;
     typedef std::shared_ptr<Entity> entityPtr;
     EntityHandler();
-    bool addEnemy(enemyPtr entity);
-    bool addPlayer(playerPtr currPlayer);
-    bool addOxygen(oxygenPtr oxygen);
-    bool addHumanoid(humanoidPtr humanoid);
     void update(sf::Time dt = sf::seconds(1.0f));
-    void setBounds(sf::FloatRect currBounds);
+
+    /// @brief Set the boundaries enforced on all Entity objects
+    /// @param bounds 
+    void setBounds(sf::FloatRect bounds);
+
+    /// @brief Main Player object
     Player& getPlayer();
-    std::list<entityPtr> getEntities();
-    bool getAllEnemiesDead();
+
+    /// @brief Return a combined pointer list of all entity objects
+    /// @return A list of entityPtr
+    std::list<entityPtr>& getEntities();
+
+    /// @brief Check if the total amount of Enemy objects have been spawned and subsequently killed
+    /// @return True if total spawned and killed, false if enemies remaining
+    bool checkEnemiesDepleted();
+
+    /// @brief The score obtained from killing enemies
     int getScore() const;
 private:
     std::list<enemyPtr> _enemies;
     std::list<oxygenPtr> _oxygens;
     std::list<humanoidPtr> _humanoids;
+    std::list<entityPtr> _allEntities;
 
     const float horizontalScreenSize = 1600.f;
     const float verticalScreenSize = 900.f;
@@ -65,6 +75,11 @@ private:
     void spawnHumanoid();
     void runSpawnCycle();
     void runAbductionCycle();
+    bool addEnemy(enemyPtr entity);
+    bool addPlayer(playerPtr currPlayer);
+    bool addOxygen(oxygenPtr oxygen);
+    bool addHumanoid(humanoidPtr humanoid);
+
     sf::Clock _cooldownTimer;
     sf::Time _spawnCooldown = sf::seconds(1.0f);
     sf::Clock _oxygenSpawnTimer;

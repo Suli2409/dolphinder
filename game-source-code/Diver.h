@@ -6,6 +6,8 @@
 
 class Diver : public Entity {
 public:
+    /// @brief Maintains information about current capture status
+    /// @enum Status
     enum struct Status{
         Neutral,
         Captured,
@@ -15,8 +17,9 @@ public:
     };
     Diver(sf::Vector2f position = sf::Vector2f(0.f,0.f));
     virtual void update(sf::Time dt) override;
-    sf::Vector2f handleMovement(sf::Time dt);
     Status _status = Status::Neutral;
+    /// @brief Used to check if the humanoid has been subsequently saved after being captured
+    /// @return True if saved after capture, false if yet to be saved
     bool confirmLanded();
     std::shared_ptr<Pirhana> _captor;
     std::shared_ptr<Player> _savior;
@@ -26,6 +29,7 @@ private:
     const float _bottomOffset = 50.f;
     const sf::Vector2f _capturedPosition = sf::Vector2f(0,40.f);
     virtual void move(const sf::Vector2f &movement) override;
+    sf::Vector2f handleMovement(sf::Time dt);
     float size = 2.f;
     float movementSpeed = 50.f;
 };

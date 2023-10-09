@@ -77,7 +77,7 @@ void GamePlay::renderEntities()
 {
     _gameRenderTexture.clear(sf::Color::Transparent);
     _gameRenderTexture.setView(_worldView);
-    er.drawEntities(eh,_gameRenderTexture);
+    er.drawEntities(eh.getEntities(),_gameRenderTexture);
     _gameRenderTexture.display();
 }
 
@@ -114,7 +114,7 @@ void GamePlay::renderMiniMap()
     sm->context.window->setView(minimapView);
     sm->context.window->draw(minimapFloor);
     sm->context.window->draw(surfaceWater);
-    er.drawMiniEntities(eh,*(sm->context.window));
+    er.drawMiniEntities(eh.getEntities(),*(sm->context.window));
     sm->context.window->draw(minimapActiveBorder);
 }
 
@@ -131,7 +131,7 @@ void GamePlay::cameraFollow()
 
 void GamePlay::gameOverSequence(sf::Time dt)
 {
-    if(eh.getAllEnemiesDead()){
+    if(eh.checkEnemiesDepleted()){
         gameplayView.move((eh.getPlayer().getPos().x - gameplayView.getCenter().x) * dt.asSeconds(), (eh.getPlayer().getPos().y - gameplayView.getCenter().y) * dt.asSeconds());
         if (gameplayView.getSize().x > _gameOverMaxZoom)
                 gameplayView.zoom(_gameOverZoom);

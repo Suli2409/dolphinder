@@ -2,8 +2,8 @@
 #define ENTITYRENDERER_H
 #include <SFML/Graphics.hpp>
 #include <map>
-#include <iostream>
-#include "EntityHandler.h"
+#include <list>
+#include <memory>
 #include "Entity.h"
 #include "GameObject.h"
 
@@ -11,8 +11,17 @@ class EntityRenderer
 { 
 public:
     EntityRenderer();
-    void drawEntities(EntityHandler& entityHandler, sf::RenderTarget& window);
-    void drawMiniEntities(EntityHandler& entityHandler, sf::RenderTarget& window);
+    /// @brief Draws sprite representations a list of Entity Objects to a sf::RenderTarget
+    /// @details Draws all Entity Objects by generating a sprite based on the GameObject Types contained within the Entity
+    /// @param entities
+    /// @param window 
+    void drawEntities(std::list<std::shared_ptr<Entity>>& entities, sf::RenderTarget& window);
+
+    /// @brief Draws simplified representations of a list of Entity Objects to a sf::RenderTarget
+    /// @details Draws all Entity Objects by generating a sf::RectangleShape based on the GameObject Types contained within the Entity
+    /// @param entities 
+    /// @param window 
+    void drawMiniEntities(std::list<std::shared_ptr<Entity>>& entities, sf::RenderTarget& window);
 private:
     sf::Sprite spriteFromObject(Entity::gameObjPtr& gameObject);
     sf::RectangleShape miniIconFromObject(Entity::gameObjPtr& gameObject);

@@ -45,19 +45,19 @@ Player& EntityHandler::getPlayer()
     return *player;
 }
 
-std::list<EntityHandler::entityPtr> EntityHandler::getEntities()
+std::list<EntityHandler::entityPtr>& EntityHandler::getEntities()
 {
-    auto entityList = std::list<entityPtr>();
-    entityList.push_back(player);
-    entityList.insert(entityList.end(), _enemies.begin(), _enemies.end());
-    entityList.insert(entityList.end(), _oxygens.begin(), _oxygens.end());
-    entityList.insert(entityList.end(), _humanoids.begin(), _humanoids.end());
-    return entityList;
+    _allEntities.clear();
+    _allEntities.push_back(player);
+    _allEntities.insert(_allEntities.end(), _enemies.begin(), _enemies.end());
+    _allEntities.insert(_allEntities.end(), _oxygens.begin(), _oxygens.end());
+    _allEntities.insert(_allEntities.end(), _humanoids.begin(), _humanoids.end());
+    return _allEntities;
 }
 
-void EntityHandler::setBounds(sf::FloatRect currBounds)
+void EntityHandler::setBounds(sf::FloatRect bounds)
 {
-    _bounds = std::make_shared<sf::FloatRect>(currBounds);
+    _bounds = std::make_shared<sf::FloatRect>(bounds);
 }
 
 void EntityHandler::update(sf::Time dt)
@@ -218,7 +218,7 @@ sf::Vector2f EntityHandler::getRandomPosition()
     return position;
 }
 
-bool EntityHandler::getAllEnemiesDead()
+bool EntityHandler::checkEnemiesDepleted()
 {
     auto allTypesDead = true;
 

@@ -5,9 +5,9 @@ EntityRenderer::EntityRenderer()
     loadTextures();
 }
 
-void EntityRenderer::drawEntities(EntityHandler& entityHandler, sf::RenderTarget& window)
+void EntityRenderer::drawEntities(std::list<std::shared_ptr<Entity>>& entities, sf::RenderTarget& window)
 {
-    for(auto iter : entityHandler.getEntities())
+    for(auto iter : entities)
     {
         for(auto iter2 : iter->getObjects())
         {
@@ -16,9 +16,9 @@ void EntityRenderer::drawEntities(EntityHandler& entityHandler, sf::RenderTarget
     }
 }
 
-void EntityRenderer::drawMiniEntities(EntityHandler& entityHandler, sf::RenderTarget& window)
+void EntityRenderer::drawMiniEntities(std::list<std::shared_ptr<Entity>>& entities, sf::RenderTarget& window)
 {
-    for(auto iter : entityHandler.getEntities())
+    for(auto iter : entities)
     {
         for(auto iter2 : iter->getObjects())
         {
