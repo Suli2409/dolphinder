@@ -12,11 +12,9 @@ void StateManager::setNextState(statePtr newState)
 
 void StateManager::changeState()
 {
-    if (nextState != nullptr){   
+    if (nextState != nullptr){
         if(currentState != nullptr){
-            currentState->exit();
-        } else {
-            throw std::runtime_error("No current state to change from");
+            getCurrentState()->exit();
         }
         nextState->start();
         currentState = nextState;
@@ -24,7 +22,14 @@ void StateManager::changeState()
     }
 }
 
+StateManager::statePtr& StateManager::getCurrentState()
+{
+    if(currentState != nullptr){
+        return currentState;
+    } else {
+        throw std::runtime_error("No state currently initialized");
+    }
+}
+
 StateManager StateManager::stateManager;
-std::shared_ptr<State> StateManager::currentState = nullptr;
-std::shared_ptr<State> StateManager::nextState = nullptr;
 StateManager::StateManager() {}

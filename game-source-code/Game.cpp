@@ -14,8 +14,8 @@ void Game::loop()
     sm->context.setWindowContext(window);
     sf::Clock clock;
     sf::Time timeSinceLastUpdate = sf::Time::Zero;
-    sm->currentState = std::make_shared<SplashScreen>();
-    sm->currentState->start();
+    sm->setNextState(std::make_shared<SplashScreen>());
+    sm->changeState();
     while (window.isOpen())
     {
         timeSinceLastUpdate += clock.restart();
@@ -32,13 +32,13 @@ void Game::loop()
 
 void Game::update(sf::Time dt)
 {
-    sm->currentState->update(dt);
+    sm->getCurrentState()->update(dt);
 }
 
 void Game::render()
 {
     window.clear();
-    sm->currentState->render();
+    sm->getCurrentState()->render();
     window.display();
 }
 
@@ -52,12 +52,12 @@ void Game::handleEvents()
 
         case sf::Event::KeyPressed:
             handleInputs(event.key.code, true);
-            sm->currentState->handleEvents(event);
+            sm->getCurrentState()->handleEvents(event);
             break;
 
         case sf::Event::KeyReleased:
             handleInputs(event.key.code, false);
-            sm->currentState->handleEvents(event);
+            sm->getCurrentState()->handleEvents(event);
             break;
 
         case sf::Event::Closed:
@@ -84,7 +84,7 @@ void Game::handleEvents()
             }
 
         default:
-            sm->currentState->handleEvents(event);
+            sm->getCurrentState()->handleEvents(event);
             break;
         }
     }
@@ -103,7 +103,7 @@ void Game::handleInputs(sf::Keyboard::Key key, bool state)
         break;
         
     default:
-        sm->currentState->handleInputs(key,state);
+        sm->getCurrentState()->handleInputs(key,state);
         break;
     }
 }

@@ -15,12 +15,13 @@ public:
         
     Context context;
     static StateManager *get() { return &stateManager;};
-    static void setNextState(statePtr newState);
-    static void changeState();
-    static statePtr currentState;
-    static statePtr nextState;
+    void setNextState(statePtr newState);
+    void changeState();
+    statePtr& getCurrentState();
 private:
     static StateManager stateManager;
+    statePtr currentState = nullptr;
+    statePtr nextState = nullptr;
     StateManager();
 };
 #endif
