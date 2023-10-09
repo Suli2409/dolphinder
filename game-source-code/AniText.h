@@ -12,8 +12,8 @@ public:
     AniText(){}
     /// @brief Single line initialisation
     ///        The font object lifetime is assumed to match/exceed the text lifetime
-    /// @param text String for text to display
-    /// @param font Reference to sf::Font
+    /// @param text String to be displayed
+    /// @param font
     /// @param size 
     /// @param position 
     /// @param color Fill-Color

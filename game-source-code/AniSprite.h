@@ -9,8 +9,8 @@ public:
     AniSprite(){}
     /// @brief Single line initialisation - the origin is set to the centre of the Sprite
     ///        The texture object lifetime is assumed to match/exceed the sprites lifetime
-    /// @param texture Reference to sf::Texture
-    /// @param scale Vector scale factor for x and y scale
+    /// @param texture
+    /// @param scale
     /// @param position 
     /// @param color Sprite Fill-color
     AniSprite(const sf::Texture &texture,const sf::Vector2f& scale, const sf::Vector2f& position, const sf::Color& color)

@@ -14,16 +14,36 @@ public:
 
     virtual ~Entity(){};
     virtual void update(sf::Time dt) = 0;
+
+    /// @brief Returns the hitbox of the Entity
+    /// @details Can be used in conjunction with Entity::checkCollision() to test collision interactions between entities
+    /// @return sf::FloatRect hitbox as defined by the individual entity type.
     virtual sf::FloatRect getHitbox() const;
+
+    /// @brief Checks intersection of hitboxes
+    /// @param targetHitbox 
+    /// @return True if hitboxes intersect, false if not
     virtual bool checkCollision(sf::FloatRect targetHitbox);
+
+    /// @brief Get all GameObject objects related to the Entity
+    /// @details Allows access to Entity transformation/type information while masking other entity information.
+    /// @return 
     virtual std::vector<gameObjPtr>& getObjects();
+
+    /// @brief Sets an Entity status to _isDying
+    /// @details  Allows the Entity to handle death behaviour and remaining children before being flagged as dead
     virtual void killEntity();
 
+    /// @brief Set the boundaries for the Entity
+    /// @param currBounds 
     void setBounds(sf::FloatRect& currBounds);
     bool getAlive();
 
 protected:
+    /// @brief Wrap around Entity to opposite horizontal boundary.
     void wrapAround();
+    /// @brief Immediately set Entity as dead
+    /// @details Used internally by Entity types to handle specific death behaviour
     void setDead();
 
     std::vector<gameObjPtr> _gameObjects;
