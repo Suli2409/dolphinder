@@ -2,6 +2,8 @@
 #define SCORE_H
 #include <string>
 
+/// @brief Score and Player name storage unit with comparison handling
+/// @struct Score
 struct Score
 {
     std::string _playerName = "EMPTY";

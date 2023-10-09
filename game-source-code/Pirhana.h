@@ -7,6 +7,8 @@
 
 class Pirhana : public Enemy {
 public:
+    /// @brief Holds information on current abduction Status
+    /// @enum Status
     enum struct Status
     {
         Targeting,
@@ -17,10 +19,17 @@ public:
     typedef std::shared_ptr<Laser> missilePtr;
     Pirhana(sf::Vector2f position = sf::Vector2f(0.f,0.f));
     virtual void update(sf::Time dt) override;
+
+    /// @return Abduction Status
     Status getStatus() const;
+
+    /// @brief Set the Abduction Status to non-abducting and Neutral
     void setStatusNeutral();
     virtual void killEntity() override;
-    //Returns true if target reached
+
+    /// @brief Command Pirhana to capture a target at a given position
+    /// @param target 
+    /// @return True if position is reached, false otherwise
     bool captureTarget(std::shared_ptr<sf::Vector2f> target);
 private:
     const sf::Vector2f _dimensions{8.f,6.f};

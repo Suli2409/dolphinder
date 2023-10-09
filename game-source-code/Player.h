@@ -10,6 +10,9 @@
 class Player : public Entity {
 public:
     typedef std::shared_ptr<Laser> laserPtr;
+
+    /// @brief Direction enum for use as a fixed parameter for movement member functions
+    /// @enum Direction
     enum struct Direction
     {
         Up,
@@ -23,15 +26,44 @@ public:
     void update(sf::Time dt = sf::seconds(1.0f));
     virtual sf::FloatRect getHitbox() const override;
     virtual std::vector<gameObjPtr>& getObjects() override;
+
+    /// @brief Player Position
+    /// @return sf::Vector2f of Player coordinates
     sf::Vector2f getPos();
+
+    /// @brief Set Player movement for a Direction
+    /// @param direction 
+    /// @param isMoving If Player should move in this direction or not
     void movePlayer(Direction direction, bool isMoving);
+
+    /// @brief Set Player aim direction
+    /// @param right Should aim to the right
+    /// @param left Should aim to the left
     void aimPlayer(bool right, bool left);
+
+    /// @brief Make Player fire a laser
+    /// @param firing 
     void fireLaser(bool firing);
+
+    /// @brief Return the Lasers currently existing to the Player
+    /// @return List of Laser Objects
     std::list<laserPtr>& getLasers();
+
+    /// @return Number of Player shields remaining
     int getShieldCount();
+
+    /// @brief The time ratio of Shield remaining to total Shield time
+    /// @return float between 0 and 1
     float getShieldRemaining();
+
+    /// @brief Make Player activate the shield
     void activateShield();
+
+    /// @brief Refill the Players Oxygen(Fuel) Level
     void refillOxygen();
+
+    /// @brief The ratio of Oxygen remaining to maximum Oxygen
+    /// @return float between 0 and 1
     float getOxygenRemaining();
 
 private:

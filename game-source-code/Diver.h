@@ -6,7 +6,7 @@
 
 class Diver : public Entity {
 public:
-    /// @brief Maintains information about current capture status
+    /// @brief Holds information on current captured Status
     /// @enum Status
     enum struct Status{
         Neutral,
