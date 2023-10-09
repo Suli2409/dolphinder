@@ -1,4 +1,4 @@
-#include "Game.h"
+#include "Application.h"
 #define WINDOW_SIZE_X 1280
 #define WINDOW_SIZE_Y 720
 #define FULLSCREEN_SIZE_X 1600
