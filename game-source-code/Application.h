@@ -10,6 +10,8 @@ class Application
 {
 public:
     Application();
+    
+    /// @brief Start the loop, and initialise the main sf::RenderWindow
     void loop();
 private:
     void update(sf::Time dt);

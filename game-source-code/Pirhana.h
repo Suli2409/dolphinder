@@ -17,7 +17,6 @@ public:
     typedef std::shared_ptr<Laser> missilePtr;
     Pirhana(sf::Vector2f position = sf::Vector2f(0.f,0.f));
     virtual void update(sf::Time dt) override;
-    sf::Vector2f handleMovement(sf::Time dt);
     Status getStatus() const;
     void setStatusNeutral();
     virtual void killEntity() override;
@@ -34,6 +33,7 @@ private:
     const sf::Vector2f _missileHitbox{5.f,5.f};
     sf::Clock _cooldownTimer;
     virtual void move(const sf::Vector2f &movement) override;
+    virtual sf::Vector2f handleMovement(sf::Time dt) override;
     float size = 2.5f;
     float movementSpeed = 100.f;
     const float _targetingSpeed = 200.f;

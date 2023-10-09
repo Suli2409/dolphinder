@@ -9,19 +9,11 @@
 #include "StateManager.h"
 #include "State.h"
 #include "MainMenu.h"
+#include "Score.h"
 
 class ScoreScreen : public State
 {
 public:
-    struct Score
-    {
-        std::string _playerName = "EMPTY";
-        int _playerScore = 0;
-        bool operator<(const Score& rhs) const
-        {
-            return _playerScore < rhs._playerScore;
-        }  
-    }; 
     ScoreScreen();
     bool exit(){return true;}
     virtual bool start() override;

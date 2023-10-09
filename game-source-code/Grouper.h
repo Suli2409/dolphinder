@@ -7,13 +7,13 @@ class Grouper : public Enemy {
 public:
     Grouper(sf::Vector2f position = sf::Vector2f(0.f,0.f));
     virtual void update(sf::Time dt) override;
-    sf::Vector2f handleMovement(sf::Time dt);
     virtual void killEntity() override;
 private:
     const sf::Vector2f _dimensions{64.f,32.f};
     const int _guppyOffset = 75;
     virtual void move(const sf::Vector2f &movement) override;
     void spawnGuppies(int amount);
+    virtual sf::Vector2f handleMovement(sf::Time dt) override;
     float size = 2.f;
     float movementSpeed = 40.f;
 };

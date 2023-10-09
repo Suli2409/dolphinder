@@ -5,6 +5,8 @@
 class GameObject : public sf::Transformable
 { 
 public:
+    /// @brief A unique GameObject differentiator Type
+    /// @enum Type
     enum struct Type
     {
         Dolphin,
@@ -21,6 +23,7 @@ public:
         Diver,
     };
     GameObject(GameObject::Type type) : _objectType(type) {}
+
     GameObject::Type getType() { return _objectType; }
 
 private:
