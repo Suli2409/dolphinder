@@ -1,15 +1,15 @@
-#ifndef GAME_H
-#define GAME_H
+#ifndef APPLICATION_H
+#define APPLICATION_H
 #include <SFML/Graphics.hpp>
 #include <string>
 #include "Player.h"
 #include "SplashScreen.h"
 #include "StateManager.h"
 
-class Game
+class Application
 {
 public:
-    Game();
+    Application();
     void loop();
 private:
     void update(sf::Time dt);

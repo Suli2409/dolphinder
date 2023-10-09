@@ -2,6 +2,6 @@
 
 int main()
 {   
-    Game game;
+    Application game;
     game.loop();
 }

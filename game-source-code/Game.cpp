@@ -4,12 +4,12 @@
 #define FULLSCREEN_SIZE_X 1600
 #define FULLSCREEN_SIZE_Y 900
 
-Game::Game() : window(sf::VideoMode(WINDOW_SIZE_X, WINDOW_SIZE_Y), "Dolphinder", sf::Style::Titlebar | sf::Style::Close | sf::Style::Resize)
+Application::Application() : window(sf::VideoMode(WINDOW_SIZE_X, WINDOW_SIZE_Y), "Dolphinder", sf::Style::Titlebar | sf::Style::Close | sf::Style::Resize)
 {
     window.setVerticalSyncEnabled(true);
     sf::Vector2u currWindowSize(window.getSize());
 }
-void Game::loop()
+void Application::loop()
 {
     sm->context.setWindowContext(window);
     sf::Clock clock;
@@ -30,19 +30,19 @@ void Game::loop()
     }
 }
 
-void Game::update(sf::Time dt)
+void Application::update(sf::Time dt)
 {
     sm->getCurrentState()->update(dt);
 }
 
-void Game::render()
+void Application::render()
 {
     window.clear();
     sm->getCurrentState()->render();
     window.display();
 }
 
-void Game::handleEvents()
+void Application::handleEvents()
 {
     sf::Event event;
     while (window.pollEvent(event))
@@ -90,7 +90,7 @@ void Game::handleEvents()
     }
 }
 
-void Game::handleInputs(sf::Keyboard::Key key, bool state)
+void Application::handleInputs(sf::Keyboard::Key key, bool state)
 {
     switch (key)
     {
@@ -108,13 +108,13 @@ void Game::handleInputs(sf::Keyboard::Key key, bool state)
     }
 }
 
-void Game::toggleFullscreen()
+void Application::toggleFullscreen()
 {
     window.create(isFullscreen ? sf::VideoMode(WINDOW_SIZE_X,WINDOW_SIZE_Y) : sf::VideoMode(FULLSCREEN_SIZE_X,FULLSCREEN_SIZE_Y), isFullscreen ? "Dolphinder" : "DolphinderFS", isFullscreen ? (sf::Style::Titlebar | sf::Style::Close |sf::Style::Resize) : sf::Style::Fullscreen);
     isFullscreen = !isFullscreen;
 }
 
-void Game::processState()
+void Application::processState()
 {
     sm->changeState();
 }
