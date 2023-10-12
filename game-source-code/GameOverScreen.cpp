@@ -3,7 +3,6 @@
 GameOverScreen::GameOverScreen(int score, bool winGame) : _isWinner(winGame)
 {
     _currScore._playerScore = score;
-    loadPreviousScores();
 }
 
 bool GameOverScreen::start()
@@ -52,11 +51,14 @@ void GameOverScreen::handleInputs(sf::Keyboard::Key key, bool state)
             }
             break;
         case sf::Keyboard::Key::Enter:
+            {
             if(!state){
             _currScore._playerName = textMap["inputName"]->getString();
-            persistScore();
+            ScoreDataManager scoreSaver;
+            scoreSaver.persistScore(_currScore);
             sm->setNextState(std::make_shared<MainMenu>());}
             break;
+            }
         default:
             break;
         }
@@ -90,63 +92,4 @@ void GameOverScreen::drawObjects(std::map<std::string, T>& map)
 void GameOverScreen::addToAnimGroup(animationGroup& group, animatablePtr target)
 {
     group.push_back(target);
-}
-
-void GameOverScreen::persistScore()
-{
-    insertCurrentScore();
-    saveScoreList();
-}
-
-void GameOverScreen::saveScoreList()
-{
-    using namespace std;
-    ofstream scoreFile;
-    scoreFile.open("resources/high_scores.txt", std::ofstream::out | std::ofstream::trunc);
-    for(auto iter : _highScores){
-        scoreFile << to_string(iter._playerScore) + "," + iter._playerName + "\n";
-    }
-}
-
-bool GameOverScreen::insertCurrentScore()
-{
-    auto currScore = _currScore;
-    auto pos = std::find_if(_highScores.begin(), _highScores.end(), [currScore](auto score) {
-    return score < currScore;
-    });
-
-    _highScores.insert(pos, _currScore);
-    _highScores.pop_back();
-    return true;
-}
-
-void GameOverScreen::loadPreviousScores()
-{
-    using namespace std;
-    if (ifstream scoreFile{"resources/high_scores.txt"})
-    {
-        try{
-        auto line = ""s;
-        for (auto i = 0; i < _maxSavedScores; i++)
-            {
-                getline(scoreFile, line);
-                stringstream s;
-                s << line;
-                auto scoreStr = ""s;
-                auto name = ""s;
-                getline(s, scoreStr, ',');
-                getline(s, name);
-                auto score = stoi(scoreStr);
-                _highScores.push_back(Score{name, score});
-            }
-        }
-        catch(...)
-        {
-            cout << "HighScore Data Corrupted, flushing saved scores" << endl;
-            _highScores = std::vector<Score>(_maxSavedScores);
-        }
-    } else {_highScores = std::vector<Score>(_maxSavedScores);}
-
-    std::sort(_highScores.begin(), _highScores.end());
-    std::reverse(_highScores.begin(), _highScores.end());
 }

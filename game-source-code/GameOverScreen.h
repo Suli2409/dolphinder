@@ -4,14 +4,11 @@
 #include <map>
 #include <vector>
 #include <memory>
-#include <fstream>
-#include <sstream>
-#include <iostream>
-#include <string>
 #include "StateManager.h"
 #include "State.h"
 #include "MainMenu.h"
 #include "Score.h"
+#include "ScoreDataManager.h"
 
 class GameOverScreen : public State
 {
@@ -35,10 +32,6 @@ private:
     template <typename T>
     void drawObjects(std::map<std::string,T>& map);
     void addToAnimGroup(animationGroup& group, animatablePtr target);
-    void persistScore();
-    void loadPreviousScores();
-    bool insertCurrentScore();
-    void saveScoreList();
     sf::Font titleFont;
     TextMap textMap;
     TextureMap textures;
@@ -47,7 +40,6 @@ private:
 
     const float horizontalScreenSize = 1600.f;
     const float verticalScreenSize = 900.f;
-    const int _maxSavedScores = 10;
     Score _currScore;
     bool _isWinner;
     const int _maxNameLength = 10;
@@ -57,7 +49,6 @@ private:
     sf::Color _instructionColour = sf::Color(86,176,255);
     sf::Color _borderColour = sf::Color(8,140,255);
     animationGroup _toWiggle;
-    std::vector<Score> _highScores;
 
 };
 #endif
