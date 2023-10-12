@@ -1,5 +1,4 @@
 #include "EntityHandler.h"
-//TODO: return catching for addEntites, generalised method for adding any entity
 EntityHandler::EntityHandler()
 {
     _randomNumGen = std::mt19937(_seed());
