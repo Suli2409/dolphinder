@@ -1,5 +1,10 @@
 #include "ScoreDataManager.h"
 
+ScoreDataManager::ScoreDataManager()
+{
+    loadPreviousScores();
+}
+ScoreDataManager::~ScoreDataManager(){}
 
 void ScoreDataManager::persistScore(Score score)
 {
@@ -9,7 +14,6 @@ void ScoreDataManager::persistScore(Score score)
 
 std::vector<Score> ScoreDataManager::getScoreList()
 {
-    loadPreviousScores();
     return _highScores;
 }
 

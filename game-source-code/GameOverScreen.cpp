@@ -54,6 +54,9 @@ void GameOverScreen::handleInputs(sf::Keyboard::Key key, bool state)
             {
             if(!state){
             _currScore._playerName = textMap["inputName"]->getString();
+            if(_currScore._playerName.empty()){
+                _currScore._playerName = _defaultName;
+            }
             ScoreDataManager scoreSaver;
             scoreSaver.persistScore(_currScore);
             sm->setNextState(std::make_shared<MainMenu>());}

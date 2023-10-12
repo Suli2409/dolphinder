@@ -41,6 +41,7 @@ private:
     const float horizontalScreenSize = 1600.f;
     const float verticalScreenSize = 900.f;
     Score _currScore;
+    std::string _defaultName = "Nemo"; //It means nobody
     bool _isWinner;
     const int _maxNameLength = 10;
     sf::View baseView{sf::Vector2f(horizontalScreenSize/2,verticalScreenSize/2),

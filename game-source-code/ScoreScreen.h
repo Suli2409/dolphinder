@@ -22,7 +22,6 @@ public:
     virtual void handleInputs(sf::Keyboard::Key key, bool state) override;
     virtual void render() override;
 private:
-    bool loadPreviousScores();
     sf::Font _titleFont;
     sf::Font _scoreFont;
     StateManager* sm = StateManager::get();

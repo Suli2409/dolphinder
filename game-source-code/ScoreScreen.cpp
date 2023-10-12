@@ -19,7 +19,8 @@ bool ScoreScreen::start()
     _titleText->setOutlineColor(_borderColour);
     _scrollInstructions = std::make_shared<AniText>("(Scroll using 'W' and 'S', Press Enter to return)",_titleFont,30,sf::Vector2i(horizontalScreenSize/2,200),sf::Color(150,150,150));
 
-    loadPreviousScores();
+    ScoreDataManager scoreSaver;
+    _highScores = scoreSaver.getScoreList();
     for(auto i = 0; i < _highScores.size(); i++){
         _scoreTexts.push_back(std::make_shared<AniText>(_highScores[i]._playerName + ": " + std::to_string(_highScores[i]._playerScore),_scoreFont,70,sf::Vector2i(0,_scoreSpacing*i),sf::Color::White));
     }
@@ -67,40 +68,4 @@ void ScoreScreen::update(sf::Time dt)
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::S) && scrollingView.getCenter().y < (_highScores.size() - 4) * _scoreSpacing){
         scrollingView.setCenter(0,scrollingView.getCenter().y + _scrollSpeed);
     }
-}
-
-bool ScoreScreen::loadPreviousScores()
-{
-    using namespace std;
-    if (ifstream scoreFile{"resources/high_scores.txt"})
-    {
-        try{
-        auto line = ""s;
-        for (auto i = 0; i < _maxSavedScores; i++)
-            {
-                getline(scoreFile, line);
-                stringstream s;
-                s << line;
-                auto scoreStr = ""s;
-                auto name = ""s;
-                getline(s, scoreStr, ',');
-                getline(s, name);
-                auto score = stoi(scoreStr);
-                _highScores.push_back(Score{name, score});
-            }
-        }
-        catch(...)
-        {
-            cout << "HighScore Data Corrupted" << endl;
-            _highScores = std::vector<Score>(_maxSavedScores);
-            return false;
-        }
-    } else {
-        _highScores = std::vector<Score>(_maxSavedScores);
-        return false;
-    }
-
-    std::sort(_highScores.begin(), _highScores.end());
-    std::reverse(_highScores.begin(), _highScores.end());
-    return true;
 }
