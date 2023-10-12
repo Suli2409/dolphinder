@@ -1,5 +1,5 @@
 #include "doctest.h"
-#include "Laser.h"
+#include "Projectile.h"
 
 //Test for Projectile class (Lasers and Missiles)
 TEST_CASE("Projectile moves based on initial velocity")

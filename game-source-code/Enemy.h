@@ -3,7 +3,7 @@
 #include <math.h>
 #include <list>
 #include "Entity.h"
-#include "Laser.h"
+#include "Projectile.h"
 
 class Enemy : public Entity {
 public:

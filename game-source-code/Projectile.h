@@ -1,5 +1,5 @@
-#ifndef LASER_H
-#define LASER_H
+#ifndef PROJECTILE_H
+#define PROJECTILE_H
 #include <SFML/Graphics.hpp>
 #include "Entity.h"
 #include "GameObject.h"

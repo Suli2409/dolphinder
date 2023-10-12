@@ -28,7 +28,7 @@ protected:
     bool isRight = true;
     /// @brief Flag indicating if the element is set to a target colour
     bool isColour = true;
-    /// @brief A target colour to which to interpolate
+    /// @brief A target colour to which to
     sf::Color colourTarget;
 };
 

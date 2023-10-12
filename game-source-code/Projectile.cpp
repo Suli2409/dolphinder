@@ -1,4 +1,4 @@
-#include "Laser.h"
+#include "Projectile.h"
 
 Projectile::Projectile(sf::Vector2f initialVelocity, sf::Vector2f position)
 {

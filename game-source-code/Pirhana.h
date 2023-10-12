@@ -3,7 +3,7 @@
 #include <math.h>
 #include <list>
 #include "Enemy.h"
-#include "Laser.h"
+#include "Projectile.h"
 
 class Pirhana : public Enemy {
 public:
