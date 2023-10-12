@@ -40,6 +40,84 @@ bool EntityHandler::addHumanoid(humanoidPtr humanoid)
     return true;
 }
 
+void EntityHandler::updatePlayer(sf::Time dt)
+{ 
+    player->update(dt);
+    _playerPos->x = player->getPos().x;
+    _playerPos->y = player->getPos().y;
+}
+
+void EntityHandler::updateEnemies(sf::Time dt)
+{
+    for (auto enemyIter : _enemies)
+    {
+        enemyIter->update(dt);
+        if (enemyIter->checkCollision(player->getHitbox()))
+            player->killEntity();
+        for (auto laserIter : player->getLasers())
+        {
+            if (enemyIter->checkCollision(laserIter->getHitbox()))
+            {
+                enemyIter->killEntity();
+                laserIter->killEntity();
+                _enemyCount[enemyIter->getEnemyType()]--;
+                _score += _enemyScore.at(enemyIter->getEnemyType());
+            }
+        }
+        for (auto enemyChildIter : enemyIter->getChildren())
+        {
+            if (enemyChildIter->checkCollision(player->getHitbox()))
+                player->killEntity();
+            if (enemyIter->getEnemyType() == Enemy::EnemyType::Grouper)
+            {
+                for (auto laserIter : player->getLasers())
+                {
+                    if (enemyChildIter->checkCollision(laserIter->getHitbox()))
+                    {
+                        enemyChildIter->killEntity();
+                    }
+                }
+            }
+        }
+    }
+}
+
+void EntityHandler::updateOxygen(sf::Time dt)
+{
+    for (auto oxyIter : _oxygens)
+    {
+        oxyIter->update(dt);
+        if (oxyIter->checkCollision(player->getHitbox()))
+        {
+            player->refillOxygen();
+            _oxygenCount--;
+            oxyIter->killEntity();
+        }
+    }
+}
+
+void EntityHandler::updateHumanoids(sf::Time dt)
+{
+    for (auto humanoidIter : _humanoids)
+    {
+        humanoidIter->update(dt);
+        for (auto laserIter : player->getLasers())
+        {
+            if (humanoidIter->checkCollision(laserIter->getHitbox()))
+            {
+                if (humanoidIter->_status == Diver::Status::Captured)
+                {
+                    humanoidIter->getCaptor()->setStatusNeutral();
+                }
+                humanoidIter->killEntity();
+                laserIter->killEntity();
+                _score += _humanoidKillScore;
+                _humanoidCount--;
+            }
+        }
+    }
+}
+
 Player& EntityHandler::getPlayer()
 {   
     return *player;
@@ -62,62 +140,10 @@ void EntityHandler::setBounds(sf::FloatRect bounds)
 
 void EntityHandler::update(sf::Time dt)
 {
-    //TODO: Split into discernable separate methods
-    player->update(dt);
-    _playerPos->x = player->getPos().x;
-    _playerPos->y = player->getPos().y;
-    for (auto enemyIter : _enemies)
-    {
-        enemyIter->update(dt);
-        if(enemyIter->checkCollision(player->getHitbox()))
-            player->killEntity();
-        for(auto laserIter : player->getLasers()){
-            if(enemyIter->checkCollision(laserIter->getHitbox())){
-                enemyIter->killEntity();
-                laserIter->killEntity();
-                _enemyCount[enemyIter->getEnemyType()]--;
-                _score += _enemyScore.at(enemyIter->getEnemyType());
-            }
-        }
-        for(auto enemyChildIter : enemyIter->getChildren()){
-            if(enemyChildIter->checkCollision(player->getHitbox()))
-                player->killEntity();
-            if(enemyIter->getEnemyType() == Enemy::EnemyType::Grouper){
-                for(auto laserIter : player->getLasers()){
-                    if(enemyChildIter->checkCollision(laserIter->getHitbox())){
-                        enemyChildIter->killEntity();
-                    }
-                }
-            }
-        }
-    }
-
-    for(auto oxyIter : _oxygens)
-    {
-        oxyIter->update(dt);
-        if(oxyIter->checkCollision(player->getHitbox())){
-            player->refillOxygen();
-            _oxygenCount--;
-            oxyIter->killEntity();
-        }
-    }
-
-    for(auto humanoidIter : _humanoids)
-    {
-        humanoidIter->update(dt);
-        for(auto laserIter : player->getLasers()){
-        if(humanoidIter->checkCollision(laserIter->getHitbox())){
-            if(humanoidIter->_status == Diver::Status::Captured)
-            {
-                humanoidIter->getCaptor()->setStatusNeutral();
-            }
-            humanoidIter->killEntity();
-            laserIter->killEntity();
-            _score += _humanoidKillScore;
-            _humanoidCount--;
-        }
-    }
-    }
+    updatePlayer(dt);
+    updateEnemies(dt);
+    updateOxygen(dt);
+    updateHumanoids(dt);
 
     runSpawnCycle();
     spawnOxygen();

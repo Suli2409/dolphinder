@@ -84,6 +84,10 @@ private:
     bool addPlayer(playerPtr currPlayer);
     bool addOxygen(oxygenPtr oxygen);
     bool addHumanoid(humanoidPtr humanoid);
+    void updatePlayer(sf::Time dt);
+    void updateEnemies(sf::Time dt);
+    void updateOxygen(sf::Time dt);
+    void updateHumanoids(sf::Time dt);
 
     sf::Clock _cooldownTimer;
     sf::Time _spawnCooldown = sf::seconds(1.0f);
