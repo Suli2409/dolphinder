@@ -1,7 +1,7 @@
 #include "doctest.h"
 #include "Pirhana.h"
 
-TEST_CASE("Pirhana moves toward player lcoation")
+TEST_CASE("Pirhana moves toward player location")
 {
     auto dt = 0.1f;
     auto enemy = Pirhana{};
