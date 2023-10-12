@@ -61,3 +61,6 @@ private:
 
 };
 #endif
+
+/// @class GameOverScreen
+/// @brief A State shown to the Player after a game end condition

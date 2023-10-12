@@ -16,10 +16,15 @@
 class EntityHandler
 { 
 public:
+    /// @brief Shared Pointer to a dynamically allocated Enemy
     typedef std::shared_ptr<Enemy> enemyPtr;
+    /// @brief Shared Pointer to a dynamically allocated Player object
     typedef std::shared_ptr<Player> playerPtr;
+    /// @brief Shared Pointer to a dynamically allocated Oxygen object
     typedef std::shared_ptr<Oxygen> oxygenPtr;
+    /// @brief Shared Pointer to a dynamically allocated Diver object
     typedef std::shared_ptr<Diver> humanoidPtr;
+    /// @brief Shared Pointer to a dynamically allocated Entity
     typedef std::shared_ptr<Entity> entityPtr;
     EntityHandler();
     void update(sf::Time dt = sf::seconds(1.0f));

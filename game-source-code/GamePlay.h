@@ -99,3 +99,6 @@ private:
     void buildMinimap();
 };
 #endif
+
+/// @class GamePlay
+/// @brief The main State in which the User interacts with the game world. Renders Entities and the game world.

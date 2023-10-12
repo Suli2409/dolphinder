@@ -47,3 +47,6 @@ private:
 
 };
 #endif
+
+/// @class ScoreScreen
+/// @brief A State which displays a list of highscores stored by the game. The User is able to scroll through the list

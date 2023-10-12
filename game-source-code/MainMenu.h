@@ -39,3 +39,6 @@ private:
         sf::Vector2f(horizontalScreenSize, verticalScreenSize)};
 };
 #endif
+
+/// @class MainMenu
+/// @brief A State which allows for selectable options to move between States or Start the game

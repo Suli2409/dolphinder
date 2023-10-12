@@ -20,3 +20,6 @@ private:
     float movementSpeed = 40.f;
 };
 #endif
+
+/// @class Grouper
+/// @brief An Enemy analagous to a Pod. Splits into multiple Guppy Enemies upon being killed.

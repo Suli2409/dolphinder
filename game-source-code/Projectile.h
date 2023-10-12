@@ -36,3 +36,6 @@ private:
 };
 
 #endif
+
+/// @class Projectile
+/// @brief An Entity object which has a time-based existence, and moves along with its initial velocity constantly. Generaliseable to any bullet/explosive/missile type

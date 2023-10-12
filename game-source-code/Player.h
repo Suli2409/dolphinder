@@ -9,6 +9,7 @@
 
 class Player : public Entity {
 public:
+    /// @brief Shared Pointer to a dynamically allocated Projectile object
     typedef std::shared_ptr<Projectile> laserPtr;
 
     /// @brief Direction enum for use as a fixed parameter for movement member functions
@@ -130,3 +131,6 @@ private:
 };
 
 #endif
+
+/// @class Player
+/// @brief Represents a Player Entity, the means of which the User interacts with the world

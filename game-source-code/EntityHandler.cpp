@@ -109,7 +109,7 @@ void EntityHandler::update(sf::Time dt)
         if(humanoidIter->checkCollision(laserIter->getHitbox())){
             if(humanoidIter->_status == Diver::Status::Captured)
             {
-                humanoidIter->_captor->setStatusNeutral();
+                humanoidIter->getCaptor()->setStatusNeutral();
             }
             humanoidIter->killEntity();
             laserIter->killEntity();
@@ -308,8 +308,8 @@ void EntityHandler::runAbductionCycle()
 
         if(_pirhanaList.front()->captureTarget(std::make_shared<sf::Vector2f>(_humanoids.front()->getHitbox().getPosition()))){
             _humanoids.front()->_status = Diver::Status::Captured;
-            _humanoids.front()->_captor = _pirhanaList.front();
-            _humanoids.front()->_savior = player;
+            _humanoids.front()->getCaptor() = _pirhanaList.front();
+            _humanoids.front()->getSavior() = player;
         }
     }
 }

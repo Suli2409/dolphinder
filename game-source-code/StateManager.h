@@ -23,6 +23,9 @@ public:
     /// @brief Gets the instance of the StateManager (Singleton pattern).
     /// @return A pointer to the StateManager instance.
     static StateManager *get() { return &stateManager;};
+
+    /// @brief Sets the next state to transition to.
+    /// @param newState The new state to set as the next state.
     void setNextState(statePtr newState);
 
     /// @brief Applies a State transition, changing the current State to the next State.
@@ -41,6 +44,6 @@ private:
 #endif
 
 /// @class StateManager
-/// @brief Manages the state of the application by safely starting and exiting a state and seamlessly switching.
+/// @brief A Singleton object that manages the state of the application by safely starting and exiting a state and seamlessly switching.
 /// 
 /// The StateManager class is responsible for handling different states of the application

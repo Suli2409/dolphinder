@@ -16,7 +16,12 @@ public:
         Mutated,
         Neutral,
     };
+
+    /// @brief Shared Pointer to a dynamically allocated Projectile object
     typedef std::shared_ptr<Projectile> missilePtr;
+
+    /// @brief Constructor for Pirhana class
+    /// @param position Initial Position
     Pirhana(sf::Vector2f position = sf::Vector2f(0.f,0.f));
     virtual void update(sf::Time dt) override;
 

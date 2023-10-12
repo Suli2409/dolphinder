@@ -8,6 +8,7 @@
 class Enemy : public Entity {
 public:
     /// @enum EnemyType
+    /// @brief The Species of Enemy
     enum struct EnemyType
     {
         Pirhana,

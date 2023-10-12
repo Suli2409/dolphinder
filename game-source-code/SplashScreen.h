@@ -41,3 +41,6 @@ private:
     animationGroup _toLerpBlueRed;
 };
 #endif
+
+/// @class SplashScreen
+/// @brief A State shown initially to the User, indicating the controls for the game.

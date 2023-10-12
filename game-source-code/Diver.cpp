@@ -86,3 +86,12 @@ bool Diver::confirmLanded()
     }
     return false;
 }
+
+std::shared_ptr<Pirhana>& Diver::getCaptor()
+{
+    return _captor;
+}
+std::shared_ptr<Player>& Diver::getSavior()
+{
+    return _savior;
+}
