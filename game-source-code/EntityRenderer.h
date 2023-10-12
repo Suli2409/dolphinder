@@ -1,11 +1,11 @@
 #ifndef ENTITYRENDERER_H
 #define ENTITYRENDERER_H
 #include <SFML/Graphics.hpp>
-#include <map>
 #include <list>
 #include <memory>
 #include "Entity.h"
 #include "GameObject.h"
+#include "TextureLoader.h"
 
 class EntityRenderer
 { 
@@ -25,8 +25,7 @@ public:
 private:
     sf::Sprite spriteFromObject(Entity::gameObjPtr& gameObject);
     sf::RectangleShape miniIconFromObject(Entity::gameObjPtr& gameObject);
-    void loadTextures();
-    std::map<GameObject::Type,sf::Texture> _textures;
+    TextureLoader _textureLoader;
 };
 #endif
 

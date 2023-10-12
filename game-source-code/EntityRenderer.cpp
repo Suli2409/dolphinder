@@ -1,9 +1,7 @@
 #include "EntityRenderer.h"
 
 EntityRenderer::EntityRenderer()
-{
-    loadTextures();
-}
+{}
 
 void EntityRenderer::drawEntities(std::list<std::shared_ptr<Entity>>& entities, sf::RenderTarget& window)
 {
@@ -30,7 +28,7 @@ void EntityRenderer::drawMiniEntities(std::list<std::shared_ptr<Entity>>& entiti
 sf::Sprite EntityRenderer::spriteFromObject(Entity::gameObjPtr& gameObject)
 {
     auto sprite = sf::Sprite{};
-    sprite.setTexture(_textures[gameObject->getType()]);
+    sprite.setTexture(_textureLoader.getTextureFromType(gameObject->getType()));
     sprite.setOrigin(sprite.getTexture()->getSize().x/2.f,sprite.getTexture()->getSize().y/2.f);
     sprite.setPosition(gameObject->getPosition());
     sprite.setRotation(gameObject->getRotation());
@@ -83,20 +81,4 @@ sf::RectangleShape EntityRenderer::miniIconFromObject(Entity::gameObjPtr& gameOb
     scale = gameObject->getScale().x == 0.f ? 0.f : scale;
     rect.scale(scale,scale);
     return rect;
-}
-
-void EntityRenderer::loadTextures()
-{
-    _textures[GameObject::Type::Dolphin].loadFromFile("resources/DolphinIdle.png");
-    _textures[GameObject::Type::Gun].loadFromFile("resources/Gun.png");
-    _textures[GameObject::Type::Pirhana].loadFromFile("resources/Enemy.png");
-    _textures[GameObject::Type::Laser].loadFromFile("resources/Laser.png");
-    _textures[GameObject::Type::Missile].loadFromFile("resources/Missile.png");
-    _textures[GameObject::Type::Shield].loadFromFile("resources/Bubble.png");
-    _textures[GameObject::Type::Oxygen].loadFromFile("resources/Tank.png");
-    _textures[GameObject::Type::Grouper].loadFromFile("resources/Grouper.png");
-    _textures[GameObject::Type::Guppy].loadFromFile("resources/Guppy.png");
-    _textures[GameObject::Type::Bomber].loadFromFile("resources/Guppy.png");
-    _textures[GameObject::Type::Bomb].loadFromFile("resources/Bomb.png");
-    _textures[GameObject::Type::Diver].loadFromFile("resources/Diver.png");
 }
