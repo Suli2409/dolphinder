@@ -5,14 +5,26 @@
 #include "GameObject.h"
 #include <math.h>
 
-class Laser : public Entity
+class Projectile : public Entity
 {
 public:
-    Laser(){}
-    Laser(sf::Vector2f initialVelocity, sf::Vector2f position);
-    Laser(sf::Vector2f initialVelocity, sf::Vector2f position, GameObject::Type type, float lifetime, sf::Vector2f dimensions, sf::Vector2f hitboxDimensions = sf::Vector2f(5.f,5.f));
+    Projectile(){}
+    /// @brief Constructor for the Laser class with additional parameters.
+    /// @param initialVelocity The initial velocity vector of the projectile with which it will move for its lifetime.
+    /// @param position The initial position
+    Projectile(sf::Vector2f initialVelocity, sf::Vector2f position);
+
+    
+    /// @brief Constructor for the Laser class with additional parameters.
+    /// @param initialVelocity The initial velocity vector of the projectile with which it will move for its lifetime.
+    /// @param position The initial position
+    /// @param type The GameObject::Type of the projectile.
+    /// @param lifetime The time in seconds for which the projectile will exist
+    /// @param dimensions
+    /// @param hitboxDimensions
+    Projectile(sf::Vector2f initialVelocity, sf::Vector2f position, GameObject::Type type, float lifetime, sf::Vector2f dimensions, sf::Vector2f hitboxDimensions = sf::Vector2f(5.f,5.f));
     virtual void update(sf::Time dt) override;
-    ~Laser(){}
+    ~Projectile(){}
 private:
     gameObjPtr _laser;
     virtual void move(const sf::Vector2f &movement) override;

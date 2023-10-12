@@ -8,29 +8,15 @@
 class Oxygen : public Entity
 {
 public:
-    Oxygen(float xPos, sf::FloatRect bounds)
-    {
-        setBounds(bounds);
-        _tank = std::make_shared<GameObject>(GameObject(GameObject::Type::Oxygen));
-        _tank->setPosition(xPos,_bounds->height/2-_floorOffset);
-        _tank->setScale(_size,_size);
-        _hitbox.setSize(_tankDimensions);
-        _hitbox.setOrigin(_hitbox.getSize()/2.f);
-        _hitbox.setPosition(_tank->getPosition());
-        _gameObjects.push_back(_tank);
-    }
-    virtual void update(sf::Time dt) override
-    {
-        move(hover(dt));
-    }
+    /// @brief Constructor for the Oxygen class.
+    /// @param xPos The initial x-position of the oxygen.
+    /// @param bounds The bounding rectangle for the oxygen entity.
+    Oxygen(float xPos, sf::FloatRect bounds);
+    virtual void update(sf::Time dt) override;
     ~Oxygen(){}
 private:
     gameObjPtr _tank;
-    virtual void move(const sf::Vector2f &movement) override 
-    {
-        _tank->move(movement);
-        _hitbox.move(movement);
-    }
+    virtual void move(const sf::Vector2f &movement) override;
     const float _floorOffset = 50.f;
     const float _size = 3.f;
     const sf::Vector2f _tankDimensions{16.f,32.f};
@@ -38,13 +24,12 @@ private:
     const float _hoverFrequency = 5.f;
     float _hoverTimer = 0;
 
-    sf::Vector2f hover(sf::Time dt)
-    {
-        _velocity.y = sin(_hoverTimer*_hoverFrequency);
-        _hoverTimer += dt.asSeconds();
-        auto movement = _velocity * _movementSpeed * dt.asSeconds();
-        return movement;
-    }
+    sf::Vector2f hover(sf::Time dt);
 };
 
 #endif
+
+/// @class Oxygen
+/// @brief Represents an Oxygen tank in the game.
+///
+/// The Oxygen class inherits from Entity and is analogous to Fuel.

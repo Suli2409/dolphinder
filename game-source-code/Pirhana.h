@@ -16,7 +16,7 @@ public:
         Mutated,
         Neutral,
     };
-    typedef std::shared_ptr<Laser> missilePtr;
+    typedef std::shared_ptr<Projectile> missilePtr;
     Pirhana(sf::Vector2f position = sf::Vector2f(0.f,0.f));
     virtual void update(sf::Time dt) override;
 

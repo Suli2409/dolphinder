@@ -9,7 +9,7 @@
 
 class Player : public Entity {
 public:
-    typedef std::shared_ptr<Laser> laserPtr;
+    typedef std::shared_ptr<Projectile> laserPtr;
 
     /// @brief Direction enum for use as a fixed parameter for movement member functions
     /// @enum Direction
@@ -60,7 +60,7 @@ public:
     void fireLaser(bool firing);
 
     /// @brief Return the Lasers currently existing to the Player
-    /// @return List of Laser Objects
+    /// @return List of Projectile Objects
     std::list<laserPtr>& getLasers();
 
     /// @return Number of Player shields remaining

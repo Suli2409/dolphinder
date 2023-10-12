@@ -1,6 +1,6 @@
 #include "Laser.h"
 
-Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position)
+Projectile::Projectile(sf::Vector2f initialVelocity, sf::Vector2f position)
 {
     _laser = std::make_shared<GameObject>(GameObject(GameObject::Type::Laser));
     _laser->setOrigin(_laser->getScale()/2.f);
@@ -14,7 +14,7 @@ Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position)
     _gameObjects.push_back(_laser);
 }
 
-Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position, GameObject::Type type, float lifetime, sf::Vector2f dimensions, sf::Vector2f hitboxDimensions) : _laserDimensions(dimensions), _hitboxDimensions(hitboxDimensions)
+Projectile::Projectile(sf::Vector2f initialVelocity, sf::Vector2f position, GameObject::Type type, float lifetime, sf::Vector2f dimensions, sf::Vector2f hitboxDimensions) : _laserDimensions(dimensions), _hitboxDimensions(hitboxDimensions)
 {
     _laser = std::make_shared<GameObject>(GameObject(type));
     _laser->setScale(_laserDimensions);
@@ -29,7 +29,7 @@ Laser::Laser(sf::Vector2f initialVelocity, sf::Vector2f position, GameObject::Ty
     _lifetime = sf::seconds(lifetime);
 }
 
-void Laser::update(sf::Time dt) 
+void Projectile::update(sf::Time dt) 
 { 
     if(_life.getElapsedTime() >= _lifetime)
         killEntity();
@@ -37,13 +37,13 @@ void Laser::update(sf::Time dt)
     wrapAround();
 }
 
-void Laser::move(const sf::Vector2f &movement)
+void Projectile::move(const sf::Vector2f &movement)
 {
     _laser->move(movement);
     _hitbox.move(movement);
 }
 
-void Laser::alignLaser()
+void Projectile::alignLaser()
 {
     auto angle = atan2(_velocity.y,_velocity.x) * 180/M_PI;
     _laser->setRotation(angle);

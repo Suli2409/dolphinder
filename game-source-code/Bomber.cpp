@@ -74,7 +74,7 @@ void Bomber::move(const sf::Vector2f &movement)
 void Bomber::dropBomb()
 {   
     if(_cooldownTimer.getElapsedTime() >= _bombCooldown){
-    _childrenEntities.push_back(std::make_shared<Laser>(Laser(sf::Vector2f{0.f,0.f}, _enemy->getPosition(), GameObject::Type::Bomb, _bombLifetime, _bombDimensions, _bombHitbox)));
+    _childrenEntities.push_back(std::make_shared<Projectile>(Projectile(sf::Vector2f{0.f,0.f}, _enemy->getPosition(), GameObject::Type::Bomb, _bombLifetime, _bombDimensions, _bombHitbox)));
     _childrenEntities.back()->setBounds(*_bounds);
     _cooldownTimer.restart();
     }

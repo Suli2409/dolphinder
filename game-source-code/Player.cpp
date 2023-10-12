@@ -152,7 +152,7 @@ void Player::aimPlayer(bool right, bool left)
 void Player::spawnLaser()
 {
     if(_cooldownTimer.getElapsedTime() >= _laserCooldown && isFiring){
-        lasers.push_back(std::make_shared<Laser>(Laser(sf::Vector2f{_laserSpeed *(aimingRight ? 1 : -1) + _velocity.x * movementSpeed, 0.f}, player->getPosition(), GameObject::Type::Laser ,_laserLifetime.asSeconds(), _laserDimensions, _laserHitbox)));
+        lasers.push_back(std::make_shared<Projectile>(Projectile(sf::Vector2f{_laserSpeed *(aimingRight ? 1 : -1) + _velocity.x * movementSpeed, 0.f}, player->getPosition(), GameObject::Type::Laser ,_laserLifetime.asSeconds(), _laserDimensions, _laserHitbox)));
         lasers.back()->setBounds(*_bounds);
         _cooldownTimer.restart();
     }
