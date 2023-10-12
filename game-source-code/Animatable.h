@@ -20,10 +20,15 @@ public:
     virtual void colourLerp(sf::Color colour1, sf::Color colour2, float speed, sf::Time dt) = 0;
     virtual ~Animatable(){};
 protected:
+    /// @brief Current rotation direction of element
     bool isClockwise = true;
+    /// @brief Current moving position of element
     bool isDown = true;
+    /// @brief Current moving position of element
     bool isRight = true;
+    /// @brief Flag indicating if the element is set to a target colour
     bool isColour = true;
+    /// @brief A target colour to which to interpolate
     sf::Color colourTarget;
 };
 

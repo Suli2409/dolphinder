@@ -15,6 +15,8 @@ public:
         Guppy,
         Bomber
     };
+    /// @brief Constructor for an Enemy, called explicity in derived class constructor in order to specify the EnemyType
+    /// @param type 
     Enemy(EnemyType type);
     virtual void update(sf::Time dt) = 0;
     virtual std::vector<gameObjPtr>& getObjects() override;
@@ -28,13 +30,20 @@ public:
     /// @return The specific EnemyType 
     EnemyType getEnemyType() const;
 protected:
+    /// @brief The principle GameObject of the Enemy
     gameObjPtr _enemy;
+    /// @brief List of pointers to dynamically allocated children entities
     std::list<entityPtr> _childrenEntities;
+    /// @brief All GameObjects relevant to Enemy
     std::vector<gameObjPtr> _allGameObjects;
 
+    /// @brief Returns a normalized Vector pointing in the direction of the Player with wrap-around taken into consideration
     sf::Vector2f directionToPlayer();
+    /// @brief Returns a Vector to the current Player location
     std::shared_ptr<sf::Vector2f> getPlayerLocation();
+    /// @brief Check if the Enemy is at the boundaries and prevent crossing of the boundaries
     void checkBounds();
+    /// @brief Rotates an Enemy aligning it to the direction of its velocity
     void alignEnemy();
 private:
     virtual void move(const sf::Vector2f &movement) override;

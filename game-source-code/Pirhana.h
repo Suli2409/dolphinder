@@ -50,3 +50,8 @@ private:
     const float _mutatedSpeed = 600.f;
 };
 #endif
+
+/// @class Pirhana
+/// @brief An Enemy analagous to a Lander from the original Defender
+///
+/// Has capabilities of abducting a target. Mutates upon successful capture of a target

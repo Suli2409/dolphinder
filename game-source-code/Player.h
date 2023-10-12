@@ -20,11 +20,25 @@ public:
         Right,
         Left
     };
-
+    /// @brief Constructor for the Player class.
+    /// @param speed
+    /// @param damping The damping factor for the player's movement determining its aceleration. Higher acceleration as damping approaches 1.0f
+    /// @param size The size of the player.
+    /// @param verticalRatio The ratio between vertical and horizontal speed vertical:horizontal
+    /// @param origin The starting coordinates of the Player
     Player(float speed = 1.f, float damping = 0.f, float size = 2.f, float verticalRatio = 1.f,
            sf::Vector2f origin = sf::Vector2f(0, 0));
+
+    /// @brief Updates the player's state based on the elapsed time.
+    /// @param dt The elapsed time since the last update.
     void update(sf::Time dt = sf::seconds(1.0f));
+
+    /// @brief Gets the hitbox of the player.
+    /// @return The bounding rectangle representing the player's hitbox.
     virtual sf::FloatRect getHitbox() const override;
+
+    /// @brief Gets the list of game objects associated with the player.
+    /// @return A reference to the vector containing game objects.
     virtual std::vector<gameObjPtr>& getObjects() override;
 
     /// @brief Player Position

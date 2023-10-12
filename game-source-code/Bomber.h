@@ -5,6 +5,9 @@
 
 class Bomber : public Enemy {
 public:
+    /// @brief Bomber Construction with Player reference
+    /// @param position 
+    /// @param player A pointer to a Player object for handling AI
     Bomber(sf::Vector2f position = sf::Vector2f(0.f,0.f), std::shared_ptr<Player> player = nullptr);
     virtual void update(sf::Time dt) override;
 private:

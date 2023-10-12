@@ -9,7 +9,9 @@
 class Entity
 {
 public:
+    /// @brief Shared Pointer to dynamically allocated GameObject
     typedef std::shared_ptr<GameObject> gameObjPtr;
+    /// @brief Shared Pointer to dynamically allocated Entity
     typedef std::shared_ptr<Entity> entityPtr;
 
     virtual ~Entity(){};
@@ -46,10 +48,14 @@ protected:
     /// @details Used internally by Entity types to handle specific death behaviour
     void setDead();
 
+    /// @brief A vector of all GameObjects making up the representation of an Entity
     std::vector<gameObjPtr> _gameObjects;
+    /// @brief The bounds of which an Entity collides with another Entity
     sf::RectangleShape _hitbox;
+    /// @brief Stored velocity with which the Entity will move
     sf::Vector2f _velocity;
     std::shared_ptr<sf::FloatRect> _bounds =  std::make_shared<sf::FloatRect>(sf::FloatRect{-FLT_MAX/2,-FLT_MAX/2,FLT_MAX,FLT_MAX});
+    /// @brief Flag for Entity which is not active but has children that are still persisting
     bool _isDying = false;
     
 private:
