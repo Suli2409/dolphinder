@@ -10,6 +10,10 @@ public:
     {
         loadTextures();
     }
+
+    /// @brief Gets the texture associated with a specific game object type.
+    /// @param type The type of the game object.
+    /// @return A reference to the texture associated with the specified type.
     sf::Texture& getTextureFromType(GameObject::Type type)
     {
         return _textures[type];
@@ -34,6 +38,7 @@ private:
 
     std::map<GameObject::Type,sf::Texture> _textures;
 };
-
-
 #endif
+
+/// @class TextureLoader
+/// @brief Manages the retrieval, and storing of textures
