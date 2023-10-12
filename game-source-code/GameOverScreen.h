@@ -16,6 +16,9 @@
 class GameOverScreen : public State
 {
 public:
+    /// @brief Constructor for GameOverScreen
+    /// @param score The score to ascribe to the User
+    /// @param winGame The Win/Loss Status of for the User
     GameOverScreen(int score, bool winGame);
     bool exit(){return true;}
     virtual bool start() override;

@@ -32,3 +32,6 @@ private:
     std::shared_ptr<Player> _player;
 };
 #endif
+
+/// @class Bomber
+/// @brief Enemy with complex movement mechanics, projectile avoidance, and spawns Bombs

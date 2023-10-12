@@ -126,3 +126,6 @@ private:
     int _score = 0;
 };
 #endif
+
+/// @class EntityHandler
+/// @brief Spawns, and handles all interactions of Entity(s)

@@ -52,3 +52,6 @@ private:
     EnemyType _enemyType = EnemyType::Pirhana;
 };
 #endif
+
+/// @class Enemy
+/// @brief Entities specifically with knowledge of Player position, basic AI, and child entities.

@@ -31,3 +31,6 @@ private:
 };
 
 #endif
+
+/// @class Application
+/// @brief Manages the User interactions with the window, and regularly processes the current State via a StateManager in a main loop. 

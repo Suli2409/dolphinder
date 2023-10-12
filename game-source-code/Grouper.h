@@ -5,6 +5,8 @@
 
 class Grouper : public Enemy {
 public:
+    /// @brief Constructor for the Grouper class
+    /// @param position Inital position
     Grouper(sf::Vector2f position = sf::Vector2f(0.f,0.f));
     virtual void update(sf::Time dt) override;
     virtual void killEntity() override;

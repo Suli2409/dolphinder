@@ -34,3 +34,6 @@ private:
     float movementSpeed = 50.f;
 };
 #endif
+
+/// @class Diver
+/// @brief A passive Entity that can be abducted by a Pirhana. Is analagous to a Humanoid

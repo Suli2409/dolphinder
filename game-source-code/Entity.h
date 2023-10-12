@@ -63,3 +63,6 @@ private:
     bool _isAlive = true;
 };
 #endif
+
+/// @class Entity
+/// @brief An Object in the game world that generally moves, has an alive status, and a hitbox with collision checking.
